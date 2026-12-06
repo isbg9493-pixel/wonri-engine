@@ -69,6 +69,8 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
 
     // ---------- 로그인 ----------
     async className() { return ((await get('meta').catch(() => null)) || {}).name || ''; },
+    // 우리 반 학년(1~6, 체크보드 설정) — 앱이 '이보다 낮은 학년 문제는 보상 없음' 기준으로 쓴다. 없으면 0
+    async classGrade() { const g = +(await get('meta/grade').catch(() => 0)); return g >= 1 && g <= 6 ? g : 0; },
     async roster() {
       const r = (await get('roster')) || {};
       return Object.keys(r).map((sid) => ({ sid, no: Number(r[sid].no), name: String(r[sid].name || ''), active: r[sid].active }))

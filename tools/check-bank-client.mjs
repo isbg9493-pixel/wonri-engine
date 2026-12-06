@@ -5,6 +5,7 @@ const hub = await connectHub('k.proj.asia-southeast1', { sdk: new URL('./fakefb/
 const D=globalThis.__DB; Object.assign(D,{roster:{s07:{no:7,name:'민준'},s03:{no:3,name:'서연'},s09:{no:9,name:'x',active:false}},pinset:{},pins:{},bank:{apps:{wonri:{name:'원리',cap:10,max:5,on:true}}}});
 const ok=(c,m)=>{if(!c){console.log('❌',m);process.exitCode=1}else console.log('✅',m)};
 const ro=await hub.roster(); ok(ro.length===2&&ro[0].no===3,'명단 정렬·전학 제외');
+ok(await hub.classGrade()===0,'학년 없음 → 0'); D.meta={...(D.meta||{}),grade:5}; ok(await hub.classGrade()===5,'우리 반 학년 5'); D.meta.grade=9; ok(await hub.classGrade()===0,'이상한 학년 → 0'); delete D.meta.grade;
 ok(!(await hub.hasPin('s07')),'PIN 없음');
 ok(isEasyPin('1234')&&isEasyPin('7777')&&!isEasyPin('2580'),'쉬운 PIN');
 ok(await hub.createPin('s07','2580')===true,'PIN 만들기');

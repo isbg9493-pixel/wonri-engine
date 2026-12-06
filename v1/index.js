@@ -26,7 +26,7 @@ import { stripTags } from './util.js';
 import { instantiate, withSeed, daySeed, today, seededRandom } from './template.js';
 export { withSeed, daySeed, today };
 
-export const VERSION = '1.4.0';
+export const VERSION = '1.5.0';
 export { checkAnswer, sameValue, toRational };
 
 /* STANDARD — 문제 하나의 모양
