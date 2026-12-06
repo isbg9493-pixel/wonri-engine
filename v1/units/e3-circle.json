@@ -1,0 +1,54 @@
+{
+ "id": "e3-circle",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "원",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "한 점에서 같은 거리",
+    "text": "한 점(중심)에서 <strong>같은 거리</strong>에 있는 점을 모두 이으면 원. 그 거리가 <strong>반지름</strong>이야."
+   },
+   {
+    "title": "컴퍼스로 그리기",
+    "text": "컴퍼스를 벌린 만큼이 반지름. 원을 그리고 지름을 그어 봐.",
+    "widget": "compass",
+    "params": {
+     "r": 3
+    }
+   },
+   {
+    "title": "지름 = 반지름 두 개",
+    "text": "지름은 중심을 지나 원 위의 두 점을 이은 선분. 반지름 두 개를 이은 것이라 <strong>지름 = 반지름 × 2</strong>, 원 안에서 가장 긴 선분이야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.circleParts"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.circleParts"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

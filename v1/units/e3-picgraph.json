@@ -1,0 +1,50 @@
+{
+ "id": "e3-picgraph",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "그림그래프",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "자료를 표로",
+    "text": "조사한 것을 표로 정리하면 많고 적음을 수로 비교할 수 있어."
+   },
+   {
+    "title": "그림 하나가 몇 개",
+    "text": "큰 그림 = 10개, 작은 그림 = 1개처럼 <strong>그림의 크기로 단위</strong>를 정하면 큰 수도 그림 몇 개로 나타낼 수 있어."
+   },
+   {
+    "title": "읽는 순서",
+    "text": "큰 그림부터 세어 곱하고, 작은 그림을 세어 더해. 비교할 땐 큰 그림 수를 먼저 봐."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.picGraph"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.picGraph"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "e3-div",
+ "subject": "math",
+ "grade": "e3",
+ "term": 1,
+ "title": "나눗셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "똑같이 나누기",
+    "text": "사탕 12개를 3명이 <strong>똑같이 나누면</strong> 한 명에 4개 → 12 ÷ 3 = 4."
+   },
+   {
+    "title": "몇 묶음?",
+    "text": "사탕 12개를 3개씩 <strong>묶으면</strong> 4묶음 → 이것도 12 ÷ 3 = 4. 두 가지 뜻이 같은 식이 돼."
+   },
+   {
+    "title": "곱셈 거꾸로",
+    "text": "12개를 직사각형으로 늘어놓아 봐. 3줄이면 한 줄에 몇 개?",
+    "widget": "rectBuild",
+    "params": {
+     "n": 12
+    }
+   },
+   {
+    "title": "몫은 구구단으로",
+    "text": "□ × 3 = 12 의 □가 12 ÷ 3 의 몫. 나눗셈은 <strong>곱셈을 거꾸로</strong> 하는 거야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.divShare",
+   "yk.divGroups",
+   "yk.mulDivPair",
+   "ms.divide"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "yk.divShare",
+   "yk.divGroups"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

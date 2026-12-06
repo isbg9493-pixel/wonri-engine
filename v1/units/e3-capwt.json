@@ -1,0 +1,52 @@
+{
+ "id": "e3-capwt",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "들이와 무게",
+ "area": "측정",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "들이",
+    "text": "그릇에 담을 수 있는 양이 들이. <strong>1L = 1000mL</strong>. 우유갑 큰 것이 1L, 요구르트병은 약 65mL."
+   },
+   {
+    "title": "무게",
+    "text": "<strong>1kg = 1000g</strong>, <strong>1t = 1000kg</strong>. 단위가 바뀌어도 '큰 단위 하나 = 작은 단위 1000개'."
+   },
+   {
+    "title": "같은 단위끼리",
+    "text": "L는 L끼리, mL는 mL끼리 더하고 빼. 1000mL가 넘으면 1L로 올려."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.unitConvert",
+   "x.capAdd"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.capAdd",
+   "x.unitConvert"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

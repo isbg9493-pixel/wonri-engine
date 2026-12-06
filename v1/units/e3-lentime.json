@@ -1,0 +1,53 @@
+{
+ "id": "e3-lentime",
+ "subject": "math",
+ "grade": "e3",
+ "term": 1,
+ "title": "길이와 시간",
+ "area": "측정",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "단위는 기준 하나",
+    "text": "1cm를 10칸으로 나눈 한 칸이 <strong>1mm</strong>. 1m가 1000개 모이면 <strong>1km</strong>. 큰 단위 하나 = 작은 단위 몇 개인지만 알면 바꿀 수 있어."
+   },
+   {
+    "title": "시간은 60씩",
+    "text": "1분 = 60초, 1시간 = 60분. 시간 계산은 10이 아니라 <strong>60이 넘을 때</strong> 올리고, 모자라면 60을 빌려 와."
+   },
+   {
+    "title": "같은 단위끼리",
+    "text": "길이도 시간도 <strong>같은 단위끼리</strong> 더하고 빼. km는 km끼리, m는 m끼리."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.lenConvert",
+   "x.timeAdd",
+   "x.timeSub"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.timeAdd",
+   "x.lenConvert"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

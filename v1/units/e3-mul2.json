@@ -1,0 +1,57 @@
+{
+ "id": "e3-mul2",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "곱셈 (2)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "세 자리도 쪼개서",
+    "text": "213 × 3 = 200 × 3 + 10 × 3 + 3 × 3 = 600 + 30 + 9 = 639. 자리마다 쪼개 곱하고 더해."
+   },
+   {
+    "title": "두 자리 × 두 자리",
+    "text": "24 × 13 은 가로 24, 세로 13인 직사각형. 세로를 <strong>10과 3으로</strong> 쪼개면 240 + 72 = 312."
+   },
+   {
+    "title": "직사각형 만들기",
+    "text": "칸을 늘어놓아 직사각형을 만들어 봐. 가로·세로를 바꿔도 넓이(곱)는 같아.",
+    "widget": "rectBuild",
+    "params": {
+     "n": 36
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.mul3x1",
+   "ms.mul2x1",
+   "ms.mul2x2"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.mul3x1",
+   "ms.mul2x2"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "e3-mul",
+ "subject": "math",
+ "grade": "e3",
+ "term": 1,
+ "title": "곱셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "같은 묶음이 몇 번",
+    "text": "23 × 3 은 23이 3번. 23을 <strong>20과 3으로 쪼개면</strong> 20 × 3 + 3 × 3 = 60 + 9 = 69."
+   },
+   {
+    "title": "직사각형으로 보기",
+    "text": "곱은 직사각형 넓이처럼 보여. 12개를 여러 모양으로 늘어놓아 봐.",
+    "widget": "rectBuild",
+    "params": {
+     "n": 24
+    }
+   },
+   {
+    "title": "올림이 있으면",
+    "text": "47 × 3 = 40 × 3 + 7 × 3 = 120 + 21 = 141. 쪼개서 곱한 다음 더하면 올림도 저절로 처리돼."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.mul2x1",
+   "x.mul3x1"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.mul2x1"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

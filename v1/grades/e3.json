@@ -1,19 +1,22 @@
 {
  "grade": "e3",
  "name": "3학년",
- "termNames": {
-  "1": "원리 노선",
-  "2": "기초 다지기"
- },
- "basic": true,
  "terms": {
   "1": [
-   "yk-e3a",
-   "yk-e3b",
-   "yk-e3c"
+   "e3-addsub",
+   "e3-plane",
+   "e3-div",
+   "e3-mul",
+   "e3-lentime",
+   "e3-fracdec"
   ],
   "2": [
-   "ms-e3"
+   "e3-mul2",
+   "e3-div2",
+   "e3-circle",
+   "e3-frac",
+   "e3-capwt",
+   "e3-picgraph"
   ]
  }
 }

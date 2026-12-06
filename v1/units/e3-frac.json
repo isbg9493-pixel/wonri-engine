@@ -1,0 +1,64 @@
+{
+ "id": "e3-frac",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "분수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "묶음의 분수",
+    "text": "12개를 3개씩 묶으면 4묶음. 그중 1묶음은 전체의 <strong>1/4</strong>, 3개야. 분수는 '몇 묶음 중 몇 묶음'으로도 말할 수 있어."
+   },
+   {
+    "title": "진분수·가분수·대분수",
+    "text": "분자가 분모보다 작으면 <strong>진분수</strong>(3/4), 같거나 크면 <strong>가분수</strong>(5/4), 자연수와 진분수를 합친 게 <strong>대분수</strong>(1 1/4)."
+   },
+   {
+    "title": "크기 비교",
+    "text": "분모가 같으면 조각 수(분자)가 많은 쪽이 커. 대분수는 가분수로 바꾸면 비교가 쉬워.",
+    "widget": "samePieces",
+    "params": {
+     "a": [
+      3,
+      4
+     ],
+     "b": [
+      5,
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.fracOfSet",
+   "x.fracKind",
+   "x.mixConvert"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "yk.fracOfSet",
+   "x.mixConvert"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

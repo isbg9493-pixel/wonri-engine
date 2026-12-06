@@ -1,0 +1,210 @@
+{
+ "unit": "e3-fracdec",
+ "items": [
+  {
+   "id": "e3-fracdec-apply-01",
+   "step": "apply",
+   "tool": "split",
+   "text": "1/{a}과 1/{b} 중 더 큰 분수는?",
+   "answer": "1/{min(a,b)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      2,
+      10
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      10
+     ]
+    }
+   },
+   "where": "a!==b",
+   "options": [
+    "1/{max(a,b)}",
+    "두 수가 같아"
+   ],
+   "mech": {
+    "title": "분모 수 크기로 비교",
+    "steps": [
+     "{max(a,b)}이 {min(a,b)}보다 크니까",
+     "1/{max(a,b)}이 더 크다고 생각한다"
+    ]
+   },
+   "meaning": {
+    "title": "조각 크기 보기",
+    "steps": [
+     "많이 나눌수록 한 조각이 작아",
+     "{min(a,b)}조각 중 하나가 더 커",
+     "→ 1/{min(a,b)}"
+    ]
+   }
+  },
+  {
+   "id": "e3-fracdec-apply-02",
+   "step": "apply",
+   "tool": "base",
+   "text": "0.1이 {k}개인 수는?",
+   "answer": "{dec(k/10)}",
+   "reviewed": false,
+   "vars": {
+    "k": {
+     "r": [
+      11,
+      89
+     ]
+    }
+   },
+   "where": "k%10!==0",
+   "options": [
+    "{k}",
+    "0.{k}",
+    "{dec((k+10)/10)}"
+   ],
+   "mech": {
+    "title": "그대로 붙이기",
+    "steps": [
+     "0.1이 {k}개 → 0.{k}로 쓴다"
+    ]
+   },
+   "meaning": {
+    "title": "10개 = 1",
+    "steps": [
+     "0.1이 10개면 1",
+     "{k}개 = 10개씩 {floor(k/10)}묶음 + {k%10}개",
+     "→ {dec(k/10)}"
+    ]
+   }
+  },
+  {
+   "id": "e3-fracdec-use-01",
+   "step": "use",
+   "tool": "split",
+   "text": "{n}는 피자 한 판을 똑같이 {d}조각으로 나눠 {k}조각을 먹었어. 먹은 양은 피자 한 판의 얼마?",
+   "answer": "{k}/{d}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "d": {
+     "r": [
+      4,
+      10
+     ]
+    },
+    "k": {
+     "r": [
+      1,
+      9
+     ]
+    }
+   },
+   "where": "k<d",
+   "options": [
+    "{d-k}/{d}",
+    "{k}/{d+k}",
+    "1/{d}"
+   ],
+   "hint": "전체를 {d}로 나눈 것 중 몇?",
+   "explain": "{d}조각 중 {k}조각 → {k}/{d}"
+  },
+  {
+   "id": "e3-fracdec-use-02",
+   "step": "use",
+   "tool": "base",
+   "text": "리본이 {a}cm 하고 {b}mm 있어. 몇 cm인지 소수로 나타내면?",
+   "answer": "{a}.{b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      2,
+      15
+     ]
+    },
+    "b": {
+     "r": [
+      1,
+      9
+     ]
+    }
+   },
+   "options": [
+    "{a}{b}",
+    "{a}.0{b}",
+    "{b}.{a}"
+   ],
+   "hint": "1mm = 0.1cm",
+   "explain": "{b}mm = 0.{b}cm → {a}.{b}cm"
+  },
+  {
+   "id": "e3-fracdec-deep-01",
+   "step": "deep",
+   "tool": "split",
+   "text": "{n}는 끈을 똑같이 {d}도막으로 잘라서 그중 {k}도막을 썼어. 남은 끈이 {r}cm라면 처음 끈은 몇 cm?",
+   "answer": "{r/(d-k)*d}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "d": {
+     "r": [
+      3,
+      8
+     ]
+    },
+    "k": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "p": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "k<d",
+   "calc": {
+    "r": "p*(d-k)"
+   },
+   "options": [
+    "{r+k}",
+    "{r*d}",
+    "{r/(d-k)*k}"
+   ],
+   "hints": [
+    "왜 어렵지? 처음 길이도 한 도막 길이도 몰라.",
+    "뭐가 쉽지? 남은 도막 수를 알면 한 도막 길이를 구할 수 있어.",
+    "쉬운 걸로 바꾸자: 남은 {d-k}도막 = {r}cm → 한 도막 = ?"
+   ],
+   "explain": "남은 {d-k}도막 = {r}cm → 한 도막 {r/(d-k)}cm → {d}도막 = {r/(d-k)*d}cm",
+   "write": "한 도막 길이를 먼저 찾은 까닭을 한 줄로 써 봐."
+  }
+ ]
+}

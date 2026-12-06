@@ -1,0 +1,52 @@
+{
+ "id": "e3-div2",
+ "subject": "math",
+ "grade": "e3",
+ "term": 2,
+ "title": "나눗셈 (2)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "나머지가 있는 나눗셈",
+    "text": "사탕 17개를 5개씩 묶으면 3묶음, 2개가 남아 → 17 ÷ 5 = 3 … 2. <strong>나머지는 나누는 수보다 작아야</strong> 해."
+   },
+   {
+    "title": "큰 묶음부터 덜어 내기",
+    "text": "72 ÷ 3 은 30개(3 × 10)를 두 번 덜고, 남은 12에서 3을 4번 → 10 + 10 + 4 = 24."
+   },
+   {
+    "title": "확인은 곱셈으로",
+    "text": "나누는 수 × 몫 + 나머지 = 나누어지는 수. 5 × 3 + 2 = 17 ✔"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.divRemain",
+   "x.div3x1"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.div3x1",
+   "ms.divRemain"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}
