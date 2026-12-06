@@ -163,6 +163,31 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
       H.ledger = { ...H.ledger, ['u_' + id]: e };
       return { back: e0.amt, reason: 'ok' };
     },
+
+    // ---------- 교사 (v1.3 추가: 골든벨처럼 '진행 기기'가 학생들에게 한꺼번에 줄 때) ----------
+    // 체크보드 교사 비밀번호를 이 기기(익명 uid)에 한 번 넣으면 hosts/{uid} 가 남아 다음부터 자동으로 교사
+    async isTeacher() { return get('students').then(() => true, () => false); },
+    async teacherLogin(pw) {
+      try { await D.set(R('hosts/' + user.uid), String(pw).slice(0, 30)); } catch (e) { return false; }
+      return H.isTeacher();
+    },
+    async appInfo(app) { return (await get('bank/apps/' + app).catch(() => null)) || null; },
+    // 학생 한 명에게 적립 (같은 ref 는 한 번만, 하루 상한 안에서만 — 교사도 학생과 같은 상한을 지킨다)
+    async teacherEarn(sid, app, amt, why, ref) {
+      const a = await H.appInfo(app);
+      if (!a || a.on !== true) return { got: 0, reason: 'off' };
+      const now = H.now(), day = dayOf(new Date(now)), dn = dayNo(now);
+      const [L, cur0] = await Promise.all([get('bank/ledger/' + sid).catch(() => null), get('bank/daily/' + sid + '/' + dn + '/' + app).catch(() => 0)]);
+      if (ref && Object.keys(L || {}).some((id) => L[id] && L[id].ref === ref && L[id].amt > 0 && !L['u_' + id])) return { got: 0, reason: 'dup' };
+      const cur = Number(cur0) || 0;
+      const give = Math.min(Number(amt) || 0, Number(a.max) || 0, (Number(a.cap) || 0) - cur);
+      if (give <= 0) return { got: 0, reason: 'cap' };
+      const e = { app, amt: give, why: String(why || '').slice(0, 40), at: now, day, dn };
+      if (ref) e.ref = String(ref).slice(0, 60);
+      try { await D.update(R(), { ['bank/ledger/' + sid + '/' + newId()]: e, ['bank/daily/' + sid + '/' + dn + '/' + app]: cur + give }); }
+      catch (er) { return { got: 0, reason: 'denied', error: er }; }
+      return { got: give, reason: 'ok' };
+    },
   };
   return H;
 }

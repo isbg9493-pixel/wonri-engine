@@ -22,4 +22,13 @@ r=await hub.revoke('wonri:e5-avg:deep',{perDay:true}); ok(r.back===2&&hub.balanc
 ok(earnMessage({reason:'ok',got:3})==='💰 MKL +3','메시지');
 await hub.logout(); ok(!D.bind.U1&&hub.sid===null,'로그아웃');
 r=await hub.earn('wonri',1,'x','y'); ok(r.reason==='nologin','로그아웃 뒤 적립 막힘');
+// 교사 일괄 적립 (골든벨)
+D.secret = { pin: 'tpw' };
+globalThis.__deny = (p) => p === 'students' && (D.hosts || {}).U1 !== D.secret.pin;
+ok(!(await hub.isTeacher()), '교사 아님');
+ok(await hub.teacherLogin('tpw'), '교사 로그인');
+D.bank.apps.goldenbell = { name: '골든벨', cap: 5, max: 5, on: true };
+r = await hub.teacherEarn('s03', 'goldenbell', 3, '골든벨', 'goldenbell:1234:1'); ok(r.got === 3, '교사 적립 3');
+r = await hub.teacherEarn('s03', 'goldenbell', 3, '골든벨', 'goldenbell:1234:1'); ok(r.reason === 'dup', '같은 게임 중복');
+r = await hub.teacherEarn('s03', 'goldenbell', 5, '골든벨', 'goldenbell:1234:2'); ok(r.got === 2, '교사도 상한까지만 2');
 process.exit();

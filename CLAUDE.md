@@ -37,7 +37,7 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
   - 빈칸 바로 뒤 조사(을/를·이/가·은/는·와/과·으로/로·이야/야)는 받침에 맞게 자동으로 고쳐진다(숫자·분수는 읽는 소리 기준).
   - 오늘의 씨앗: `daySeed(unitId, {sid, round, date})` → `drillSet/useSet/applySet/deepSet(id, {seed})`. 같은 날·학생·회차면 같은 문제, 날이 바뀌면 새 문제. '다시 하기'는 round + 1.
   - 문제은행 원본은 `tools/make-bank-e5-1.py`·`make-bank-e5-2.py` — 여기를 고치고 실행해 JSON을 만든다(JSON 직접 수정도 가능).
-- **MKL 은행 연결 도구** `v1/bank-client.js`: classcheck(허브)를 두 번째 Firebase 앱으로 열어 학생 로그인(bind)·적립(earn)·되돌리기(revoke). classcheck `js/bank.js` 와 규약이 같아야 한다(한쪽을 고치면 다른 쪽도). 시험: `node tools/check-bank-client.mjs`(가짜 Firebase `tools/fakefb/`)
+- **MKL 은행 연결 도구** `v1/bank-client.js`: classcheck(허브)를 두 번째 Firebase 앱으로 열어 학생 로그인(bind)·적립(earn)·되돌리기(revoke). classcheck `js/bank.js` 와 규약이 같아야 한다(한쪽을 고치면 다른 쪽도). 교사용(v1.3): `isTeacher/teacherLogin(pw)/teacherEarn(sid, app, amt, why, ref)` — 골든벨 진행 화면이 반 전체에게 줄 때(교사도 하루 상한·같은 ref 한 번 규칙을 지킨다). 시험: `node tools/check-bank-client.mjs`(가짜 Firebase `tools/fakefb/`)
 - 반별 승인: `getBank/applySet/useSet/deepSet` 의 `ok:{문항id:true}` — 앱(교사 화면)에서 승인한 문항도 reviewed 처럼 나간다(v1.1)
 - 문제 모양 CSS: `v1/render/q.css` (문제 상자에 class="wq")
 - 미리보기: `demo.html`(유형별 문제) · `unit.html`(단원 5칸 계단 — 원정 화면 시제품, 검수용)
