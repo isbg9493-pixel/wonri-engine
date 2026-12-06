@@ -1,0 +1,61 @@
+{
+ "id": "e5-rule",
+ "subject": "math",
+ "grade": "e5",
+ "term": 1,
+ "title": "규칙과 대응",
+ "area": "변화와 관계",
+ "standards": [],
+ "line": "change",
+ "tool": "diff",
+ "didim": {
+  "slides": [
+   {
+    "title": "□를 넣으면 ○가 나오는 규칙 기계",
+    "text": "기계 안에는 늘 똑같은 규칙이 숨어 있어. 넣는 수와 나오는 수를 짝지어 보면 규칙이 보여."
+   },
+   {
+    "title": "규칙 기계 돌려 보기",
+    "text": "□에 수를 넣어 ○를 모으고, 기계 안의 규칙을 맞혀 봐.",
+    "widget": "ruleMachine",
+    "params": {
+     "k": 3,
+     "m": 1
+    }
+   },
+   {
+    "title": "차이 = 변화",
+    "text": "□가 1씩 늘 때 ○가 <strong>얼마씩</strong> 느는지(차이)를 보면 × 몇인지 보이고, 처음 값을 보면 + 몇인지 보여."
+   },
+   {
+    "title": "거꾸로도 갈 수 있어",
+    "text": "○ = □ × 2 + 1 이면 ○가 9일 때 □는? 더한 건 빼고(9 − 1 = 8), 곱한 건 나누고(8 ÷ 2 = 4)."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank"
+ },
+ "drill": {
+  "types": [
+   "x.ruleTable",
+   "x.ruleReverse",
+   "x.ruleWords"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.ruleTable",
+   "x.ruleReverse"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "e5-factor",
+ "subject": "math",
+ "grade": "e5",
+ "term": 1,
+ "title": "약수와 배수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "rect",
+ "didim": {
+  "slides": [
+   {
+    "title": "곱셈은 직사각형",
+    "text": "12개의 네모 칸을 남김없이 직사각형으로 늘어놓아 봐. 가로 × 세로 = 12 가 되는 모양만 만들어져."
+   },
+   {
+    "title": "직사각형 만들기",
+    "text": "가로를 바꿔 가며 칸을 직사각형으로 놓아 봐. 만들어지는 모양을 모두 찾으면 끝!",
+    "widget": "rectBuild",
+    "params": {
+     "n": 12
+    }
+   },
+   {
+    "title": "변의 길이 = 약수",
+    "text": "만들어진 직사각형의 변 길이 1, 2, 3, 4, 6, 12 가 바로 12의 <strong>약수</strong>야. 약수는 늘 <strong>짝</strong>으로 나와서, 가운데를 넘으면 그만 찾아도 돼."
+   },
+   {
+    "title": "배수는 같은 블록 쌓기",
+    "text": "3의 배수는 3칸 블록을 한 층씩 쌓은 높이야: 3, 6, 9, 12… 두 블록 탑의 높이가 처음 같아지는 순간이 <strong>최소공배수</strong>."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank"
+ },
+ "drill": {
+  "types": [
+   "x.factorPairs",
+   "yk.factors",
+   "yk.gcd",
+   "yk.lcm"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "yk.lcm",
+   "yk.gcd"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

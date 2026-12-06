@@ -11,6 +11,7 @@ import * as m1 from './gen/yk/m1.js';
 import * as m2 from './gen/yk/m2.js';
 import * as m3 from './gen/yk/m3.js';
 import { MS_GENS } from './gen/ms/math.js';
+import * as x5 from './gen/e5x.js';
 import { renderVisual } from './render/ms-visual.js';
 import { fracHTML } from './render/kit2.js';
 import { checkAnswer, sameValue, toRational } from './check.js';
@@ -87,6 +88,13 @@ export async function init() {
     const id = 'ms.' + name;
     reg[id] = { id, src: 'ms', type: name, grade: MS_GRADE[lv], line, tool, lv, make: fn };
   }
+  // 엔진 전용 유형(학년별 파일 gen/e{n}x.js) — 유형 id 'x.{이름}'
+  for (const [mod, grade] of [[x5, 'e5']]) {
+    for (const [name, [line, tool]] of Object.entries(mod.TYPES)) {
+      const id = 'x.' + name;
+      reg[id] = { id, src: 'x', type: name, grade, line, tool, make: () => mod.gen(name) };
+    }
+  }
   REG = reg;
   return REG;
 }
@@ -149,3 +157,51 @@ export function genSet(typeIds, n = 10) {
 export async function lines(subject = 'math') { return (await loadJSON('./lines.json'))[subject]; }
 export async function tools(subject = 'math') { return (await loadJSON('./tools.json'))[subject]; }
 export async function ykUnits() { await init(); return YK_UNITS; }
+
+// ================= 단원(5칸 계단) =================
+// 학년 단원 목록: grades/{grade}.json → {grade, name, terms:{1:[ids],2:[ids]}}
+export async function listUnits(grade) {
+  const g = await loadJSON(`./grades/${grade}.json`);
+  const out = {};
+  for (const [term, ids] of Object.entries(g.terms)) out[term] = await Promise.all(ids.map(getUnit));
+  return { grade: g.grade, name: g.name, terms: out };
+}
+const UNIT_CACHE = {};
+export async function getUnit(id) {
+  if (!UNIT_CACHE[id]) UNIT_CACHE[id] = loadJSON(`./units/${id}.json`);
+  return UNIT_CACHE[id];
+}
+// 문제은행: 기본은 교사 검수(reviewed:true)만. 교사 미리보기는 {all:true}
+export async function getBank(unitId, step, { all = false } = {}) {
+  let data;
+  try { data = await loadJSON(`./bank/${unitId}.json`); } catch (e) { return []; }
+  return data.items.filter((q) => (!step || q.step === step) && (all || q.reviewed === true)).map((q) => fromBank(q, unitId));
+}
+// 문제은행 문제 → 표준 모양 (적용 장면은 mech/meaning, 고난도는 hints[3]·write 를 그대로 싣는다)
+function fromBank(q, unitId) {
+  const fr = (v) => (/^-?\d+\/\d+$/.test(String(v)) ? fracHTML(v) : String(v).replace(/^(\d+) (\d+\/\d+)$/, (m, w, f) => `${w}${fracHTML(f)}`));
+  return {
+    ...q, src: 'bank', unit: unitId, answer: String(q.answer),
+    say: q.say || stripTags(q.text),
+    options: q.options ? q.options.map((o) => ({ v: String(o.v), html: `<span class="numcard">${fr(o.v)}</span>`, label: String(o.v) })) : undefined,
+    visual: q.visual && q.visual.table ? `<table class="qtable">${q.visual.table.map((r) => `<tr>${r.map((c, j) => `<${j ? 'td' : 'th'}>${c}</${j ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table>` : (q.visual || ''),
+    hintText: q.hint || (q.hints ? q.hints[0] : ''), hint3Text: q.hints ? q.hints[2] : '',
+    sentence: q.explain || '',
+  };
+}
+// ③ 드릴 n문제 (단원 drill.types 를 고르게 섞음)
+export async function drillSet(unitId) {
+  await init();
+  const u = await getUnit(unitId);
+  return genSet(u.drill.types, u.drill.n || 10);
+}
+// ④ 응용: 문제은행 + 생성기 섞어 n문제
+export async function useSet(unitId, { all = false } = {}) {
+  await init();
+  const u = await getUnit(unitId);
+  const n = u.use.n || 5;
+  const bank = await getBank(unitId, 'use', { all });
+  const need = Math.max(0, n - bank.length);
+  return [...bank, ...(need && u.use.gen ? genSet(u.use.gen, need) : [])].slice(0, n);
+}
+export { mountWidget, WIDGETS } from './widgets/index.js';

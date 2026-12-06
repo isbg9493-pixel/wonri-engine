@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원리 원정 — 단원 미리보기</title>
+<link rel="stylesheet" href="v1/widgets/widgets.css">
+<style>
+  :root{--ink:#1b1f3b;--cream:#fff6e3;--mint:#6fe0b8;--sun:#ffd451;--pink:#ff8aa8;--sky:#8fd3f5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Gothic A1',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+  header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#fff;border-bottom:3px solid var(--ink)}
+  header b{font-size:18px}
+  select{font-size:16px;padding:8px;border:2px solid var(--ink);border-radius:10px}
+  .steps{display:flex;gap:6px;padding:12px 16px;flex-wrap:wrap}
+  .steps button{font-size:16px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+  .steps button.on{background:var(--sun)}
+  main{padding:0 16px 40px;max-width:900px}
+  .card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:14px}
+  .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--sky);margin-right:4px}
+  .tag.warn{background:#ffe1a6}
+  .text{font-size:21px;line-height:1.6;margin:8px 0}
+  .qtable{border-collapse:collapse;font-size:20px;margin:8px 0}.qtable td,.qtable th{border:2px solid var(--ink);padding:4px 12px;text-align:center}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .opts button{min-width:64px;min-height:56px;font-size:20px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+  .opts button.ok{background:var(--mint)}.opts button.no{background:#ffd0d8}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:700px){.two{grid-template-columns:1fr}}
+  .two .card{margin:0}.mech{background:#f2f2f2}.meaning{background:#eafaf3}
+  .two h4{margin:0 0 6px}.two ol{margin:0;padding-left:20px;line-height:1.7}
+  .hint{margin-top:10px;font-size:17px}
+  .ladder button{margin:4px 4px 0 0}
+  input.ans,textarea{font-size:20px;padding:8px;border:2px solid var(--ink);border-radius:10px}
+  textarea{width:100%;min-height:70px;font-size:17px}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05}
+  .frac b{border-bottom:2px solid currentColor;padding:0 2px}.frac i{font-style:normal}
+  .bigtext{font-size:30px;font-weight:700;margin:8px 0}.em{color:#d4536a;font-weight:700}u.first{text-decoration-color:#d4536a;text-decoration-thickness:3px}
+  .progress{font-size:15px;margin-bottom:6px}
+  .slide-title{font-size:22px;font-weight:800;margin:0 0 6px}
+  .nav{display:flex;gap:8px;margin-top:12px}
+  .nav button,.btn{font-size:17px;padding:10px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);cursor:pointer}
+  .nav button[disabled]{opacity:.35}
+  .tf-grid{display:grid;grid-template-columns:repeat(5,auto);gap:2px;width:max-content}
+</style>
+</head>
+<body>
+<header><b>🧭 원리 원정 · 단원 미리보기</b><select id="unit"></select><span id="info" style="font-size:14px"></span></header>
+<div class="steps" id="steps"></div>
+<main id="main">불러오는 중…</main>
+<script type="module">
+import * as E from './v1/index.js';
+await E.init();
+const $ = (s) => document.querySelector(s);
+const STEPS = [['didim', '① 디딤'], ['apply', '② 적용 장면'], ['drill', '③ 드릴'], ['use', '④ 응용'], ['deep', '⑤ 생각 고난도']];
+const toolName = Object.fromEntries((await E.tools('math')).map((t) => [t.id, t.name]));
+const lineName = Object.fromEntries((await E.lines('math')).map((t) => [t.id, t.name]));
+const all = await E.listUnits('e5');
+$('#unit').innerHTML = Object.entries(all.terms).flatMap(([t, us]) => us.map((u) => `<option value="${u.id}">${t}학기 · ${u.title}</option>`)).join('');
+let unit, step = 'didim', widget = null;
+const speak = (t) => { try { const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, '')); u.lang = 'ko-KR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+
+$('#unit').onchange = async () => { unit = await E.getUnit($('#unit').value); go('didim'); };
+function go(s) {
+  step = s;
+  if (widget) { widget.destroy(); widget = null; }
+  $('#steps').innerHTML = STEPS.map(([k, n]) => `<button data-k="${k}" class="${k === s ? 'on' : ''}">${n}</button>`).join('');
+  $('#steps').querySelectorAll('button').forEach((b) => (b.onclick = () => go(b.dataset.k)));
+  $('#info').textContent = `노선 ${lineName[unit.line]} · 생각 도구 ${toolName[unit.tool]}`;
+  ({ didim, apply, drill: () => quiz('drill'), use: () => quiz('use'), deep })[s]();
+}
+
+// ① 디딤: 슬라이드 + 조작 위젯
+function didim() {
+  let i = 0;
+  const show = async () => {
+    if (widget) { widget.destroy(); widget = null; }
+    const sl = unit.didim.slides[i];
+    $('#main').innerHTML = `<div class="card"><div class="progress">디딤 ${i + 1} / ${unit.didim.slides.length}</div>
+      <p class="slide-title">${sl.title}</p><div class="text">${sl.text}</div><div id="wz"></div>
+      <div class="nav"><button id="prev" ${i ? '' : 'disabled'}>◀ 이전</button><button id="next">${i < unit.didim.slides.length - 1 ? '다음 ▶' : '적용 장면으로 ▶'}</button></div></div>`;
+    $('#prev').onclick = () => { i--; show(); };
+    $('#next').onclick = () => { if (i < unit.didim.slides.length - 1) { i++; show(); } else go('apply'); };
+    if (sl.widget) {
+      $('#next').disabled = true;
+      widget = await E.mountWidget(sl.widget, $('#wz'), sl.params, { speak, onDone: () => { $('#next').disabled = false; } });
+    }
+  };
+  show();
+}
+
+const reviewTag = (q) => (q.reviewed ? '' : '<span class="tag warn">검수 전</span>');
+const optHTML = (q) => (q.options ? `<div class="opts">${q.options.map((o) => `<button data-v="${o.v}">${o.html}</button>`).join('')}</div>` : '');
+function bindOpts(card, q, after) {
+  card.querySelectorAll('.opts button').forEach((b) => (b.onclick = () => {
+    const ok = E.checkAnswer(q, b.dataset.v);
+    b.className = ok ? 'ok' : 'no';
+    after(ok);
+  }));
+}
+
+// ② 적용 장면: 기계식 vs 원리 풀이
+async function apply() {
+  const items = await E.getBank(unit.id, 'apply', { all: true });
+  $('#main').innerHTML = items.map((q, n) => `<div class="card" id="a${n}">${reviewTag(q)}<span class="tag">${toolName[q.tool] || q.tool}</span>
+    <div class="text">${q.text}</div>${q.visual || ''}
+    <div class="two"><div class="card mech"><h4>🛠 ${q.mech.title}</h4><ol>${q.mech.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div>
+    <div class="card meaning"><h4>💡 ${q.meaning.title}</h4><ol>${q.meaning.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div></div>
+    <p>원리 풀이를 따라가면 답은?</p>${optHTML(q)}<div class="hint"></div></div>`).join('');
+  items.forEach((q, n) => { const c = $('#a' + n); bindOpts(c, q, (ok) => { c.querySelector('.hint').textContent = ok ? '맞아! 다음엔 원리 풀이로 먼저 생각해 보자.' : '💡 원리 풀이 칸을 한 번 더 따라가 봐.'; }); });
+}
+
+// ③④ 드릴·응용
+async function quiz(kind) {
+  const qs = kind === 'drill' ? await E.drillSet(unit.id) : await E.useSet(unit.id, { all: true });
+  const need = kind === 'drill' ? unit.drill.pass : unit.use.pass;
+  let i = 0, right = 0;
+  const show = () => {
+    if (i >= qs.length) {
+      $('#main').innerHTML = `<div class="card"><p class="slide-title">${right} / ${qs.length} 맞힘 ${right >= need ? '🎉 통과!' : `(통과 기준 ${need})`}</p>
+        <p>${kind === 'drill' ? '별사탕 보상' : right >= need ? '별사탕 + MKL(첫 통과) 보상' : '조금만 더! 힌트를 보며 다시 해 보자.'}</p><button class="btn" id="again">다시</button></div>`;
+      $('#again').onclick = () => quiz(kind); return;
+    }
+    const q = qs[i];
+    $('#main').innerHTML = `<div class="card" id="q"><div class="progress">${kind === 'drill' ? '드릴' : '응용'} ${i + 1} / ${qs.length} · ${q.src === 'bank' ? '문제은행 ' + reviewTag(q) : '생성 ' + q.type}</div>
+      <span class="tag">${toolName[q.tool] || q.tool}</span><div class="text">${q.text}</div><div>${q.visual || ''}</div>${optHTML(q)}<div class="hint"></div></div>`;
+    let tries = 0;
+    bindOpts($('#q'), q, (ok) => {
+      tries++;
+      const hint = $('#q .hint');
+      if (ok) { if (tries === 1) right++; hint.innerHTML = `✅ ${q.sentence || q.explain || '정답!'} <button class="btn" id="nx">다음 ▶</button>`; $('#nx').onclick = () => { i++; show(); }; }
+      else hint.innerHTML = `💡 ${tries === 1 ? (q.hintText || '다시 생각해 볼까?') : (q.hint3Text || q.hintText || '')}${q.hintVisual && tries === 1 ? `<div>${q.hintVisual}</div>` : ''}`;
+    });
+  };
+  show();
+}
+
+// ⑤ 생각 고난도: 세 번 묻기 힌트 + 답 입력 + 한 줄 설명
+async function deep() {
+  const items = await E.getBank(unit.id, 'deep', { all: true });
+  $('#main').innerHTML = items.map((q, n) => `<div class="card" id="d${n}">${reviewTag(q)}<span class="tag">${toolName[q.tool] || q.tool}</span>
+    <div class="text">${q.text}</div>
+    <div class="ladder">${['왜 어렵지?', '뭐가 쉽지?', '쉬운 걸로 바꾸자'].map((t, k) => `<button class="btn" data-k="${k}">${k + 1}. ${t}</button>`).join('')}</div>
+    <div class="hint"></div>
+    <p><input class="ans" placeholder="답 (예: 12, 3/4, 1 1/2)"> <button class="btn chk">확인</button></p>
+    <div class="res"></div>
+    <p>✍️ ${q.write}</p><textarea placeholder="한 줄로 설명해 봐"></textarea></div>`).join('');
+  items.forEach((q, n) => {
+    const c = $('#d' + n);
+    c.querySelectorAll('.ladder button').forEach((b) => (b.onclick = () => { c.querySelector('.hint').textContent = '💡 ' + q.hints[+b.dataset.k]; }));
+    c.querySelector('.chk').onclick = () => {
+      const v = c.querySelector('.ans').value, ok = E.checkAnswer(q, v), txt = c.querySelector('textarea').value.trim();
+      c.querySelector('.res').innerHTML = ok ? `✅ 정답! ${q.explain}${txt ? '' : '<br>✍️ 한 줄 설명까지 쓰면 MKL을 받아.'}` : '아직이야. 힌트 사다리를 하나씩 올라가 봐.';
+    };
+  });
+}
+unit = await E.getUnit($('#unit').value); go('didim');
+</script>
+</body>
+</html>

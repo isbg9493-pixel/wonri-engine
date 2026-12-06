@@ -1,0 +1,13 @@
+/* 디딤 위젯 공통 모양 — 앱 디자인 토큰이 있으면 덮어써도 된다 */
+.wz{font-size:18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.wz-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wz-btn{min-width:56px;min-height:56px;padding:6px 14px;font-size:20px;border:3px solid #1b1f3b;border-radius:14px;background:#fff;box-shadow:0 4px 0 #1b1f3b;cursor:pointer}
+.wz-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1b1f3b}
+.wz-btn.on{background:#ffd451}.wz-btn.ok{background:#6fe0b8}.wz-btn.no{background:#ffd0d8}
+.wz-btn[disabled]{opacity:.35}
+.wz-msg{min-height:1.6em;font-weight:700;text-align:center}
+.wz-found{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wz-chip{padding:4px 10px;border-radius:999px;background:#6fe0b8;border:2px solid #1b1f3b}
+.wz-table{border-collapse:collapse;font-size:20px}.wz-table td,.wz-table th{border:2px solid #1b1f3b;padding:4px 12px;text-align:center}
+.wz svg{max-width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){.wz-move{transition:transform .9s ease}}

@@ -1,0 +1,65 @@
+{
+ "id": "e5-area",
+ "subject": "math",
+ "grade": "e5",
+ "term": 1,
+ "title": "다각형의 둘레와 넓이",
+ "area": "도형과 측정",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "넓이 = 네모 칸 세기",
+    "text": "넓이는 1cm 네모가 몇 개 들어가는지야. 직사각형은 한 줄 칸 수 × 줄 수."
+   },
+   {
+    "title": "잘라 붙여 직사각형",
+    "text": "평행사변형의 한쪽 삼각형을 잘라 반대쪽에 붙여 봐. 무슨 모양이 될까?",
+    "widget": "cutPaste",
+    "params": {
+     "b": 6,
+     "h": 4,
+     "slant": 2
+    }
+   },
+   {
+    "title": "삼각형 = 평행사변형의 반",
+    "text": "똑같은 삼각형 두 개를 붙이면 평행사변형. 그래서 삼각형 넓이는 밑변 × 높이의 반. 공식은 외우는 게 아니라 <strong>만드는 것</strong>!"
+   },
+   {
+    "title": "사다리꼴·마름모도 직사각형으로",
+    "text": "사다리꼴은 하나 더 거꾸로 붙이면 평행사변형, 마름모는 둘러싼 직사각형의 반이야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank"
+ },
+ "drill": {
+  "types": [
+   "x.perimeter",
+   "yk.rectArea",
+   "yk.paraArea",
+   "yk.triArea",
+   "x.trapArea",
+   "x.rhombusArea"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.trapArea",
+   "x.rhombusArea"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

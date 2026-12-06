@@ -1,0 +1,61 @@
+{
+ "id": "e5-reduce",
+ "subject": "math",
+ "grade": "e5",
+ "term": 1,
+ "title": "약분과 통분",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "약분 = 사진을 줄이기",
+    "text": "4/8 과 1/2 은 크기가 똑같아. 숫자만 작게 줄인(축소한) 거야. 분모와 분자를 같은 수로 나누면 크기는 그대로!"
+   },
+   {
+    "title": "눈금을 바꿔 보기",
+    "text": "분수 막대의 조각을 둘로 나누거나 합쳐 봐. 조각 수는 바뀌어도 칠한 크기는 그대로야.",
+    "widget": "fracZoom",
+    "params": {
+     "n": 2,
+     "d": 3
+    }
+   },
+   {
+    "title": "통분 = 같은 눈금으로 맞추기",
+    "text": "분모가 다르면 눈금이 다른 자로 재는 것과 같아. 같은 눈금(공통분모)으로 다시 자르면 바로 비교할 수 있어."
+   },
+   {
+    "title": "기준 1에 얼마나 모자랄까",
+    "text": "3/4 과 5/6 은 1에서 각각 1/4, 1/6 모자라. 덜 모자란 5/6이 더 커! 통분하지 않고도 비교되는 때가 있어."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank"
+ },
+ "drill": {
+  "types": [
+   "yk.equivFrac",
+   "ms.reduce",
+   "x.fracCompare"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fracCompare",
+   "yk.equivFrac"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}
