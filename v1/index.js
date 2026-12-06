@@ -20,7 +20,7 @@ import { stripTags } from './util.js';
 import { instantiate, withSeed, daySeed, today, seededRandom } from './template.js';
 export { withSeed, daySeed, today };
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export { checkAnswer, sameValue, toRational };
 
 /* STANDARD — 문제 하나의 모양
@@ -175,12 +175,13 @@ export async function getUnit(id) {
   return UNIT_CACHE[id];
 }
 // 문제은행: 기본은 교사 검수(reviewed:true)만. 교사 미리보기는 {all:true}
+// ok: 반마다 선생님이 앱에서 승인한 문항 id 표({id:true}) — 파일의 reviewed 와 같은 뜻으로 친다(v1.1 추가)
 // 템플릿 문항(vars 있음)은 숫자를 채워서 돌려준다. seed 를 주면 그 씨앗으로 고정(같은 날 같은 문제).
-export async function getBank(unitId, step, { all = false, seed = null } = {}) {
+export async function getBank(unitId, step, { all = false, seed = null, ok = null } = {}) {
   let data;
   try { data = await loadJSON(`./bank/${unitId}.json`); } catch (e) { return []; }
   return data.items
-    .filter((q) => (!step || q.step === step) && (all || q.reviewed === true))
+    .filter((q) => (!step || q.step === step) && (all || q.reviewed === true || !!(ok && ok[q.id])))
     .map((q) => fromBank(withSeed(seed == null ? null : seed + '|' + q.id, () => instantiate(q)), unitId));
 }
 // 문제은행 문제 → 표준 모양 (적용 장면은 mech/meaning, 고난도는 hints[3]·write 를 그대로 싣는다)
@@ -204,9 +205,9 @@ function pickN(list, n, seed) {
   return a.slice(0, n);
 }
 // ② 적용 장면 (문제은행 전부 또는 unit.apply.n 개)
-export async function applySet(unitId, { all = false, seed = null } = {}) {
+export async function applySet(unitId, { all = false, seed = null, ok = null } = {}) {
   const u = await getUnit(unitId);
-  return pickN(await getBank(unitId, 'apply', { all, seed }), u.apply.n || 2, seed);
+  return pickN(await getBank(unitId, 'apply', { all, seed, ok }), u.apply.n || 2, seed);
 }
 // ③ 드릴 n문제 (단원 drill.types 를 고르게 섞음). seed: daySeed(unitId, {sid, round})
 export async function drillSet(unitId, { seed = null } = {}) {
@@ -215,17 +216,17 @@ export async function drillSet(unitId, { seed = null } = {}) {
   return withSeed(seed, () => genSet(u.drill.types, u.drill.n || 10));
 }
 // ④ 응용: 문제은행(템플릿) + 생성기 섞어 n문제
-export async function useSet(unitId, { all = false, seed = null } = {}) {
+export async function useSet(unitId, { all = false, seed = null, ok = null } = {}) {
   await init();
   const u = await getUnit(unitId);
   const n = u.use.n || 5;
-  const bank = pickN(await getBank(unitId, 'use', { all, seed }), n, seed);
+  const bank = pickN(await getBank(unitId, 'use', { all, seed, ok }), n, seed);
   const need = Math.max(0, n - bank.length);
   return [...bank, ...(need && u.use.gen ? withSeed(seed == null ? null : seed + '|gen', () => genSet(u.use.gen, need)) : [])].slice(0, n);
 }
 // ⑤ 생각 고난도: 문제은행에서 unit.deep.n 개
-export async function deepSet(unitId, { all = false, seed = null } = {}) {
+export async function deepSet(unitId, { all = false, seed = null, ok = null } = {}) {
   const u = await getUnit(unitId);
-  return pickN(await getBank(unitId, 'deep', { all, seed }), u.deep.n || 1, seed);
+  return pickN(await getBank(unitId, 'deep', { all, seed, ok }), u.deep.n || 1, seed);
 }
 export { mountWidget, WIDGETS } from './widgets/index.js';

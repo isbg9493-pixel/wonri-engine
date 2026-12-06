@@ -1,0 +1,25 @@
+// MKL 은행 연결 도구(v1/bank-client.js) 시험 — 가짜 Firebase(tools/fakefb)로 로그인·적립·상한·중복·되돌리기 확인
+// 실행: node tools/check-bank-client.mjs
+import { connectHub, isEasyPin, earnMessage, dayNo } from '../v1/bank-client.js';
+const hub = await connectHub('k.proj.asia-southeast1', { sdk: new URL('./fakefb/', import.meta.url).href });
+const D=globalThis.__DB; Object.assign(D,{roster:{s07:{no:7,name:'민준'},s03:{no:3,name:'서연'},s09:{no:9,name:'x',active:false}},pinset:{},pins:{},bank:{apps:{wonri:{name:'원리',cap:10,max:5,on:true}}}});
+const ok=(c,m)=>{if(!c){console.log('❌',m);process.exitCode=1}else console.log('✅',m)};
+const ro=await hub.roster(); ok(ro.length===2&&ro[0].no===3,'명단 정렬·전학 제외');
+ok(!(await hub.hasPin('s07')),'PIN 없음');
+ok(isEasyPin('1234')&&isEasyPin('7777')&&!isEasyPin('2580'),'쉬운 PIN');
+ok(await hub.createPin('s07','2580')===true,'PIN 만들기');
+ok(D.bind.U1.s==='s07'&&D.pins.s07==='2580'&&D.pinset.s07===true,'bind·pins 한 번에');
+ok(await hub.resume()==='s07','다시 들어오기');
+await hub.start('s07');
+let r=await hub.earn('wonri',3,'응용','wonri:e5-mix:use',{perDay:true}); ok(r.got===3,'적립 3');
+r=await hub.earn('wonri',3,'응용','wonri:e5-mix:use',{perDay:true}); ok(r.reason==='dup','같은 날 중복');
+r=await hub.earn('wonri',5,'고난도','wonri:e5-mix:deep',{perDay:true}); ok(r.got===5,'적립 5');
+r=await hub.earn('wonri',5,'고난도','wonri:e5-avg:deep',{perDay:true}); ok(r.got===2&&hub.today('wonri')===10,'상한까지만 2');
+r=await hub.earn('wonri',5,'x','wonri:e5-rule:deep',{perDay:true}); ok(r.reason==='cap','상한 0');
+ok(hub.balance()===10,'잔액 10 '+hub.balance());
+const dn=dayNo(hub.now()); ok(D.bank.daily.s07[dn].wonri===10,'daily 기록');
+r=await hub.revoke('wonri:e5-avg:deep',{perDay:true}); ok(r.back===2&&hub.balance()===8&&hub.today('wonri')===10,'되돌리기(하루 합계 유지)');
+ok(earnMessage({reason:'ok',got:3})==='💰 MKL +3','메시지');
+await hub.logout(); ok(!D.bind.U1&&hub.sid===null,'로그아웃');
+r=await hub.earn('wonri',1,'x','y'); ok(r.reason==='nologin','로그아웃 뒤 적립 막힘');
+process.exit();

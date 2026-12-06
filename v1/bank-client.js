@@ -1,0 +1,179 @@
+// MKL 학급 은행 연결 도구 (PLAN §5.4·§6) — classcheck(허브) 밖의 앱이 함께 쓴다
+//
+// 하는 일
+//   1) classcheck Firebase 를 '두 번째 앱'(이름 mkl-hub)으로 연다 → 앱 자기 Firebase 와 따로 논다
+//   2) 학생 로그인: 명단(roster) → PIN 정했나(pinset) → bind/{uid} 저장. classcheck 학생 화면과 똑같은 규약
+//   3) 적립·되돌리기: classcheck/js/bank.js 의 earn·revoke 와 같은 모양으로 장부에 한 줄 + 하루 합계를 한 번에 쓴다
+//      (보안 규칙이 상한·날 번호·금액을 직접 확인한다 — 여기서 숫자를 속여도 서버가 거절)
+//
+// 쓰는 법
+//   const hub = await connectHub('apiKey.projectId.region', { sdk: 'https://www.gstatic.com/firebasejs/10.12.2/' });
+//   const sid = await hub.resume();                 // 이 기기가 이미 로그인돼 있으면 sid, 아니면 null
+//   const list = await hub.roster();                // [{sid, no, name}]
+//   await hub.hasPin(sid) ? hub.login(sid, pin) : hub.createPin(sid, pin);
+//   await hub.start(sid); hub.onChange(fn);         // 내 장부·오늘 적립·앱 상한 듣기
+//   await hub.earn('wonri', 3, '🧭 혼합 계산 응용 통과', 'wonri:e5-mix:use', { perDay: true });
+// 화면(DOM)은 없다. 시간은 서버 시각(.info/serverTimeOffset) 기준.
+
+const KST = 9 * 3600e3, DAY = 86400e3;
+const pad2 = (n) => String(n).padStart(2, '0');
+export const dayNo = (ms) => Math.floor((ms + KST) / DAY);
+// 보여 주기용 날짜 글자 (classcheck 와 같게 기기 날짜)
+export const dayOf = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// 1111·1234·9876 같은 쉬운 PIN (classcheck 와 같은 기준)
+export const isEasyPin = (v) => /^(\d)\1{3}$/.test(v) || '0123456789'.includes(v) || '9876543210'.includes(v);
+
+// 연결 코드(apiKey.projectId.region) → firebaseConfig  (classcheck/js/fb.js 와 같다)
+export function configFromCode(code) {
+  const p = String(code || '').trim().split('.');
+  if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+  const [apiKey, projectId, region] = p;
+  const databaseURL = region === 'us-central1'
+    ? 'https://' + projectId + '-default-rtdb.firebaseio.com'
+    : 'https://' + projectId + '-default-rtdb.' + region + '.firebasedatabase.app';
+  return { apiKey, authDomain: projectId + '.firebaseapp.com', projectId, databaseURL };
+}
+
+const timeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg || 'timeout')), ms))]);
+
+export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebasejs/10.12.2/', name = 'mkl-hub', wait = 9000 } = {}) {
+  const cfg = configFromCode(code);
+  if (!cfg) throw new Error('BAD_CODE');
+  const [F, A, D] = await timeout(Promise.all([
+    import(sdk + 'firebase-app.js'), import(sdk + 'firebase-auth.js'), import(sdk + 'firebase-database.js'),
+  ]), wait, 'SDK_TIMEOUT');
+  // 같은 이름의 앱이 이미 있으면(반 코드를 다시 넣은 경우) 그대로 쓴다. 연결 코드가 바뀌었으면 지우고 새로
+  let app = F.getApps().find((a) => a.name === name);
+  if (app && app.options.projectId !== cfg.projectId) { await F.deleteApp(app); app = null; }
+  if (!app) app = F.initializeApp(cfg, name);
+  const auth = A.getAuth(app);
+  const user = await timeout(new Promise((res, rej) => {
+    const off = A.onAuthStateChanged(auth, (u) => { if (u) { off(); res(u); } });
+    A.signInAnonymously(auth).catch((e) => { off(); rej(e); });
+  }), wait, 'AUTH_TIMEOUT');
+  const db = D.getDatabase(app);
+  const R = (p) => (p ? D.ref(db, p) : D.ref(db));
+  let offset = 0;
+  D.onValue(R('.info/serverTimeOffset'), (s) => { offset = Number(s.val()) || 0; });
+
+  const get = (p) => D.get(R(p)).then((s) => s.val());
+  const subs = new Set();
+  let offs = [];
+  const H = {
+    uid: user.uid, projectId: cfg.projectId,
+    sid: null, apps: {}, ledger: {}, daily: {}, season: null,
+    denied: false,          // 은행 읽기가 막힘 = classcheck 보안 규칙이 옛것
+    now: () => Date.now() + offset,
+
+    // ---------- 로그인 ----------
+    async className() { return ((await get('meta').catch(() => null)) || {}).name || ''; },
+    async roster() {
+      const r = (await get('roster')) || {};
+      return Object.keys(r).map((sid) => ({ sid, no: Number(r[sid].no), name: String(r[sid].name || ''), active: r[sid].active }))
+        .filter((x) => x.active !== false && x.no > 0).sort((a, b) => a.no - b.no);
+    },
+    hasPin: (sid) => get('pinset/' + sid).then((v) => !!v, () => false),
+    // 이 기기의 로그인이 아직 유효한가 (PIN 이 바뀌거나 지워지면 규칙이 읽기를 막는다)
+    probe: (sid) => get('checks/_probe/' + sid).then(() => true, () => false),
+    async resume() {
+      const b = await get('bind/' + user.uid).catch(() => null);
+      return b && b.s && (await H.probe(b.s)) ? b.s : null;
+    },
+    async login(sid, pin) {
+      try { await D.set(R('bind/' + user.uid), { s: sid, p: String(pin) }); return true; } catch (e) { return false; }
+    },
+    // 처음 PIN 정하기: PIN·정함 표시·로그인을 한 번에 (규칙: PIN 이 아직 없을 때만) → true | 'exists'
+    async createPin(sid, pin) {
+      try {
+        await D.update(R(), { ['pins/' + sid]: String(pin), ['pinset/' + sid]: true, ['bind/' + user.uid]: { s: sid, p: String(pin) } });
+        return true;
+      } catch (e) { return 'exists'; }
+    },
+    async logout() {
+      H.stop();
+      await D.remove(R('bind/' + user.uid)).catch(() => {});
+      H.sid = null;
+    },
+
+    // ---------- 듣기 ----------
+    onChange(fn) { subs.add(fn); return () => subs.delete(fn); },
+    stop() { offs.forEach((f) => f()); offs = []; H.ledger = {}; H.daily = {}; },
+    // 내 장부·오늘 적립·앱 상한을 듣기 시작. 첫 값이 오면(또는 4초 뒤) 풀린다
+    start(sid) {
+      H.stop(); H.sid = sid; H.denied = false;
+      const emit = () => subs.forEach((f) => { try { f(H); } catch (e) {} });
+      const got = new Set();
+      return new Promise((done) => {
+        const mark = (k) => { got.add(k); if (got.has('apps') && got.has('ledger') && got.has('daily')) done(H); };
+        const listen = (p, k, set, fatal = true) => offs.push(D.onValue(R(p), (s) => { set(s.val()); mark(k); emit(); },
+          () => { if (fatal) H.denied = true; mark(k); emit(); }));
+        listen('bank/apps', 'apps', (v) => { H.apps = v || {}; });
+        listen('bank/ledger/' + sid, 'ledger', (v) => { H.ledger = v || {}; });
+        listen('bank/daily/' + sid, 'daily', (v) => { H.daily = v || {}; });
+        listen('bank/season', 'season', (v) => { H.season = v || null; }, false); // 시즌은 못 읽어도 괜찮다
+        setTimeout(() => done(H), 4000);
+      });
+    },
+
+    // ---------- 읽기 도우미 ----------
+    balance() { return Object.values(H.ledger || {}).reduce((a, e) => a + (Number(e && e.amt) || 0), 0); },
+    today(app) { return Number(((H.daily || {})[dayNo(H.now())] || {})[app]) || 0; },
+    cap(app) { const a = (H.apps || {})[app]; return a && a.on === true ? Number(a.cap) || 0 : 0; },
+    isOn(app) { const a = (H.apps || {})[app]; return !!(a && a.on === true); },
+    activeEntry(ref, perDay) {
+      const L = H.ledger || {}, day = dayOf(new Date(H.now()));
+      const hit = Object.keys(L).filter((id) => { const e = L[id]; return e && e.ref === ref && e.amt > 0 && !L['u_' + id] && (!perDay || e.day === day); })
+        .sort((a, b) => (L[b].at || 0) - (L[a].at || 0))[0];
+      return hit ? [hit, L[hit]] : null;
+    },
+
+    // ---------- 적립 ----------
+    // → {got, reason:'ok'|'cap'|'dup'|'off'|'denied'|'nologin'}
+    async earn(app, amt, why, ref, { perDay = false } = {}) {
+      if (!H.sid) return { got: 0, reason: 'nologin' };
+      const a = (H.apps || {})[app];
+      if (!a || a.on !== true) return { got: 0, reason: 'off' };
+      const now = H.now(), day = dayOf(new Date(now)), dn = dayNo(now);
+      if (ref && H.activeEntry(ref, perDay)) return { got: 0, reason: 'dup' };
+      const cur = Number(((H.daily || {})[dn] || {})[app]) || 0;
+      const give = Math.min(Number(amt) || 0, Number(a.max) || 0, (Number(a.cap) || 0) - cur);
+      if (give <= 0) return { got: 0, reason: 'cap' };
+      const e = { app, amt: give, why: String(why || '').slice(0, 40), at: now, day, dn };
+      if (ref) e.ref = String(ref).slice(0, 60);
+      const id = newId();
+      try {
+        await D.update(R(), { ['bank/ledger/' + H.sid + '/' + id]: e, ['bank/daily/' + H.sid + '/' + dn + '/' + app]: cur + give });
+      } catch (er) { return { got: 0, reason: 'denied', error: er }; }
+      H.ledger = { ...H.ledger, [id]: e };
+      H.daily = { ...H.daily, [dn]: { ...(H.daily[dn] || {}), [app]: cur + give } };
+      subs.forEach((f) => { try { f(H); } catch (x) {} });
+      return { got: give, reason: 'ok' };
+    },
+    // 받은 줄을 정확히 반대로 (하루 합계는 줄지 않는다 — 규칙과 같음)
+    async revoke(ref, { perDay = false } = {}) {
+      if (!H.sid) return { back: 0, reason: 'nologin' };
+      const hit = H.activeEntry(ref, perDay);
+      if (!hit) return { back: 0, reason: 'none' };
+      const [id, e0] = hit, now = H.now();
+      const e = { app: e0.app, amt: -e0.amt, why: ('↩️ 취소: ' + e0.why).slice(0, 40), at: now, day: dayOf(new Date(now)), dn: dayNo(now), ref: e0.ref, undo: id };
+      try { await D.update(R(), { ['bank/ledger/' + H.sid + '/u_' + id]: e }); }
+      catch (er) { return { back: 0, reason: 'denied', error: er }; }
+      H.ledger = { ...H.ledger, ['u_' + id]: e };
+      return { back: e0.amt, reason: 'ok' };
+    },
+  };
+  return H;
+}
+
+// 적립 결과 → 아이에게 보여 줄 한 줄 (앱마다 같은 말투)
+export function earnMessage(r, appName = 'MKL') {
+  if (!r) return '';
+  if (r.reason === 'ok') return `💰 ${appName} +${r.got}`;
+  if (r.reason === 'cap') return `오늘 ${appName}은 다 모았어요`;
+  if (r.reason === 'dup') return `이 활동 ${appName}은 오늘 이미 받았어요`;
+  if (r.reason === 'off') return `지금은 ${appName} 적립이 꺼져 있어요`;
+  if (r.reason === 'denied') return `${appName} 저장이 안 됐어요. 선생님께 말씀드려요`;
+  return '';
+}

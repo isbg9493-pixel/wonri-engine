@@ -1,0 +1,19 @@
+/* 엔진 문제 모양 공용 스타일 — 앱이 문제를 담는 상자에 class="wq" 를 붙이고 이 파일을 한 번 불러온다.
+   색은 앱 CSS 변수(--ink 등)가 있으면 따르고, 없으면 기본값. 앱 쪽 스타일을 덮지 않게 .wq 안에서만. */
+.wq { --wq-ink: var(--ink, #1b1f3b); --wq-em: #d4536a; }
+.wq .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; }
+.wq .frac b { border-bottom: 2px solid currentColor; padding: 0 3px; font-weight: inherit; }
+.wq .frac i { font-style: normal; }
+.wq .em { color: var(--wq-em); font-weight: 800; }
+.wq u.first { text-decoration-color: var(--wq-em); text-decoration-thickness: 3px; }
+.wq .bigtext { font-size: 1.5em; font-weight: 800; margin: 6px 0; }
+.wq svg { max-width: 100%; height: auto; }
+.wq .viz, .wq .vis { margin: 6px auto; text-align: center; }
+.wq .tf-grid { display: grid; grid-template-columns: repeat(5, auto); gap: 2px; width: max-content; margin: 0 auto; }
+.wq .qtable { border-collapse: collapse; margin: 8px auto; font-size: 1.1em; background: #fff; }
+.wq .qtable td, .wq .qtable th { border: 2px solid var(--wq-ink); padding: 4px 12px; text-align: center; }
+.wq .qtable th { background: #fff6e3; }
+.wq .numcard { display: inline-flex; align-items: center; justify-content: center; }
+.wq .center { text-align: center; }
+.wq .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.wq .stack { display: flex; flex-direction: column; gap: 4px; align-items: center; }
