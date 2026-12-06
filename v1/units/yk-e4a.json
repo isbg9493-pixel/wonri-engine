@@ -1,0 +1,49 @@
+{
+ "id": "yk-e4a",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "큰 수와 10배",
+ "area": "수 감각",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "src": "yk",
+ "didim": {
+  "slides": [
+   {
+    "title": "큰 수와 10배",
+    "text": "오늘의 원리: <strong>자리값과 어림</strong><br>🌱 씨앗: 근삿값"
+   },
+   {
+    "title": "이렇게 올라가요",
+    "text": "1. 10배·100배 → 2. 만 읽기 → 3. 어림하기 → 4. 큰 수 도전"
+   }
+  ]
+ },
+ "apply": {
+  "from": "none"
+ },
+ "drill": {
+  "types": [
+   "yk.times10",
+   "yk.placeValue",
+   "yk.roundTo"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "gen",
+  "gen": [
+   "yk.times10",
+   "yk.placeValue",
+   "yk.roundTo"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "none"
+ }
+}

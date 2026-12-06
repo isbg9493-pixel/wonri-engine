@@ -1,0 +1,47 @@
+{
+ "id": "yk-e1a",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "백 칸 판",
+ "area": "수 감각",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "src": "yk",
+ "didim": {
+  "slides": [
+   {
+    "title": "백 칸 판",
+    "text": "오늘의 원리: <strong>수의 자리</strong><br>🌱 씨앗: 10배씩 커지는 자리값"
+   },
+   {
+    "title": "이렇게 올라가요",
+    "text": "1. 몇십 몇 → 2. 오른쪽 +1, 아래 +10 → 3. 백 칸 도전"
+   }
+  ]
+ },
+ "apply": {
+  "from": "none"
+ },
+ "drill": {
+  "types": [
+   "yk.tensOnes",
+   "yk.hundredMove"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "gen",
+  "gen": [
+   "yk.tensOnes",
+   "yk.hundredMove"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "none"
+ }
+}

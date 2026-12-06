@@ -1,0 +1,49 @@
+{
+ "id": "yk-e4b",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "각도",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "src": "yk",
+ "didim": {
+  "slides": [
+   {
+    "title": "각도",
+    "text": "오늘의 원리: <strong>도형의 측정</strong><br>🌱 씨앗: 기울기와 각"
+   },
+   {
+    "title": "이렇게 올라가요",
+    "text": "1. 몇 도쯤 → 2. 일직선 180° → 3. 삼각형 세 각 → 4. 각도 도전"
+   }
+  ]
+ },
+ "apply": {
+  "from": "none"
+ },
+ "drill": {
+  "types": [
+   "yk.angleEst",
+   "yk.straightAngle",
+   "yk.triAngle"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "gen",
+  "gen": [
+   "yk.angleEst",
+   "yk.straightAngle",
+   "yk.triAngle"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "none"
+ }
+}

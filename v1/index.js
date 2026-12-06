@@ -176,7 +176,9 @@ export async function listUnits(grade, { subject = 'math' } = {}) {
   const g = await loadJSON(`./grades/${grade}${subject === 'lit' ? '-lit' : ''}.json`);
   const out = {};
   for (const [term, ids] of Object.entries(g.terms)) out[term] = await Promise.all(ids.map(getUnit));
-  return { grade: g.grade, name: g.name, terms: out };
+  // termNames(학기 대신 쓸 이름)·basic(기초 지도) 같은 덧붙임 정보도 그대로 넘긴다 (v1.3)
+  const { terms, ...rest } = g;
+  return { ...rest, terms: out };
 }
 const UNIT_CACHE = {};
 export async function getUnit(id) {

@@ -28,6 +28,8 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
   - 원본은 `tools/make-lit-e5.py` — 여기를 고치고 실행해 단원·문제은행 JSON을 만든다
   - `listUnits(grade, {subject:'lit'})` (v1.2), 고난도는 보기형(options)도 있다 → 앱은 options 가 있으면 고르기, 없으면 답 쓰기
   - 문해 위젯 3개: pieceJoin(뜻 조각 뒤집기)·tapWords(꾸미는 말 빼기/단서 찾기)·sortCards(카드 나누기)
+- **기초 지도(M7-1)**: `grades/e1~e4.json`·`e6.json` = 열칸숲 노선 단원(`units/yk-*.json`) + 몽몽 기초 연산(`units/ms-e*.json`). `tools/make-grades-yk.mjs` 가 만든다(손으로 고치지 말고 스크립트를 고쳐 다시 실행). `termNames`(학기 대신 '원리 노선'·'기초 다지기'), `basic:true`, 적용·고난도는 `{from:'none'}`(앱은 '준비 중' 칸으로 통과). 교과 단원으로 다듬은 학년은 e5처럼 손으로 만든다.
+- 열칸숲(yeolkan-forest)은 `gen/yk/` 를 실행 중에 불러 쓴다 → **gen/yk 를 고치면 열칸숲도 바로 바뀐다**(열칸숲 사본도 맞춰 둘 것).
 - 단원(5칸 계단): `grades/e5.json` → `units/{id}.json`(디딤 슬라이드·위젯, 드릴 유형, 응용 생성 유형) + `bank/{id}.json`(적용·응용·고난도 문제은행)
   - API: `listUnits(grade)` · `getUnit(id)` · `applySet` · `drillSet` · `useSet` · `deepSet` (모두 `(id, {seed, all})`) · `getBank(id, step, {all, seed})` · `mountWidget(name, el, params, {onDone, speak})`
   - 문제은행은 `reviewed: true` 만 학생에게 나간다. 교사 미리보기는 `{all: true}`
