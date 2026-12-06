@@ -1,0 +1,61 @@
+{
+ "id": "e6-prism",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "각기둥과 각뿔",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "diff",
+ "didim": {
+  "slides": [
+   {
+    "title": "기둥과 뿔",
+    "text": "위아래 밑면이 2개이고 옆면이 직사각형이면 <strong>기둥</strong>, 밑면이 1개이고 옆면이 삼각형이 모여 꼭대기에서 만나면 <strong>뿔</strong>."
+   },
+   {
+    "title": "이름은 밑면에서",
+    "text": "밑면이 오각형이면 오각기둥·오각뿔. <strong>밑면의 변의 수 n</strong> 하나만 알면 나머지가 다 풀려."
+   },
+   {
+    "title": "규칙 기계: n각기둥의 모서리",
+    "text": "□에 밑면의 변의 수를 넣으면 ○에 모서리 수가 나와. 규칙을 찾아봐!",
+    "widget": "ruleMachine",
+    "params": {
+     "k": 3,
+     "m": 0
+    }
+   },
+   {
+    "title": "외우지 말고 세는 법",
+    "text": "각기둥 모서리 = 위 n + 아래 n + 옆 n = <strong>3n</strong>, 꼭짓점 = 위 n + 아래 n = 2n, 면 = 옆 n + 밑면 2. 각뿔은 위가 꼭짓점 하나로 모였다고 생각해."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.prismCount",
+   "x.prismName"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.prismCount",
+   "x.prismName"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

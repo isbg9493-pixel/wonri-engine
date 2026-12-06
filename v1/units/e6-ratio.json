@@ -1,0 +1,62 @@
+{
+ "id": "e6-ratio",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "비와 비율",
+ "area": "변화와 관계",
+ "standards": [],
+ "line": "relation",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "비 = 기준과 견주기",
+    "text": "3 : 5 는 '5를 기준으로 3을 견준 것'. 뒤의 수가 <strong>기준량</strong>, 앞의 수가 <strong>비교하는 양</strong>."
+   },
+   {
+    "title": "비율 = 기준을 1로",
+    "text": "비율 = 비교하는 양 ÷ 기준량. 기준을 1로 보면 3 : 5 는 0.6 (= 3/5)."
+   },
+   {
+    "title": "100칸 칠하기",
+    "text": "기준을 1 대신 100으로 보면 백분율(%). 100칸 중 25칸을 칠해 봐.",
+    "widget": "percentGrid",
+    "params": {
+     "target": 25
+    }
+   },
+   {
+    "title": "여러 모습, 같은 크기",
+    "text": "25/100 = 0.25 = 25%. 분수·소수·백분율은 같은 크기를 <strong>다른 기준으로</strong> 말한 거야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.ratioValue",
+   "x.percentOf",
+   "yk.ratioScale",
+   "yk.speedCalc"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.percentOf",
+   "yk.speedCalc"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "e6-prop",
+ "subject": "math",
+ "grade": "e6",
+ "term": 2,
+ "title": "비례식과 비례배분",
+ "area": "변화와 관계",
+ "standards": [],
+ "line": "relation",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "같은 배로 바꿔도 같은 비",
+    "text": "2 : 3 의 두 수에 똑같이 4를 곱하면 8 : 12. 비율은 그대로라서 <strong>2 : 3 = 8 : 12</strong> 라고 쓸 수 있어 — 이게 비례식."
+   },
+   {
+    "title": "바깥끼리, 안끼리",
+    "text": "2 : 3 = 8 : 12 에서 바깥(2 × 12 = 24)과 안(3 × 8 = 24)의 곱이 같아. 모르는 수를 찾을 때 쓸 수 있어."
+   },
+   {
+    "title": "비로 나누어 주기",
+    "text": "구슬을 형 : 동생 = 2 : 3 으로 나눠 봐. 한 바퀴에 5개씩!",
+    "widget": "shareBeads",
+    "params": {
+     "a": 2,
+     "b": 3,
+     "total": 20
+    }
+   },
+   {
+    "title": "비례배분 = 비의 합으로 나누기",
+    "text": "전체를 (2 + 3) 묶음으로 나누고, 형은 그중 2묶음, 동생은 3묶음. 형 몫 = 전체 × 2/5."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.propRatio",
+   "x.propShare",
+   "x.simplifyRatio",
+   "yk.propTable"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.propShare",
+   "x.propRatio"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

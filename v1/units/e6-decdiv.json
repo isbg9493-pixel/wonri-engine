@@ -1,0 +1,52 @@
+{
+ "id": "e6-decdiv",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "소수의 나눗셈 (1)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "소수는 0.1이 몇 개",
+    "text": "4.8 은 0.1이 48개. 4.8 ÷ 4 는 <strong>48개 ÷ 4 = 12개</strong> → 0.1이 12개 = 1.2. 소수를 자연수 개수로 바꾸면 쉬워져."
+   },
+   {
+    "title": "몫이 1보다 작을 때",
+    "text": "1.47 ÷ 3 은 0.01이 147개 → 49개 → 0.49. 몫의 소수점은 나누어지는 수의 소수점 <strong>바로 위</strong>!"
+   },
+   {
+    "title": "0을 내려 계속",
+    "text": "1.2 ÷ 5 처럼 나누어떨어지지 않으면 1.20 으로 보고 0.01이 120개 → 24개 → 0.24. 소수 끝에 0을 붙여도 크기는 그대로야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.decDivNat",
+   "x.decDivNatZero"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.decDivNat",
+   "x.decDivNatZero"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

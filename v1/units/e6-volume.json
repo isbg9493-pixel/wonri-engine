@@ -1,0 +1,62 @@
+{
+ "id": "e6-volume",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "직육면체의 부피와 겉넓이",
+ "area": "도형과 측정",
+ "standards": [],
+ "line": "area",
+ "tool": "rect",
+ "didim": {
+  "slides": [
+   {
+    "title": "부피 = 쌓기나무 몇 개",
+    "text": "한 모서리 1cm인 쌓기나무(1㎤)가 몇 개 들어가는지가 부피야. 바닥을 깔고 층을 올려 봐.",
+    "widget": "cubeStack",
+    "params": {
+     "a": 4,
+     "b": 3,
+     "max": 5
+    }
+   },
+   {
+    "title": "바닥 × 층",
+    "text": "바닥에 가로 × 세로 개가 깔리고, 그게 높이만큼 쌓이니까 <strong>부피 = 가로 × 세로 × 높이</strong>."
+   },
+   {
+    "title": "1㎥ 안에는?",
+    "text": "1m = 100cm. 1㎥ 상자에 1㎤ 쌓기나무가 100 × 100 × 100 = <strong>1000000개</strong> 들어가."
+   },
+   {
+    "title": "겉넓이 = 펼쳐서 더하기",
+    "text": "직육면체를 펼치면 같은 면이 두 개씩 세 쌍. 겉넓이 = (세 면의 넓이 합) × 2."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.cuboidVolume",
+   "x.cuboidSurface"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.cuboidVolume",
+   "x.cuboidSurface"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

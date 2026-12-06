@@ -1,0 +1,51 @@
+{
+ "id": "e6-decdiv2",
+ "subject": "math",
+ "grade": "e6",
+ "term": 2,
+ "title": "소수의 나눗셈 (2)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "같은 배로 키워도 몫은 그대로",
+    "text": "6 ÷ 2 = 3, 60 ÷ 20 = 3, 600 ÷ 200 = 3. 나누는 수와 나누어지는 수를 <strong>똑같이 10배, 100배</strong> 해도 몫은 같아."
+   },
+   {
+    "title": "소수 ÷ 소수 → 자연수 ÷ 자연수",
+    "text": "7.2 ÷ 0.9 는 둘 다 10배 → 72 ÷ 9 = 8. 나누는 수를 자연수로 만들면 끝!"
+   },
+   {
+    "title": "몫이 끝나지 않으면",
+    "text": "29 ÷ 6 = 4.833… 처럼 끝나지 않으면 <strong>반올림</strong>해서 필요한 자리까지 나타내."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.decDivDec",
+   "x.decDivRound"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.decDivDec"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

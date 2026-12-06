@@ -19,6 +19,11 @@ const LOADERS = {
   pieceJoin: () => import('./pieceJoin.js'),
   tapWords: () => import('./tapWords.js'),
   sortCards: () => import('./sortCards.js'),
+  // 초6 (M7-2)
+  fitCount: () => import('./fitCount.js'),
+  circleSlice: () => import('./circleSlice.js'),
+  percentGrid: () => import('./percentGrid.js'),
+  shareBeads: () => import('./shareBeads.js'),
 };
 export const WIDGETS = Object.keys(LOADERS);
 export async function mountWidget(name, el, params = {}, opts = {}) {

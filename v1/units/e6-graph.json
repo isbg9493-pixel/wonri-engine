@@ -1,0 +1,56 @@
+{
+ "id": "e6-graph",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "여러 가지 그래프",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "전체가 하나의 띠",
+    "text": "띠그래프는 전체를 긴 띠 하나(100%)로 보고 항목마다 칸을 나눠. 원그래프는 그 띠를 둥글게 말아 놓은 거야."
+   },
+   {
+    "title": "100칸으로 보는 연습",
+    "text": "전체를 100칸으로 생각하면 칸 수가 곧 %. 40칸 칠해 봐.",
+    "widget": "percentGrid",
+    "params": {
+     "target": 40
+    }
+   },
+   {
+    "title": "모두 더하면 100%",
+    "text": "모든 항목의 백분율을 더하면 언제나 100%. 하나가 비어 있으면 <strong>100에서 나머지를 빼면</strong> 돼."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.bandGraph",
+   "x.circleGraphPct"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.bandGraph",
+   "x.circleGraphPct"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

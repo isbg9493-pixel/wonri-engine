@@ -1,0 +1,247 @@
+{
+ "unit": "e6-fracdiv2",
+ "items": [
+  {
+   "id": "e6-fracdiv2-apply-01",
+   "step": "apply",
+   "tool": "sameShape",
+   "text": "{frac(a,d)} ÷ {frac(b,d)} = ?",
+   "answer": "{frac(a,b)}",
+   "reviewed": false,
+   "vars": {
+    "d": {
+     "pick": [
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    "a": {
+     "r": [
+      2,
+      11
+     ]
+    },
+    "b": {
+     "r": [
+      1,
+      5
+     ]
+    }
+   },
+   "where": "a<d && b<a && gcd(a,b)===1 && frac(a,d).indexOf('/')>0 && frac(b,d).indexOf('/')>0",
+   "options": [
+    "{frac(a*b,d*d)}",
+    "{frac(b,a)}",
+    "{frac(a+b,d)}"
+   ],
+   "mech": {
+    "title": "뒤집어 곱하기 (왜인지 모른 채)",
+    "steps": [
+     "나누는 분수를 뒤집는다",
+     "곱하고 약분한다"
+    ]
+   },
+   "meaning": {
+    "title": "같은 조각으로 맞추기",
+    "steps": [
+     "두 분수를 분모 {d}로 맞추면 {a}/{d} ÷ {b}/{d}",
+     "{b}조각이 {a}조각 안에 몇 번? → {a} ÷ {b}",
+     "= {frac(a,b)}"
+    ]
+   }
+  },
+  {
+   "id": "e6-fracdiv2-apply-02",
+   "step": "apply",
+   "tool": "times",
+   "text": "{k} ÷ {c}/{d} = ?",
+   "answer": "{frac(k*d,c)}",
+   "reviewed": false,
+   "vars": {
+    "k": {
+     "r": [
+      2,
+      6
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      7
+     ]
+    }
+   },
+   "where": "c<d && gcd(c,d)===1",
+   "options": [
+    "{frac(k*c,d)}",
+    "{frac(c,k*d)}",
+    "{frac(k,c*d)}"
+   ],
+   "mech": {
+    "title": "공식대로",
+    "steps": [
+     "÷ {c}/{d} → × {d}/{c}",
+     "{k} × {d}/{c} = {frac(k*d,c)}"
+    ]
+   },
+   "meaning": {
+    "title": "1 안에 몇 번",
+    "steps": [
+     "1 안에 {c}/{d}가 {frac(d,c)}번",
+     "{k} 안에는 그 {k}배",
+     "→ {frac(k*d,c)}"
+    ]
+   }
+  },
+  {
+   "id": "e6-fracdiv2-use-01",
+   "step": "use",
+   "tool": "sameShape",
+   "text": "{n}는 우유 {frac(a,d)}L를 {frac(b,d)}L씩 컵에 나눠 담으려고 해. 컵은 몇 개 필요할까?",
+   "answer": "{a/b}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "d": {
+     "pick": [
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "b": {
+     "r": [
+      1,
+      3
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      5
+     ]
+    }
+   },
+   "calc": {
+    "a": "b*k"
+   },
+   "where": "b*k<d*2",
+   "options": [
+    "{a/b+1}",
+    "{a*b}",
+    "{d}"
+   ],
+   "hint": "같은 조각(분모 {d})으로 맞춰서 세어 봐.",
+   "explain": "{a}/{d} ÷ {b}/{d} = {a} ÷ {b} = {a/b}개"
+  },
+  {
+   "id": "e6-fracdiv2-use-02",
+   "step": "use",
+   "tool": "times",
+   "text": "넓이가 {frac(p,q)}㎡이고 세로가 {frac(c,d)}m인 직사각형의 가로는 몇 m?",
+   "answer": "{mixed(p*d,q*c)}",
+   "reviewed": false,
+   "vars": {
+    "p": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "q": {
+     "r": [
+      2,
+      7
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "p<q && c<d && gcd(p,q)===1 && gcd(c,d)===1",
+   "options": [
+    "{mixed(p*c,q*d)}",
+    "{mixed(q*c,p*d)}",
+    "{mixed(p+c,q+d)}"
+   ],
+   "hint": "가로 = 넓이 ÷ 세로",
+   "explain": "{p}/{q} ÷ {c}/{d} = {p}/{q} × {d}/{c} = {mixed(p*d,q*c)}m"
+  },
+  {
+   "id": "e6-fracdiv2-deep-01",
+   "step": "deep",
+   "tool": "times",
+   "text": "어떤 수에 {c}/{d}를 곱했더니 {frac(a,b)}가 되었어. 어떤 수를 {c}/{d}로 나누면?",
+   "answer": "{mixed(a*d*d,b*c*c)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      7
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      3
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      5
+     ]
+    }
+   },
+   "where": "a<b && c<d && gcd(a,b)===1 && gcd(c,d)===1",
+   "options": [
+    "{mixed(a,b)}",
+    "{mixed(a*d,b*c)}",
+    "{mixed(a*c*c,b*d*d)}"
+   ],
+   "hints": [
+    "왜 어렵지? 곱하기와 나누기가 섞여 있고 어떤 수도 몰라.",
+    "뭐가 쉽지? 곱한 것을 거꾸로 나누면 어떤 수가 나와.",
+    "쉬운 걸로 바꾸자: 어떤 수 = {frac(a,b)} ÷ {c}/{d}, 그걸 다시 ÷ {c}/{d}."
+   ],
+   "explain": "어떤 수 = {frac(a,b)} × {d}/{c} = {mixed(a*d,b*c)}, 다시 ÷ {c}/{d} → {mixed(a*d*d,b*c*c)}",
+   "write": "어떤 수를 먼저 찾은 방법을 한 줄로 써 봐."
+  }
+ ]
+}

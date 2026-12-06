@@ -1,0 +1,56 @@
+{
+ "id": "e6-space",
+ "subject": "math",
+ "grade": "e6",
+ "term": 2,
+ "title": "공간과 입체",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "보이지 않는 곳까지",
+    "text": "쌓기나무는 앞에서만 보면 뒤에 숨은 것이 안 보여. <strong>위에서 본 모양</strong>에 칸마다 쌓은 개수를 쓰면 숨은 것까지 셀 수 있어."
+   },
+   {
+    "title": "층 쌓기",
+    "text": "바닥을 깔고 층을 올려 봐. 층마다 몇 개인지 세면 전체가 보여.",
+    "widget": "cubeStack",
+    "params": {
+     "a": 3,
+     "b": 2,
+     "max": 3
+    }
+   },
+   {
+    "title": "층별로 나눠 세기",
+    "text": "1층에 몇 개, 2층에 몇 개, 3층에 몇 개 — <strong>층으로 나누면</strong> 복잡한 모양도 셀 수 있어."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.stackCount"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.stackCount"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

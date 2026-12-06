@@ -1,0 +1,62 @@
+{
+ "id": "e6-fracdiv2",
+ "subject": "math",
+ "grade": "e6",
+ "term": 2,
+ "title": "분수의 나눗셈 (2)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "몇 번 들어갈까",
+    "text": "3/4 ÷ 1/8 은 '3/4 안에 1/8이 몇 번 들어가나'. 직접 채워 봐!",
+    "widget": "fitCount",
+    "params": {
+     "a": [
+      3,
+      4
+     ],
+     "b": [
+      1,
+      8
+     ]
+    }
+   },
+   {
+    "title": "같은 조각으로 맞추면",
+    "text": "3/4 = 6/8. 1/8 조각이 6개 → 6 ÷ 1 = 6. 분모를 같게 맞추면 <strong>분자끼리 나누기</strong>가 돼."
+   },
+   {
+    "title": "1 안에는 몇 번?",
+    "text": "1 안에 2/3는 3/2번 들어가. 그래서 ÷ 2/3 는 × 3/2 와 같아 — <strong>나누는 분수를 뒤집어 곱하기</strong>의 까닭이야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.fracDivFrac",
+   "x.fracDivFracMul"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fracDivFracMul"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

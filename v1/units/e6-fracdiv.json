@@ -1,0 +1,61 @@
+{
+ "id": "e6-fracdiv",
+ "subject": "math",
+ "grade": "e6",
+ "term": 1,
+ "title": "분수의 나눗셈 (1)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "나눗셈의 몫은 분수로",
+    "text": "피자 3판을 4명이 나누면? 한 판씩 4조각으로 잘라 한 사람이 판마다 1조각 → <strong>3 ÷ 4 = 3/4</strong>. 나누어떨어지지 않아도 분수로 정확히 나타낼 수 있어."
+   },
+   {
+    "title": "조각을 다시 나누기",
+    "text": "4/5 ÷ 2 는 칠한 4조각을 2묶음으로 → 2/5. 그런데 3/5 ÷ 2 는? 3조각은 2로 안 나눠져. 그럴 땐 조각마다 <strong>2개로 잘게 쪼개면</strong> 6/10 → 3/10!"
+   },
+   {
+    "title": "잘게 쪼개 보기",
+    "text": "막대를 쪼개거나 합쳐 봐. 칠한 크기는 그대로인데 조각 수만 바뀌지?",
+    "widget": "fracZoom",
+    "params": {
+     "n": 3,
+     "d": 5,
+     "maxD": 30
+    }
+   },
+   {
+    "title": "÷ 자연수 = × 1/자연수",
+    "text": "2로 나누는 건 2/1 쪽으로 똑같이 나누는 것, 곧 <strong>절반(× 1/2)</strong>을 구하는 것과 같아."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.fracDivNat",
+   "x.fracDivWhole"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fracDivWhole"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

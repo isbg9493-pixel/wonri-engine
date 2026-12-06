@@ -1,19 +1,22 @@
 {
  "grade": "e6",
  "name": "6학년",
- "termNames": {
-  "1": "원리 노선",
-  "2": "기초 다지기"
- },
- "basic": true,
  "terms": {
   "1": [
-   "yk-e6a",
-   "yk-e6b",
-   "yk-e6c"
+   "e6-fracdiv",
+   "e6-prism",
+   "e6-decdiv",
+   "e6-ratio",
+   "e6-graph",
+   "e6-volume"
   ],
   "2": [
-   "ms-e6"
+   "e6-fracdiv2",
+   "e6-decdiv2",
+   "e6-space",
+   "e6-prop",
+   "e6-circle",
+   "e6-solid"
   ]
  }
 }

@@ -1,0 +1,263 @@
+{
+ "unit": "e6-fracdiv",
+ "items": [
+  {
+   "id": "e6-fracdiv-apply-01",
+   "step": "apply",
+   "tool": "split",
+   "text": "{a}/{b} ÷ {k} = ?",
+   "answer": "{frac(a,b*k)}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      8
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      5
+     ]
+    }
+   },
+   "where": "a<b && a%k!==0 && gcd(a,b)===1",
+   "options": [
+    "{frac(a*k,b)}",
+    "{frac(a,b+k)}",
+    "{frac(a,k)}"
+   ],
+   "mech": {
+    "title": "공식대로",
+    "steps": [
+     "÷ {k} 를 × 1/{k} 로 바꾼다",
+     "{a}/{b} × 1/{k} = {a}/{b*k}"
+    ]
+   },
+   "meaning": {
+    "title": "조각을 잘게 쪼개기",
+    "steps": [
+     "{a}조각은 {k}묶음으로 안 나눠져",
+     "조각마다 {k}개로 쪼개면 {a*k}/{b*k}",
+     "{a*k}조각 ÷ {k} = {a}조각 → {frac(a,b*k)}"
+    ]
+   }
+  },
+  {
+   "id": "e6-fracdiv-apply-02",
+   "step": "apply",
+   "tool": "split",
+   "text": "끈 {a}m를 {k}명이 똑같이 나누면 한 명은 몇 m?",
+   "answer": "{frac(a,k)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      2,
+      9
+     ]
+    },
+    "k": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a<k && gcd(a,k)===1",
+   "options": [
+    "{frac(k,a)}",
+    "{frac(1,k)}",
+    "{frac(a,k+1)}"
+   ],
+   "mech": {
+    "title": "나눗셈 몫 구하기",
+    "steps": [
+     "{a} ÷ {k} 를 세로셈으로",
+     "몫이 0이라 당황한다"
+    ]
+   },
+   "meaning": {
+    "title": "1m씩 나눠 보기",
+    "steps": [
+     "1m를 {k}명이 나누면 한 명 1/{k}m",
+     "끈이 {a}m니까 1/{k}이 {a}개",
+     "→ {a}/{k}m"
+    ]
+   }
+  },
+  {
+   "id": "e6-fracdiv-use-01",
+   "step": "use",
+   "tool": "split",
+   "text": "{n}는 주스 {a}/{b}L를 컵 {k}개에 똑같이 나눠 담았어. 컵 하나에 몇 L?",
+   "answer": "{frac(a,b*k)}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      8
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      7
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      4
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1",
+   "options": [
+    "{frac(a*k,b)}",
+    "{frac(a,b)}",
+    "{frac(a,b+k)}"
+   ],
+   "hint": "{a}/{b}L를 {k}묶음으로 — 조각이 모자라면 잘게 쪼개!",
+   "explain": "{a}/{b} ÷ {k} = {a}/{b} × 1/{k} = {frac(a,b*k)}L"
+  },
+  {
+   "id": "e6-fracdiv-use-02",
+   "step": "use",
+   "tool": "split",
+   "text": "넓이가 {a}/{b}㎡인 꽃밭을 {k}칸으로 똑같이 나눴어. 한 칸의 넓이는?",
+   "answer": "{frac(a,b*k)}㎡",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      2,
+      7
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      6
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1",
+   "options": [
+    "{frac(a*k,b)}㎡",
+    "{frac(a,k)}㎡",
+    "{frac(1,b*k)}㎡"
+   ],
+   "hint": "한 칸 = 전체 ÷ {k}",
+   "explain": "{a}/{b} ÷ {k} = {frac(a,b*k)}㎡"
+  },
+  {
+   "id": "e6-fracdiv-deep-01",
+   "step": "deep",
+   "tool": "split",
+   "text": "어떤 분수를 {k}로 나누어야 할 것을 잘못하여 {k}를 곱했더니 {frac(a*k,b)}가 되었어. 바르게 계산한 값은?",
+   "answer": "{frac(a,b*k)}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      8
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      4
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1 && gcd(a*k,b)===1",
+   "options": [
+    "{frac(a,b)}",
+    "{frac(a*k*k,b)}",
+    "{frac(a*k,b*k)}"
+   ],
+   "hints": [
+    "왜 어렵지? 어떤 분수가 뭔지 모르는데 계산을 해야 해.",
+    "뭐가 쉽지? × {k} 를 거꾸로 하면 어떤 분수가 나와.",
+    "쉬운 걸로 바꾸자: {frac(a*k,b)} ÷ {k} = 어떤 분수, 그다음 그걸 다시 ÷ {k}."
+   ],
+   "explain": "어떤 분수 = {frac(a*k,b)} ÷ {k} = {frac(a,b)}, 바른 값 = {frac(a,b)} ÷ {k} = {frac(a,b*k)}",
+   "write": "거꾸로 가서 어떤 분수를 찾은 방법을 한 줄로 써 봐."
+  },
+  {
+   "id": "e6-fracdiv-deep-02",
+   "step": "deep",
+   "tool": "split",
+   "text": "{a}/{b} ÷ □ = {frac(a,b*k)} 일 때 □ 안의 자연수는?",
+   "answer": "{k}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      8
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1 && gcd(a,b*k)===1",
+   "options": [
+    "{k+1}",
+    "{b*k}",
+    "{a*k}"
+   ],
+   "hints": [
+    "왜 어렵지? 나누는 수가 비어 있어.",
+    "뭐가 쉽지? 분자는 그대로고 분모만 바뀌었어.",
+    "쉬운 걸로 바꾸자: 분모 {b}가 {b*k}로 몇 배 됐는지 봐."
+   ],
+   "explain": "{b} → {b*k} 는 {k}배 → ÷ {k}",
+   "write": "분모가 몇 배 됐는지로 □를 찾은 까닭을 한 줄로 써 봐."
+  }
+ ]
+}

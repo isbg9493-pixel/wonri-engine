@@ -1,0 +1,60 @@
+{
+ "id": "e6-solid",
+ "subject": "math",
+ "grade": "e6",
+ "term": 2,
+ "title": "원기둥, 원뿔, 구",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "굴러가는 입체",
+    "text": "통조림 캔(원기둥), 아이스크림 콘(원뿔), 공(구). 원이 들어 있어서 <strong>굴러가는</strong> 입체들이야."
+   },
+   {
+    "title": "원기둥 펼치기",
+    "text": "원기둥 옆면을 쭉 펼치면 직사각형! 그 가로는 밑면 원을 한 바퀴 감은 길이, 곧 <strong>원주</strong>야."
+   },
+   {
+    "title": "원 다시 보기",
+    "text": "원주와 원의 넓이를 떠올려 봐. 조각 수를 늘려 보자.",
+    "widget": "circleSlice",
+    "params": {
+     "r": 4
+    }
+   },
+   {
+    "title": "돌려서 만들기",
+    "text": "직사각형을 한 변을 축으로 돌리면 원기둥, 직각삼각형을 돌리면 원뿔, 반원을 돌리면 구가 돼."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.solidParts",
+   "x.cylinderNet"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.cylinderNet",
+   "x.solidParts"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

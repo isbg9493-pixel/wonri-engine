@@ -8,8 +8,8 @@ await init();
 const Y = JSON.parse(fs.readFileSync(new URL('../v1/data/yk-units.json', import.meta.url)));
 const LINE_ID = { '수 감각': 'sense', '변화': 'change', '넓이': 'area', '관계': 'relation', '도형': 'shape', '확률·논리': 'logic' };
 const LINE_TOOL = { sense: 'base', change: 'diff', area: 'rect', relation: 'times', shape: 'sameShape', logic: 'picture' };
-const GNAME = { e1: '1학년', e2: '2학년', e3: '3학년', e4: '4학년', e6: '6학년' };
-const MS_LV = { e1: 3, e2: 4, e3: 5, e4: 6, e6: 8 };
+const GNAME = { e1: '1학년', e2: '2학년', e3: '3학년', e4: '4학년' };  // 6학년은 교과 단원(tools/make-e6.py)
+const MS_LV = { e1: 3, e2: 4, e3: 5, e4: 6 };
 const out = (p, o) => fs.writeFileSync(new URL('../v1/' + p, import.meta.url), JSON.stringify(o, null, 1) + '\n');
 
 // 보기형으로 나오는 유형만 (mount 만 있는 조작형은 원정 드릴에 못 씀)

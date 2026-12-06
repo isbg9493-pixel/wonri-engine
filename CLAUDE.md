@@ -21,19 +21,20 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
 - `v1/index.js` 입구: `init()` → `listTypes({grade,line,tool,src})` → `gen(typeId)` / `genSet(ids, n)` → `checkAnswer(q, v)`
 - `gen/yk/` 열칸숲 초1~중3 생성기(유형 id `yk.*`), `gen/ms/` 몽몽 카드섬 4세~초6 생성기(`ms.*`)
 - `render/` 그림 재료(kit·kit2·10칸 틀·몽몽 visual), `data/yk-units.json` 열칸숲 노선 단원
-- `gen/e5x.js`(1학기)·`gen/e5y.js`(2학기) 엔진 전용 초5 유형 28개(`x.*`)
+- `gen/e5x.js`(1학기)·`gen/e5y.js`(2학기) 엔진 전용 초5 유형 28개(`x.*`), `gen/e6x.js` 초6 유형 24개(`x.*`, 1·2학기)
+- **6학년 교과 단원(M7-2)**: `grades/e6.json` → `units/e6-*.json` 12단원(1학기 분수÷자연수·각기둥과 각뿔·소수÷자연수·비와 비율·여러 가지 그래프·직육면체 부피와 겉넓이 / 2학기 분수÷분수·소수÷소수·공간과 입체·비례식과 비례배분·원주와 원의 넓이·원기둥 원뿔 구) + `bank/e6-*.json` 61문항. 원본은 `tools/make-e6.py`(여기를 고치고 실행). 원주율은 3.14로 통일
 - `lines.json`·`tools.json` 은 `math`·`lit` 두 과목
 - **문해(M2L)**: `gen/lit/k5.js`(유형 id `l.*` 14개, subject 'lit') + `gen/lit/data.js`(새로 쓴 예문·문단, monstudy korean.js 일부 이전)
   - 단원: `grades/e5-lit.json` → `units/k5-*.json` 6개(낱말·문장·짜임 / 추론·판단·표현) + `bank/k5-*.json` 48문항(지문은 `visual` 의 `.passage`)
   - 원본은 `tools/make-lit-e5.py` — 여기를 고치고 실행해 단원·문제은행 JSON을 만든다
   - `listUnits(grade, {subject:'lit'})` (v1.2), 고난도는 보기형(options)도 있다 → 앱은 options 가 있으면 고르기, 없으면 답 쓰기
   - 문해 위젯 3개: pieceJoin(뜻 조각 뒤집기)·tapWords(꾸미는 말 빼기/단서 찾기)·sortCards(카드 나누기)
-- **기초 지도(M7-1)**: `grades/e1~e4.json`·`e6.json` = 열칸숲 노선 단원(`units/yk-*.json`) + 몽몽 기초 연산(`units/ms-e*.json`). `tools/make-grades-yk.mjs` 가 만든다(손으로 고치지 말고 스크립트를 고쳐 다시 실행). `termNames`(학기 대신 '원리 노선'·'기초 다지기'), `basic:true`, 적용·고난도는 `{from:'none'}`(앱은 '준비 중' 칸으로 통과). 교과 단원으로 다듬은 학년은 e5처럼 손으로 만든다.
+- **기초 지도(M7-1)**: `grades/e1~e4.json` = 열칸숲 노선 단원(`units/yk-*.json`) + 몽몽 기초 연산(`units/ms-e*.json`). `tools/make-grades-yk.mjs` 가 만든다(손으로 고치지 말고 스크립트를 고쳐 다시 실행). `termNames`(학기 대신 '원리 노선'·'기초 다지기'), `basic:true`, 적용·고난도는 `{from:'none'}`(앱은 '준비 중' 칸으로 통과). 교과 단원으로 다듬은 학년은 e5처럼 손으로 만든다.
 - 열칸숲(yeolkan-forest)은 `gen/yk/` 를 실행 중에 불러 쓴다 → **gen/yk 를 고치면 열칸숲도 바로 바뀐다**(열칸숲 사본도 맞춰 둘 것).
 - 단원(5칸 계단): `grades/e5.json` → `units/{id}.json`(디딤 슬라이드·위젯, 드릴 유형, 응용 생성 유형) + `bank/{id}.json`(적용·응용·고난도 문제은행)
   - API: `listUnits(grade)` · `getUnit(id)` · `applySet` · `drillSet` · `useSet` · `deepSet` (모두 `(id, {seed, all})`) · `getBank(id, step, {all, seed})` · `mountWidget(name, el, params, {onDone, speak})`
   - 문제은행은 `reviewed: true` 만 학생에게 나간다. 교사 미리보기는 `{all: true}`
-- `widgets/` 디딤 조작 위젯 14개(문해 3 포함, pairHunt·rectBuild·ruleMachine·fracZoom·samePieces·cutPaste·roundGate·areaOverlap·foldTurn·cubeStack·levelBars) + `widgets.css`
+- `widgets/` 디딤 조작 위젯 18개(문해 3 포함, pairHunt·rectBuild·ruleMachine·fracZoom·samePieces·cutPaste·roundGate·areaOverlap·foldTurn·cubeStack·levelBars + 6학년 fitCount(몇 번 들어가나)·circleSlice(원 잘라 붙이기)·percentGrid(100칸)·shareBeads(비례배분 구슬)) + `widgets.css`
 - **날마다 다른 문제** (`template.js`)
   - 문제은행 문항은 모두 템플릿: `vars`(숫자 범위·고르기) · `where`(조건) · `calc`(계산) · 글자 안 `{식}`. 정답·보기·해설도 식으로 계산된다.
   - 빈칸 바로 뒤 조사(을/를·이/가·은/는·와/과·으로/로·이야/야)는 받침에 맞게 자동으로 고쳐진다(숫자·분수는 읽는 소리 기준).
