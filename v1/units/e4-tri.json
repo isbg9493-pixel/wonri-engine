@@ -1,0 +1,60 @@
+{
+ "id": "e4-tri",
+ "subject": "math",
+ "grade": "e4",
+ "term": 2,
+ "title": "삼각형",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "변으로 나누기",
+    "text": "두 변의 길이가 같으면 <strong>이등변삼각형</strong>, 세 변이 모두 같으면 <strong>정삼각형</strong>. 정삼각형도 이등변삼각형이야!"
+   },
+   {
+    "title": "반으로 접어 보기",
+    "text": "이등변삼각형을 반으로 접으면 꼭 겹쳐. 그래서 두 밑각의 크기가 같아.",
+    "widget": "foldTurn",
+    "params": {
+     "shapes": [
+      "이등변삼각형",
+      "평행사변형"
+     ]
+    }
+   },
+   {
+    "title": "각으로 나누기",
+    "text": "가장 큰 각 하나만 봐. 90°보다 작으면 <strong>예각삼각형</strong>, 90°면 <strong>직각삼각형</strong>, 90°보다 크면 <strong>둔각삼각형</strong>."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.triKind",
+   "x.isoAngle",
+   "yk.triAngle"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.isoAngle",
+   "x.triKind"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

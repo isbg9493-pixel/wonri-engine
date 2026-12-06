@@ -1,0 +1,59 @@
+{
+ "id": "e4-big",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "큰 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "10000 = 만",
+    "text": "1000이 10개면 <strong>10000(만)</strong>. 9999 다음 수야. 천 원짜리 10장이 만 원 한 장!"
+   },
+   {
+    "title": "네 자리씩 끊기",
+    "text": "3 2500 0000 처럼 <strong>오른쪽부터 네 자리씩</strong> 끊으면 끊은 자리마다 만·억·조가 붙어 → 3억 2500만."
+   },
+   {
+    "title": "자리마다 10배",
+    "text": "만 → 십만 → 백만 → 천만 → 억. 한 자리 왼쪽으로 갈 때마다 <strong>10배</strong>. 1억은 1000만이 10개야."
+   },
+   {
+    "title": "크기 비교는 자릿수부터",
+    "text": "자릿수가 많은 쪽이 커. 자릿수가 같으면 <strong>가장 높은 자리부터</strong> 차례로 견줘 봐."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.bigPlace",
+   "x.bigSkip",
+   "x.bigCompare",
+   "yk.placeValue",
+   "ms.bigNum"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.bigSkip",
+   "x.bigCompare"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

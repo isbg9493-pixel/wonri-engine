@@ -1,0 +1,58 @@
+{
+ "id": "e4-line",
+ "subject": "math",
+ "grade": "e4",
+ "term": 2,
+ "title": "꺾은선그래프",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "change",
+ "tool": "diff",
+ "didim": {
+  "slides": [
+   {
+    "title": "변화를 보는 그래프",
+    "text": "막대그래프는 크기 비교, <strong>꺾은선그래프는 시간에 따른 변화</strong>를 보기 좋아."
+   },
+   {
+    "title": "기울기 = 변화의 크기",
+    "text": "선이 가파르게 올라갈수록 <strong>많이 변한 것</strong>. 평평하면 변화가 없어."
+   },
+   {
+    "title": "물결선",
+    "text": "필요 없는 아랫부분은 <strong>물결선(≈)</strong>으로 줄여서, 변화를 더 크게 볼 수 있어."
+   },
+   {
+    "title": "사이 값 어림",
+    "text": "재지 않은 때의 값도 선을 보고 어림할 수 있어. 고르게 변했다면 두 값의 한가운데!"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.chartRead",
+   "yk.chartChange",
+   "yk.chartSteep",
+   "x.lineBetween"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.lineBetween",
+   "yk.chartChange"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

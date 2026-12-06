@@ -1,0 +1,63 @@
+{
+ "id": "e4-angle",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "각도",
+ "area": "도형과 측정",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "각 = 돌아간 양",
+    "text": "각은 변 하나가 다른 변에서 <strong>얼마나 돌아갔는지</strong>야. 변의 길이와는 상관없어."
+   },
+   {
+    "title": "직접 돌려 보기",
+    "text": "변을 돌려서 120°를 만들어 봐. 직각(90°)보다 얼마나 더 돌았지?",
+    "widget": "angleDial",
+    "params": {
+     "target": 120
+    }
+   },
+   {
+    "title": "기준은 직각과 일직선",
+    "text": "직각 90°보다 작으면 <strong>예각</strong>, 크고 180°보다 작으면 <strong>둔각</strong>. 각도를 어림할 때도 90°와 180°를 기준으로!"
+   },
+   {
+    "title": "잘라 모으면",
+    "text": "삼각형의 세 각을 잘라 모으면 일직선 → <strong>180°</strong>. 사각형은 삼각형 두 개 → <strong>360°</strong>."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.angleCalc",
+   "x.quadAngle",
+   "yk.angleEst",
+   "yk.straightAngle",
+   "yk.triAngle"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.quadAngle",
+   "x.angleCalc"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

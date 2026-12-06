@@ -1,0 +1,231 @@
+{
+ "unit": "e4-fracadd",
+ "items": [
+  {
+   "id": "e4-fracadd-apply-01",
+   "step": "apply",
+   "tool": "split",
+   "text": "{a}/{d} + {b}/{d} = ?",
+   "answer": "{frac(a+b,d)}",
+   "reviewed": false,
+   "vars": {
+    "d": {
+     "r": [
+      5,
+      12
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      6
+     ]
+    },
+    "b": {
+     "r": [
+      1,
+      6
+     ]
+    }
+   },
+   "where": "a+b<d && gcd(a+b,d)===1",
+   "options": [
+    "{frac(a+b,d+d)}",
+    "{frac(a*b,d)}",
+    "{frac(a+b+1,d)}"
+   ],
+   "mech": {
+    "title": "분모끼리도 더하기",
+    "steps": [
+     "분자끼리 {a+b}, 분모끼리 {d+d}",
+     "→ {a+b}/{d+d} (조각 크기가 바뀌어 버림)"
+    ]
+   },
+   "meaning": {
+    "title": "1/{d} 조각 세기",
+    "steps": [
+     "{a}/{d} = 1/{d}이 {a}개",
+     "{b}/{d} = 1/{d}이 {b}개",
+     "모두 {a+b}개 → {a+b}/{d}"
+    ]
+   }
+  },
+  {
+   "id": "e4-fracadd-apply-02",
+   "step": "apply",
+   "tool": "split",
+   "text": "1 − {a}/{d} = ?",
+   "answer": "{frac(d-a,d)}",
+   "reviewed": false,
+   "vars": {
+    "d": {
+     "r": [
+      4,
+      12
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      10
+     ]
+    }
+   },
+   "where": "a<d && gcd(d-a,d)===1",
+   "options": [
+    "{frac(a,d)}",
+    "{frac(d-a,1+d)}",
+    "{frac(d-a+1,d)}"
+   ],
+   "mech": {
+    "title": "1에서 분자 빼기",
+    "steps": [
+     "1 − {a} 을 하려다 막힌다"
+    ]
+   },
+   "meaning": {
+    "title": "1 = {d}/{d}",
+    "steps": [
+     "1을 1/{d} 조각 {d}개로",
+     "{d}개 − {a}개 = {d-a}개",
+     "→ {d-a}/{d}"
+    ]
+   }
+  },
+  {
+   "id": "e4-fracadd-use-01",
+   "step": "use",
+   "tool": "split",
+   "text": "{n}는 우유를 오전에 {a}/{d}L, 오후에 {b}/{d}L 마셨어. 모두 몇 L 마셨을까?",
+   "answer": "{mixed(a+b,d)}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "d": {
+     "r": [
+      5,
+      12
+     ]
+    },
+    "a": {
+     "r": [
+      2,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "where": "a<d && b<d && a+b>d && gcd(a+b,d)===1",
+   "options": [
+    "{a+b}/{d+d}",
+    "{mixed(a+b+d,d)}",
+    "{mixed(a+b-1,d)}"
+   ],
+   "hint": "조각 수를 더하고, {d}개가 넘으면 1로 바꿔.",
+   "explain": "{a}/{d} + {b}/{d} = {a+b}/{d} = {mixed(a+b,d)}L"
+  },
+  {
+   "id": "e4-fracadd-use-02",
+   "step": "use",
+   "tool": "split",
+   "text": "길이가 {w} {a}/{d}m인 끈에서 {b}/{d}m를 잘라 썼어. 남은 끈은 몇 m?",
+   "answer": "{mixed(w*d+a-b,d)}",
+   "reviewed": false,
+   "vars": {
+    "w": {
+     "r": [
+      2,
+      5
+     ]
+    },
+    "d": {
+     "r": [
+      4,
+      10
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "where": "a<b && b<d && gcd(w*d+a-b,d)===1",
+   "options": [
+    "{w} {b-a}/{d}",
+    "{mixed(w*d+a-b+d,d)}",
+    "{mixed(w*d+a+b,d)}"
+   ],
+   "hint": "{a}/{d}에서 {b}/{d}를 못 빼면 1을 {d}/{d}로 빌려 와.",
+   "explain": "{w} {a}/{d} = {w-1} {a+d}/{d} → − {b}/{d} = {mixed(w*d+a-b,d)}m"
+  },
+  {
+   "id": "e4-fracadd-deep-01",
+   "step": "deep",
+   "tool": "split",
+   "text": "분모가 {d}인 진분수 두 개를 더했더니 {mixed(s,d)}가 되었어. 두 분수의 분자의 차가 {g}이면 큰 분수는?",
+   "answer": "{x}/{d}",
+   "reviewed": false,
+   "vars": {
+    "d": {
+     "r": [
+      7,
+      13
+     ]
+    },
+    "x": {
+     "r": [
+      3,
+      12
+     ]
+    },
+    "y": {
+     "r": [
+      2,
+      11
+     ]
+    }
+   },
+   "where": "x<d && y<x && gcd(x,d)===1 && gcd(x+y,d)===1",
+   "calc": {
+    "s": "x+y",
+    "g": "x-y"
+   },
+   "options": [
+    "{y}/{d}",
+    "{x-1}/{d}",
+    "{g}/{d}"
+   ],
+   "hints": [
+    "왜 어렵지? 두 분수를 모두 모르는데 하나를 찾아야 해.",
+    "뭐가 쉽지? 분모가 같으니 분자만 보면 돼 → 합 {s}, 차 {g}인 두 수 찾기.",
+    "쉬운 걸로 바꾸자: (합 + 차) ÷ 2 가 큰 수."
+   ],
+   "explain": "{mixed(s,d)} = {s}/{d} → 분자 합 {s}, 차 {g} → 큰 분자 ({s} + {g}) ÷ 2 = {x} → {x}/{d}",
+   "write": "분자만 생각해서 푼 까닭을 한 줄로 써 봐."
+  }
+ ]
+}

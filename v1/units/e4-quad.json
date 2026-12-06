@@ -1,0 +1,60 @@
+{
+ "id": "e4-quad",
+ "subject": "math",
+ "grade": "e4",
+ "term": 2,
+ "title": "사각형",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "수직과 평행",
+    "text": "두 직선이 만나서 직각이 되면 <strong>수직</strong>, 아무리 늘여도 만나지 않으면 <strong>평행</strong>. 평행선 사이의 거리는 어디서 재도 같아."
+   },
+   {
+    "title": "평행한 변으로 나누기",
+    "text": "평행한 변이 한 쌍이라도 있으면 <strong>사다리꼴</strong>, 두 쌍이면 <strong>평행사변형</strong>, 평행사변형 중 네 변이 같으면 <strong>마름모</strong>."
+   },
+   {
+    "title": "접고 돌려 보기",
+    "text": "평행사변형을 반 바퀴 돌리면 꼭 겹쳐 → 마주 보는 변과 각이 같아.",
+    "widget": "foldTurn",
+    "params": {
+     "shapes": [
+      "평행사변형",
+      "사다리꼴",
+      "직사각형"
+     ]
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.quadKind",
+   "x.paraAngle"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.paraAngle",
+   "x.quadKind"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

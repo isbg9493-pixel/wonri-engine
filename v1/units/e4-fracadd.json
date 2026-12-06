@@ -1,0 +1,53 @@
+{
+ "id": "e4-fracadd",
+ "subject": "math",
+ "grade": "e4",
+ "term": 2,
+ "title": "분수의 덧셈과 뺄셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "relation",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "같은 조각끼리",
+    "text": "2/7 + 3/7 은 <strong>1/7 조각이 2개 + 3개 = 5개</strong> → 5/7. 분모(조각의 크기)는 그대로, 분자(조각 수)만 더해."
+   },
+   {
+    "title": "1을 넘으면",
+    "text": "5/7 + 4/7 = 9/7 = 1 2/7. 조각 7개가 모이면 1이 되니까 자연수로 보내."
+   },
+   {
+    "title": "모자라면 빌려 오기",
+    "text": "3 1/5 − 1 3/5 은 1/5에서 3/5을 못 빼지? 자연수 1을 <strong>5/5로 바꿔</strong> 빌려 오면 2 6/5 − 1 3/5 = 1 3/5."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.fracAdd",
+   "x.fracMixAdd",
+   "x.fracMixSub"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fracMixAdd",
+   "x.fracMixSub"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

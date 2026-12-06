@@ -1,0 +1,53 @@
+{
+ "id": "e4-bar",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "막대그래프",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "길이로 비교",
+    "text": "표의 수를 <strong>막대 길이</strong>로 바꾸면 많고 적음이 한눈에 보여."
+   },
+   {
+    "title": "눈금 한 칸",
+    "text": "세로 눈금 한 칸이 몇을 나타내는지 먼저 봐. 막대 값 = <strong>칸 수 × 한 칸의 값</strong>."
+   },
+   {
+    "title": "그래프 그리기",
+    "text": "가장 큰 값이 그래프에 다 들어가게 눈금 한 칸의 크기를 정해. 막대의 폭은 모두 같게!"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.barRead",
+   "x.barDiff",
+   "x.barScale"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.barDiff",
+   "x.barScale"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

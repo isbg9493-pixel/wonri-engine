@@ -1,0 +1,58 @@
+{
+ "id": "e4-muldiv",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "곱셈과 나눗셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "곱 = 직사각형",
+    "text": "234 × 16 은 가로 234, 세로 16인 직사각형. 세로를 <strong>10과 6으로 쪼개면</strong> 234 × 10 + 234 × 6."
+   },
+   {
+    "title": "× 몇십",
+    "text": "234 × 30 = 234 × 3 × 10. 먼저 3을 곱하고 끝에 0을 하나 붙이면 돼."
+   },
+   {
+    "title": "나눗셈 = 몇 번 덜어 내나",
+    "text": "750 ÷ 32 는 750에서 32를 몇 번 덜어 낼 수 있나. 32를 30으로 <strong>어림</strong>하면 20번쯤 → 차근차근 맞춰 가."
+   },
+   {
+    "title": "확인은 곱셈으로",
+    "text": "나누는 수 × 몫 + 나머지 = 나누어지는 수. 나머지는 언제나 나누는 수보다 작아!"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.mul3x2",
+   "x.div3by2",
+   "ms.mul2x2",
+   "ms.divSplit"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.div3by2",
+   "x.mul3x2"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

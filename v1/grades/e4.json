@@ -1,19 +1,22 @@
 {
  "grade": "e4",
  "name": "4학년",
- "termNames": {
-  "1": "원리 노선",
-  "2": "기초 다지기"
- },
- "basic": true,
  "terms": {
   "1": [
-   "yk-e4a",
-   "yk-e4b",
-   "yk-e4c"
+   "e4-big",
+   "e4-angle",
+   "e4-muldiv",
+   "e4-move",
+   "e4-bar",
+   "e4-rule"
   ],
   "2": [
-   "ms-e4"
+   "e4-fracadd",
+   "e4-tri",
+   "e4-decadd",
+   "e4-quad",
+   "e4-line",
+   "e4-poly"
   ]
  }
 }

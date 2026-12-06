@@ -19,6 +19,9 @@ const LOADERS = {
   pieceJoin: () => import('./pieceJoin.js'),
   tapWords: () => import('./tapWords.js'),
   sortCards: () => import('./sortCards.js'),
+  // 초4 (M7-2)
+  angleDial: () => import('./angleDial.js'),
+  turnFlip: () => import('./turnFlip.js'),
   // 초6 (M7-2)
   fitCount: () => import('./fitCount.js'),
   circleSlice: () => import('./circleSlice.js'),

@@ -1,0 +1,57 @@
+{
+ "id": "e4-decadd",
+ "subject": "math",
+ "grade": "e4",
+ "term": 2,
+ "title": "소수의 덧셈과 뺄셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "0.01은 100칸 중 한 칸",
+    "text": "1을 100칸으로 나눈 한 칸이 0.01. 100칸 중 35칸을 칠해 봐.",
+    "widget": "percentGrid",
+    "params": {
+     "target": 35
+    }
+   },
+   {
+    "title": "몇 개인지로",
+    "text": "2.35 는 <strong>0.01이 235개</strong>. 소수의 덧셈·뺄셈은 '0.01이 몇 개'끼리 더하고 빼는 거야."
+   },
+   {
+    "title": "소수점끼리 줄 맞추기",
+    "text": "3.5 + 1.24 에서 끝자리를 맞추면 틀려! 3.5 = 3.50 으로 보고 <strong>소수점끼리</strong> 맞춰 → 4.74."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.decAdd",
+   "x.decSub",
+   "x.decCount"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.decAdd",
+   "x.decSub"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

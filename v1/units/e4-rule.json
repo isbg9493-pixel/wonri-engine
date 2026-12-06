@@ -1,0 +1,61 @@
+{
+ "id": "e4-rule",
+ "subject": "math",
+ "grade": "e4",
+ "term": 1,
+ "title": "규칙 찾기",
+ "area": "변화와 관계",
+ "standards": [],
+ "line": "change",
+ "tool": "diff",
+ "didim": {
+  "slides": [
+   {
+    "title": "얼마씩 변할까",
+    "text": "이웃한 두 수의 <strong>차이</strong>를 구해 봐. 늘 같으면 '몇씩 커지는' 규칙, 차이가 계속 커지면 '몇 배씩'일 수도 있어."
+   },
+   {
+    "title": "규칙 기계",
+    "text": "□에 수를 넣으면 ○가 나와. 어떤 규칙일까?",
+    "widget": "ruleMachine",
+    "params": {
+     "k": 2,
+     "m": 1
+    }
+   },
+   {
+    "title": "모양의 규칙",
+    "text": "모양이 하나씩 늘 때 몇 개가 더 붙는지 보면, 100째 모양도 그리지 않고 셀 수 있어."
+   },
+   {
+    "title": "계산식의 규칙",
+    "text": "더하는 수가 늘어난 만큼 다른 수가 줄면 합은 그대로. 곱하는 수가 2배면 곱도 2배!"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.numPattern",
+   "x.calcPattern"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.numPattern",
+   "x.calcPattern"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}
