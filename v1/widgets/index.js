@@ -15,6 +15,10 @@ const LOADERS = {
   foldTurn: () => import('./foldTurn.js'),
   cubeStack: () => import('./cubeStack.js'),
   levelBars: () => import('./levelBars.js'),
+  // 문해 (M2L)
+  pieceJoin: () => import('./pieceJoin.js'),
+  tapWords: () => import('./tapWords.js'),
+  sortCards: () => import('./sortCards.js'),
 };
 export const WIDGETS = Object.keys(LOADERS);
 export async function mountWidget(name, el, params = {}, opts = {}) {

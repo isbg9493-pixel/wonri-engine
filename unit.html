@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원리 원정 — 단원 미리보기</title>
 <link rel="stylesheet" href="v1/widgets/widgets.css">
+<link rel="stylesheet" href="v1/render/q.css">
 <style>
   :root{--ink:#1b1f3b;--cream:#fff6e3;--mint:#6fe0b8;--sun:#ffd451;--pink:#ff8aa8;--sky:#8fd3f5}
   *{box-sizing:border-box}
@@ -45,16 +46,16 @@
 <body>
 <header><b>🧭 원리 원정 · 단원 미리보기</b><select id="unit"></select><label style="font-size:14px">날짜 <input type="date" id="day"></label><label style="font-size:14px">회차 <input type="number" id="round" value="0" min="0" style="width:56px"></label><span id="info" style="font-size:14px"></span></header>
 <div class="steps" id="steps"></div>
-<main id="main">불러오는 중…</main>
+<main id="main" class="wq">불러오는 중…</main>
 <script type="module">
 import * as E from './v1/index.js';
 await E.init();
 const $ = (s) => document.querySelector(s);
 const STEPS = [['didim', '① 디딤'], ['apply', '② 적용 장면'], ['drill', '③ 드릴'], ['use', '④ 응용'], ['deep', '⑤ 생각 고난도']];
-const toolName = Object.fromEntries((await E.tools('math')).map((t) => [t.id, t.name]));
-const lineName = Object.fromEntries((await E.lines('math')).map((t) => [t.id, t.name]));
-const all = await E.listUnits('e5');
-$('#unit').innerHTML = Object.entries(all.terms).flatMap(([t, us]) => us.map((u) => `<option value="${u.id}">${t}학기 · ${u.title}</option>`)).join('');
+const toolName = Object.fromEntries([...(await E.tools('math')), ...(await E.tools('lit'))].map((t) => [t.id, t.name]));
+const lineName = Object.fromEntries([...(await E.lines('math')), ...(await E.lines('lit'))].map((t) => [t.id, t.name]));
+const lists = [await E.listUnits('e5'), await E.listUnits('e5', { subject: 'lit' })];
+$('#unit').innerHTML = lists.flatMap((all) => Object.entries(all.terms).flatMap(([t, us]) => us.map((u) => `<option value="${u.id}">${all.name} ${t}학기 · ${u.title}</option>`))).join('');
 let unit, step = 'didim', widget = null;
 $('#day').value = E.today();
 // 오늘의 씨앗: 날짜·회차가 같으면 같은 문제, 날짜를 바꾸면 새 문제 (학생 화면에서는 학생 번호도 섞는다)
@@ -144,13 +145,14 @@ async function deep() {
     <div class="text">${q.text}</div>
     <div class="ladder">${['왜 어렵지?', '뭐가 쉽지?', '쉬운 걸로 바꾸자'].map((t, k) => `<button class="btn" data-k="${k}">${k + 1}. ${t}</button>`).join('')}</div>
     <div class="hint"></div>
-    <p><input class="ans" placeholder="답 (예: 12, 3/4, 1 1/2)"> <button class="btn chk">확인</button></p>
+    ${q.visual || ''}${q.options ? optHTML(q) : '<p><input class="ans" placeholder="답 (예: 12, 3/4, 1 1/2)"> <button class="btn chk">확인</button></p>'}
     <div class="res"></div>
     <p>✍️ ${q.write}</p><textarea placeholder="한 줄로 설명해 봐"></textarea></div>`).join('');
   items.forEach((q, n) => {
     const c = $('#d' + n);
     c.querySelectorAll('.ladder button').forEach((b) => (b.onclick = () => { c.querySelector('.hint').textContent = '💡 ' + q.hints[+b.dataset.k]; }));
-    c.querySelector('.chk').onclick = () => {
+    if (q.options) bindOpts(c, q, (ok) => { c.querySelector('.res').innerHTML = ok ? `✅ 정답! ${q.explain}` : '아직이야. 힌트 사다리를 하나씩 올라가 봐.'; });
+    else c.querySelector('.chk').onclick = () => {
       const v = c.querySelector('.ans').value, ok = E.checkAnswer(q, v), txt = c.querySelector('textarea').value.trim();
       c.querySelector('.res').innerHTML = ok ? `✅ 정답! ${q.explain}${txt ? '' : '<br>✍️ 한 줄 설명까지 쓰면 MKL을 받아.'}` : '아직이야. 힌트 사다리를 하나씩 올라가 봐.';
     };

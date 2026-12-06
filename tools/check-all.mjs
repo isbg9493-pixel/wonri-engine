@@ -30,7 +30,7 @@ for (const t of types) {
       for (const k of ['text', 'say', 'answer', 'visual', 'hintText', 'hint3Text', 'sentence']) {
         if (typeof q[k] === 'string' && BADTXT.test(stripTags(q[k]))) errs.push('bad ' + k);
       }
-      if (!['sense', 'change', 'area', 'relation', 'shape', 'logic'].includes(q.line)) errs.push('line');
+      if (!['sense', 'change', 'area', 'relation', 'shape', 'logic', 'word', 'sentence', 'structure', 'infer', 'judge', 'express'].includes(q.line)) errs.push('line');
       if (!q.tool) errs.push('tool');
       if (q.options) {
         const vs = q.options.map((o) => o.v);

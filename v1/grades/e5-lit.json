@@ -1,0 +1,17 @@
+{
+ "grade": "e5",
+ "subject": "lit",
+ "name": "5학년 문해",
+ "terms": {
+  "1": [
+   "k5-word",
+   "k5-sentence",
+   "k5-structure"
+  ],
+  "2": [
+   "k5-infer",
+   "k5-judge",
+   "k5-express"
+  ]
+ }
+}

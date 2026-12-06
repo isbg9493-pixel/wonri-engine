@@ -41,7 +41,7 @@ for (const f of files) {
       tpl++;
       const seenText = new Set();
       for (let i = 0; i < REP && !errs.length; i++) {
-        try { const q = instantiate(raw); errs = check(q, data); seenText.add(q.text); if (errs.length) errs.push('값 ' + JSON.stringify(q.vars_used)); }
+        try { const q = instantiate(raw); errs = check(q, data); seenText.add(q.text + '|' + (typeof q.visual === 'string' ? q.visual : '')); if (errs.length) errs.push('값 ' + JSON.stringify(q.vars_used)); }
         catch (e) { errs.push('채우기 실패 ' + e.message); }
       }
       if (!errs.length && seenText.size < Math.min(5, REP)) errs.push(`날마다 달라지지 않음(서로 다른 문제 ${seenText.size}개뿐)`);

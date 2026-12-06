@@ -11,3 +11,15 @@
 .wz-table{border-collapse:collapse;font-size:20px}.wz-table td,.wz-table th{border:2px solid #1b1f3b;padding:4px 12px;text-align:center}
 .wz svg{max-width:100%;height:auto}
 @media (prefers-reduced-motion:no-preference){.wz-move{transition:transform .9s ease}}
+/* 문해 위젯 (pieceJoin · tapWords · sortCards) */
+.wz-col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.wz-tile{min-width:76px;min-height:76px;font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.wz-tile small{font-size:14px;font-weight:700}
+.wz-words{gap:6px}
+.wz-word{font-size:22px;padding:8px 10px;border:2px dashed #1b1f3b;border-radius:10px;background:#fff;cursor:pointer;min-height:48px}
+.wz-word.cut{opacity:.25;text-decoration:line-through}.wz-word.ok{background:#ffd451;border-style:solid}.wz-word.no{background:#ffd0d8}
+.wz-goal{font-size:20px;min-height:1.6em}
+.wz-card{min-height:56px;max-width:520px;padding:12px 16px;border:3px solid #1b1f3b;border-radius:14px;background:#fff6e3;font-size:19px;text-align:center}
+.wz-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;width:100%}
+.wz-bin{border:3px solid #1b1f3b;border-radius:14px;padding:8px;min-height:80px;background:#fff;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.wz-bin .wz-chip{border-radius:10px;text-align:left}

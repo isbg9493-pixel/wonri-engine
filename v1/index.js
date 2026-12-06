@@ -13,6 +13,7 @@ import * as m3 from './gen/yk/m3.js';
 import { MS_GENS } from './gen/ms/math.js';
 import * as x5 from './gen/e5x.js';
 import * as y5 from './gen/e5y.js';
+import * as k5 from './gen/lit/k5.js';
 import { renderVisual } from './render/ms-visual.js';
 import { fracHTML } from './render/kit2.js';
 import { checkAnswer, sameValue, toRational } from './check.js';
@@ -20,7 +21,7 @@ import { stripTags } from './util.js';
 import { instantiate, withSeed, daySeed, today, seededRandom } from './template.js';
 export { withSeed, daySeed, today };
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export { checkAnswer, sameValue, toRational };
 
 /* STANDARD — 문제 하나의 모양
@@ -98,6 +99,13 @@ export async function init() {
       reg[id] = { id, src: 'x', type: name, grade, line, tool, make: () => mod.gen(name) };
     }
   }
+  // 문해 유형(gen/lit) — 유형 id 'l.{이름}', subject 'lit'
+  for (const [mod, grade] of [[k5, 'e5']]) {
+    for (const [name, [line, tool]] of Object.entries(mod.TYPES)) {
+      const id = 'l.' + name;
+      reg[id] = { id, src: 'l', subject: 'lit', type: name, grade, line, tool, make: () => mod.gen(name) };
+    }
+  }
   REG = reg;
   return REG;
 }
@@ -163,8 +171,9 @@ export async function ykUnits() { await init(); return YK_UNITS; }
 
 // ================= 단원(5칸 계단) =================
 // 학년 단원 목록: grades/{grade}.json → {grade, name, terms:{1:[ids],2:[ids]}}
-export async function listUnits(grade) {
-  const g = await loadJSON(`./grades/${grade}.json`);
+// subject 'lit'(문해)는 grades/{grade}-lit.json (v1.2 추가)
+export async function listUnits(grade, { subject = 'math' } = {}) {
+  const g = await loadJSON(`./grades/${grade}${subject === 'lit' ? '-lit' : ''}.json`);
   const out = {};
   for (const [term, ids] of Object.entries(g.terms)) out[term] = await Promise.all(ids.map(getUnit));
   return { grade: g.grade, name: g.name, terms: out };
