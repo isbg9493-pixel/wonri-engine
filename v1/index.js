@@ -23,7 +23,7 @@ import { stripTags } from './util.js';
 import { instantiate, withSeed, daySeed, today, seededRandom } from './template.js';
 export { withSeed, daySeed, today };
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 export { checkAnswer, sameValue, toRational };
 
 /* STANDARD — 문제 하나의 모양
@@ -243,3 +243,6 @@ export async function deepSet(unitId, { all = false, seed = null, ok = null } = 
   return pickN(await getBank(unitId, 'deep', { all, seed, ok }), u.deep.n || 1, seed);
 }
 export { mountWidget, WIDGETS } from './widgets/index.js';
+
+// 분수 글자 → 세로 분수 (v1.4): 앱이 문제 상자에 prettyFrac(el) 또는 watchFrac(el)
+export { prettyFrac, watchFrac } from './render/frac.js';

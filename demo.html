@@ -29,7 +29,8 @@
 </header>
 <div class="card" id="card">불러오는 중…</div>
 <script type="module">
-import { init, listTypes, gen, checkAnswer, VERSION } from './v1/index.js';
+import { init, listTypes, gen, checkAnswer, VERSION, watchFrac } from './v1/index.js';
+watchFrac(document.body);
 await init();
 const $ = (id) => document.getElementById(id);
 const all = listTypes();

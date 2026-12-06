@@ -49,6 +49,7 @@
 <main id="main" class="wq">불러오는 중…</main>
 <script type="module">
 import * as E from './v1/index.js';
+E.watchFrac(document.body);
 await E.init();
 const $ = (s) => document.querySelector(s);
 const STEPS = [['didim', '① 디딤'], ['apply', '② 적용 장면'], ['drill', '③ 드릴'], ['use', '④ 응용'], ['deep', '⑤ 생각 고난도']];
