@@ -1,0 +1,151 @@
+// wonri-engine v1 입구 — 앱(MKL WORLD·열칸숲)은 이 파일만 import 한다.
+// 하는 일: 문제 유형 목록(listTypes) · 문제 만들기(gen) · 정답 검사(checkAnswer) · 노선/생각 도구/단원 데이터 읽기
+// 화면·저장·보상은 없다(PLAN.md §1). 문제 하나는 항상 '표준 모양'(아래 STANDARD)으로 돌려준다.
+import * as e1 from './gen/yk/e1.js';
+import * as e2 from './gen/yk/e2.js';
+import * as e3 from './gen/yk/e3.js';
+import * as e4 from './gen/yk/e4.js';
+import * as e5 from './gen/yk/e5.js';
+import * as e6 from './gen/yk/e6.js';
+import * as m1 from './gen/yk/m1.js';
+import * as m2 from './gen/yk/m2.js';
+import * as m3 from './gen/yk/m3.js';
+import { MS_GENS } from './gen/ms/math.js';
+import { renderVisual } from './render/ms-visual.js';
+import { fracHTML } from './render/kit2.js';
+import { checkAnswer, sameValue, toRational } from './check.js';
+import { stripTags } from './util.js';
+
+export const VERSION = '1.0.0';
+export { checkAnswer, sameValue, toRational };
+
+/* STANDARD — 문제 하나의 모양
+{
+  id, src: 'yk'|'ms'|'bank', type, grade: 'k4'..'e6'|'m1'..'m3', line, tool,
+  text(HTML), say(읽어 줄 말), answer(문자열), options?[{v, html, label}],
+  visual?(HTML 문자열), hintText, hint3Text, hintVisual?, hint3Visual?,
+  hint2?(x), hint3?(x), reveal?(), sentence?, sentenceSay?, explain?
+}
+hint2/hint3(x) 함수의 x = { root, speak(t), setVisual(html), blink(selector), ctl } — 열칸숲 play.js 와 같은 약속.
+함수를 못 쓰는 앱은 hintText/hint3Text/hintVisual 만 써도 된다. */
+
+// ---------- 유형 등록부 ----------
+const LINE_ID = { '수 감각': 'sense', '변화': 'change', '넓이': 'area', '관계': 'relation', '도형': 'shape', '확률·논리': 'logic' };
+// 노선별 기본 생각 도구 (M2에서 유형마다 다듬는다)
+const LINE_TOOL = { sense: 'base', change: 'diff', area: 'rect', relation: 'times', shape: 'sameShape', logic: 'picture' };
+
+const YK_MODS = { e1, e2, e3, e4, e5, e6, m1, m2, m3 };
+
+// 몽몽 카드섬 단계(lv) → 학년, 유형 → 노선·도구
+const MS_GRADE = ['k4', 'k5', 'k6', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6'];
+const MS_META = {
+  countSmall5: ['sense', 'base'], moreGroup: ['sense', 'base'], countSmall10: ['sense', 'base'], nextNum: ['change', 'diff'], biggerNum: ['sense', 'base'],
+  split10: ['sense', 'split'], join10: ['sense', 'split'], make10: ['sense', 'easyNum'],
+  carryAdd: ['change', 'easyNum'], borrowSub: ['change', 'diff'], tensOnes: ['sense', 'base'], add2d1d: ['change', 'easyNum'],
+  timesTable: ['area', 'rect'], missingFactor: ['relation', 'rect'], add2d2d: ['change', 'split'], sub2d2d: ['change', 'diff'], placeValue3: ['sense', 'base'],
+  mul2x1: ['area', 'split'], divide: ['relation', 'rect'], divRemain: ['relation', 'rect'], fracBasic: ['relation', 'picture'], add3d: ['change', 'split'],
+  mul2x2: ['area', 'split'], bigNum: ['sense', 'base'], fracAdd: ['relation', 'split'], divSplit: ['relation', 'split'],
+  gcdQ: ['area', 'rect'], lcmQ: ['relation', 'times'], reduce: ['relation', 'times'], fracTimesN: ['area', 'picture'], average: ['logic', 'picture'],
+  fracDivN: ['relation', 'split'], percent: ['relation', 'times'], decMul: ['area', 'rect'], ratioShare: ['relation', 'times'], ratioSimple: ['relation', 'times'],
+};
+
+let REG = null;     // id → {id, src, type, grade, line, tool, unit?, make()}
+let YK_UNITS = null;
+
+// 열칸숲 단원 데이터는 JSON — 브라우저는 fetch, node는 fs 로 읽는다
+async function loadJSON(rel) {
+  const url = new URL(rel, import.meta.url);
+  if (typeof window === 'undefined' || url.protocol === 'file:') {
+    const fs = await import('node:fs');
+    return JSON.parse(fs.readFileSync(url, 'utf8'));
+  }
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('엔진 데이터를 못 읽었어요: ' + rel);
+  return r.json();
+}
+
+// 처음 한 번 부른다(앱 시작 때). 여러 번 불러도 안전.
+export async function init() {
+  if (REG) return REG;
+  YK_UNITS = await loadJSON('./data/yk-units.json');
+  const reg = {};
+  for (const u of YK_UNITS.units) {
+    const grade = u.id.slice(0, 2);
+    const mod = YK_MODS[grade];
+    if (!mod) continue;
+    const line = LINE_ID[u.line] || 'sense';
+    const types = new Set();
+    (u.stages || []).forEach((s) => (s.types || []).forEach((t) => types.add(t)));
+    for (const t of types) {
+      const id = 'yk.' + t;
+      if (reg[id]) continue;
+      reg[id] = { id, src: 'yk', type: t, grade, line, tool: LINE_TOOL[line], unit: u.id, make: () => mod.gen(t) };
+    }
+  }
+  for (const [name, { lv, fn }] of Object.entries(MS_GENS)) {
+    const [line, tool] = MS_META[name] || ['sense', 'base'];
+    const id = 'ms.' + name;
+    reg[id] = { id, src: 'ms', type: name, grade: MS_GRADE[lv], line, tool, lv, make: fn };
+  }
+  REG = reg;
+  return REG;
+}
+
+function need() { if (!REG) throw new Error('엔진 init()을 먼저 불러 주세요.'); }
+
+// 유형 목록 (거르기: grade, line, tool, src)
+export function listTypes(filter = {}) {
+  need();
+  return Object.values(REG)
+    .filter((r) => Object.entries(filter).every(([k, v]) => v == null || r[k] === v))
+    .map(({ make, ...meta }) => meta);
+}
+
+// 몽몽 카드섬 문제 → 표준 모양
+function fromMs(raw, meta) {
+  const ch = raw.choices || [];
+  const answer = String(ch[raw.answer]);
+  const isFracLike = (c) => /^-?\d+\/\d+$/.test(String(c));
+  return {
+    text: raw.text, say: raw.speak || stripTags(raw.text), answer,
+    options: ch.map((c) => ({ v: String(c), html: `<span class="numcard">${isFracLike(c) ? fracHTML(c) : c}</span>`, label: String(c) })),
+    visual: raw.visual ? (renderVisual(raw.visual) || '') : '',
+    hintText: '', hint3Text: '', explain: raw.explain || '',
+    sentence: raw.explain || '', sentenceSay: raw.explain || '',
+  };
+}
+
+let seq = 0;
+// 문제 하나 만들기. typeId 예: 'yk.factors', 'ms.gcdQ'
+export function gen(typeId) {
+  need();
+  const r = REG[typeId];
+  if (!r) throw new Error('없는 문제 유형: ' + typeId);
+  const raw = r.make();
+  const body = r.src === 'ms' ? fromMs(raw, r) : { ...raw, answer: String(raw.answer) };
+  return {
+    ...body,
+    id: `${typeId}#${Date.now().toString(36)}${(seq++).toString(36)}`,
+    src: r.src, type: r.type, grade: r.grade, line: r.line, tool: r.tool,
+  };
+}
+
+// 여러 유형을 섞어 n문제 (같은 desc/문장 연속 방지)
+export function genSet(typeIds, n = 10) {
+  const out = [];
+  const seen = new Set();
+  let guard = 0;
+  while (out.length < n && guard++ < n * 20) {
+    const q = gen(typeIds[out.length % typeIds.length]);
+    const key = q.desc || stripTags(q.text);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(q);
+  }
+  return out;
+}
+
+// 노선·생각 도구 (과목: 'math' | 'lit')
+export async function lines(subject = 'math') { return (await loadJSON('./lines.json'))[subject]; }
+export async function tools(subject = 'math') { return (await loadJSON('./tools.json'))[subject]; }
+export async function ykUnits() { await init(); return YK_UNITS; }

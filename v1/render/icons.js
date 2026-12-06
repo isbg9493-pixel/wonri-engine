@@ -1,0 +1,12 @@
+// 열칸숲 ui.js 의 icon 그림 모음(그림 문자열만) — 엔진 안 그림 재료
+export const icon = {
+  home: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#4A3B32" stroke-width="2.6" stroke-linejoin="round"><path d="M4 14L15 5l11 9v12H4z"/><path d="M12 26v-7h6v7"/></svg>',
+  star: (s = 30, fill = '#FFD45C') => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 30 30"><path d="M15 3l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L15 21.6 7.8 25.4l1.4-8.1-5.9-5.7 8.1-1.2z" fill="${fill}" stroke="#4A3B32" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  berry: (s = 30) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 30 30"><path d="M15 6 q2-4 6-3" stroke="#5FB36A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="15" cy="18" r="10" fill="#FF7A8A" stroke="#4A3B32" stroke-width="1.6"/><circle cx="11" cy="15" r="2.5" fill="#fff" opacity=".8"/></svg>`,
+  berryEmpty: (s = 30) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 30 30"><circle cx="15" cy="18" r="10" fill="none" stroke="#C99A6B" stroke-width="1.8" stroke-dasharray="4 3"/></svg>`,
+  speaker: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#4A3B32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v6h5l6 5V7l-6 5z" fill="#FFD45C"/><path d="M20 11q3 4 0 8M23 8q6 7 0 14"/></svg>',
+  bulb: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="13" r="9" fill="#FFD45C" stroke="#4A3B32" stroke-width="2.2"/><path d="M11 25h8" stroke="#4A3B32" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  key: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4A3B32" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="14" r="5"/><path d="M14 14h11M21 14v4M25 14v3"/></svg>',
+  egg: (s = 70, fill = '#FF9EAD') => `<svg aria-hidden="true" width="${s}" height="${Math.round(s * 8 / 7)}" viewBox="0 0 70 80"><path d="M35 6c17 0 28 26 28 44 0 15-12 24-28 24S7 65 7 50C7 32 18 6 35 6z" fill="${fill}" stroke="#4A3B32" stroke-width="3"/><ellipse cx="24" cy="30" rx="5" ry="9" fill="#fff" opacity=".7"/></svg>`,
+  eggGhost: (s = 70) => `<svg aria-hidden="true" width="${s}" height="${Math.round(s * 8 / 7)}" viewBox="0 0 70 80"><path d="M35 6c17 0 28 26 28 44 0 15-12 24-28 24S7 65 7 50C7 32 18 6 35 6z" fill="none" stroke="#C99A6B" stroke-width="3" stroke-dasharray="7 6"/></svg>`
+};
