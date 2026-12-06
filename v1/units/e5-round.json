@@ -1,0 +1,63 @@
+{
+ "id": "e5-round",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "수의 범위와 어림하기",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "이상·이하 = 울타리 기둥도 안",
+    "text": "'120 이상'은 120을 <strong>포함</strong>해서 그보다 큰 수. 기둥에 딱 선 친구도 들어가서 꽉 찬 점(●)으로 그려."
+   },
+   {
+    "title": "초과·미만 = 기둥은 밖",
+    "text": "'120 초과'는 120은 빼고 그보다 큰 수만. 기둥에 선 친구는 아쉽게 탈락이라 빈 점(○)으로 그려."
+   },
+   {
+    "title": "울타리와 문지기",
+    "text": "수가 두 울타리 사이에 있을 때, 올림·버림·반올림을 하면 어느 울타리로 갈까? 세 버튼을 다 눌러 봐.",
+    "widget": "roundGate",
+    "params": {
+     "n": 236,
+     "unit": 10
+    }
+   },
+   {
+    "title": "어림 = 기준 잡기",
+    "text": "정확한 수 대신 가까운 기준(10, 100)으로 바꾸면 계산과 비교가 쉬워져. 버스 자리처럼 <strong>모자라면 안 될 때는 올림</strong>, 지폐로 바꿀 때처럼 <strong>모자란 건 못 쓸 때는 버림</strong>."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.rangeIn",
+   "x.rangeCount",
+   "x.roundUpDown",
+   "yk.roundTo"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.roundUpDown",
+   "x.rangeCount"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

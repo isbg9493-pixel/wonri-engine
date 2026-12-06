@@ -12,10 +12,13 @@ import * as m2 from './gen/yk/m2.js';
 import * as m3 from './gen/yk/m3.js';
 import { MS_GENS } from './gen/ms/math.js';
 import * as x5 from './gen/e5x.js';
+import * as y5 from './gen/e5y.js';
 import { renderVisual } from './render/ms-visual.js';
 import { fracHTML } from './render/kit2.js';
 import { checkAnswer, sameValue, toRational } from './check.js';
 import { stripTags } from './util.js';
+import { instantiate, withSeed, daySeed, today, seededRandom } from './template.js';
+export { withSeed, daySeed, today };
 
 export const VERSION = '1.0.0';
 export { checkAnswer, sameValue, toRational };
@@ -89,7 +92,7 @@ export async function init() {
     reg[id] = { id, src: 'ms', type: name, grade: MS_GRADE[lv], line, tool, lv, make: fn };
   }
   // 엔진 전용 유형(학년별 파일 gen/e{n}x.js) — 유형 id 'x.{이름}'
-  for (const [mod, grade] of [[x5, 'e5']]) {
+  for (const [mod, grade] of [[x5, 'e5'], [y5, 'e5']]) {
     for (const [name, [line, tool]] of Object.entries(mod.TYPES)) {
       const id = 'x.' + name;
       reg[id] = { id, src: 'x', type: name, grade, line, tool, make: () => mod.gen(name) };
@@ -172,10 +175,13 @@ export async function getUnit(id) {
   return UNIT_CACHE[id];
 }
 // 문제은행: 기본은 교사 검수(reviewed:true)만. 교사 미리보기는 {all:true}
-export async function getBank(unitId, step, { all = false } = {}) {
+// 템플릿 문항(vars 있음)은 숫자를 채워서 돌려준다. seed 를 주면 그 씨앗으로 고정(같은 날 같은 문제).
+export async function getBank(unitId, step, { all = false, seed = null } = {}) {
   let data;
   try { data = await loadJSON(`./bank/${unitId}.json`); } catch (e) { return []; }
-  return data.items.filter((q) => (!step || q.step === step) && (all || q.reviewed === true)).map((q) => fromBank(q, unitId));
+  return data.items
+    .filter((q) => (!step || q.step === step) && (all || q.reviewed === true))
+    .map((q) => fromBank(withSeed(seed == null ? null : seed + '|' + q.id, () => instantiate(q)), unitId));
 }
 // 문제은행 문제 → 표준 모양 (적용 장면은 mech/meaning, 고난도는 hints[3]·write 를 그대로 싣는다)
 function fromBank(q, unitId) {
@@ -189,19 +195,37 @@ function fromBank(q, unitId) {
     sentence: q.explain || '',
   };
 }
-// ③ 드릴 n문제 (단원 drill.types 를 고르게 섞음)
-export async function drillSet(unitId) {
+// 씨앗으로 목록에서 n개 고르기(같은 날 같은 묶음)
+function pickN(list, n, seed) {
+  if (list.length <= n) return list;
+  const rnd = seed == null ? Math.random : seededRandom(seed + '|pick');
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
+// ② 적용 장면 (문제은행 전부 또는 unit.apply.n 개)
+export async function applySet(unitId, { all = false, seed = null } = {}) {
+  const u = await getUnit(unitId);
+  return pickN(await getBank(unitId, 'apply', { all, seed }), u.apply.n || 2, seed);
+}
+// ③ 드릴 n문제 (단원 drill.types 를 고르게 섞음). seed: daySeed(unitId, {sid, round})
+export async function drillSet(unitId, { seed = null } = {}) {
   await init();
   const u = await getUnit(unitId);
-  return genSet(u.drill.types, u.drill.n || 10);
+  return withSeed(seed, () => genSet(u.drill.types, u.drill.n || 10));
 }
-// ④ 응용: 문제은행 + 생성기 섞어 n문제
-export async function useSet(unitId, { all = false } = {}) {
+// ④ 응용: 문제은행(템플릿) + 생성기 섞어 n문제
+export async function useSet(unitId, { all = false, seed = null } = {}) {
   await init();
   const u = await getUnit(unitId);
   const n = u.use.n || 5;
-  const bank = await getBank(unitId, 'use', { all });
+  const bank = pickN(await getBank(unitId, 'use', { all, seed }), n, seed);
   const need = Math.max(0, n - bank.length);
-  return [...bank, ...(need && u.use.gen ? genSet(u.use.gen, need) : [])].slice(0, n);
+  return [...bank, ...(need && u.use.gen ? withSeed(seed == null ? null : seed + '|gen', () => genSet(u.use.gen, need)) : [])].slice(0, n);
+}
+// ⑤ 생각 고난도: 문제은행에서 unit.deep.n 개
+export async function deepSet(unitId, { all = false, seed = null } = {}) {
+  const u = await getUnit(unitId);
+  return pickN(await getBank(unitId, 'deep', { all, seed }), u.deep.n || 1, seed);
 }
 export { mountWidget, WIDGETS } from './widgets/index.js';

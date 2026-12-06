@@ -1,0 +1,59 @@
+{
+ "id": "e5-congr",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "합동과 대칭",
+ "area": "도형과 측정",
+ "standards": [],
+ "line": "shape",
+ "tool": "ignore",
+ "didim": {
+  "slides": [
+   {
+    "title": "합동 = 완전히 겹쳐지는 것",
+    "text": "돌리거나 뒤집어도 상관없어. <strong>위치와 방향은 무시</strong>하고 모양과 크기만 같으면 합동."
+   },
+   {
+    "title": "짝꿍 찾기: 대응점·대응변·대응각",
+    "text": "겹쳤을 때 만나는 점·변·각이 짝꿍. 짝꿍 변의 길이, 짝꿍 각의 크기는 같아."
+   },
+   {
+    "title": "접어 볼까, 돌려 볼까",
+    "text": "도형을 반으로 접어 겹치면 선대칭, 반 바퀴 돌려 겹치면 점대칭. 네 가지 도형으로 해 봐.",
+    "widget": "foldTurn",
+    "params": {}
+   },
+   {
+    "title": "대칭축·대칭의 중심은 '가운데'",
+    "text": "대응점끼리 이으면 대칭축(또는 대칭의 중심)이 그 선분을 <strong>똑같이 반</strong>으로 나눠."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.congrSide",
+   "x.symAxes",
+   "x.pointSym"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.congrSide",
+   "x.symAxes"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

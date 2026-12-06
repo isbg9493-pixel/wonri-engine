@@ -21,12 +21,17 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
 - `v1/index.js` 입구: `init()` → `listTypes({grade,line,tool,src})` → `gen(typeId)` / `genSet(ids, n)` → `checkAnswer(q, v)`
 - `gen/yk/` 열칸숲 초1~중3 생성기(유형 id `yk.*`), `gen/ms/` 몽몽 카드섬 4세~초6 생성기(`ms.*`)
 - `render/` 그림 재료(kit·kit2·10칸 틀·몽몽 visual), `data/yk-units.json` 열칸숲 노선 단원
-- `gen/e5x.js` 엔진 전용 초5 유형 12개(`x.*`: 혼합계산·짝 찾기·99 바꾸기·약수 짝·규칙 기계·분수 비교·둘레·사다리꼴·마름모 …)
+- `gen/e5x.js`(1학기)·`gen/e5y.js`(2학기) 엔진 전용 초5 유형 28개(`x.*`)
 - `lines.json`·`tools.json` 은 `math`·`lit` 두 과목
 - 단원(5칸 계단): `grades/e5.json` → `units/{id}.json`(디딤 슬라이드·위젯, 드릴 유형, 응용 생성 유형) + `bank/{id}.json`(적용·응용·고난도 문제은행)
-  - API: `listUnits(grade)` · `getUnit(id)` · `drillSet(id)` · `useSet(id)` · `getBank(id, step, {all})` · `mountWidget(name, el, params, {onDone, speak})`
+  - API: `listUnits(grade)` · `getUnit(id)` · `applySet` · `drillSet` · `useSet` · `deepSet` (모두 `(id, {seed, all})`) · `getBank(id, step, {all, seed})` · `mountWidget(name, el, params, {onDone, speak})`
   - 문제은행은 `reviewed: true` 만 학생에게 나간다. 교사 미리보기는 `{all: true}`
-- `widgets/` 디딤 조작 위젯 6개(pairHunt·rectBuild·ruleMachine·fracZoom·samePieces·cutPaste) + `widgets.css`
+- `widgets/` 디딤 조작 위젯 11개(pairHunt·rectBuild·ruleMachine·fracZoom·samePieces·cutPaste·roundGate·areaOverlap·foldTurn·cubeStack·levelBars) + `widgets.css`
+- **날마다 다른 문제** (`template.js`)
+  - 문제은행 문항은 모두 템플릿: `vars`(숫자 범위·고르기) · `where`(조건) · `calc`(계산) · 글자 안 `{식}`. 정답·보기·해설도 식으로 계산된다.
+  - 빈칸 바로 뒤 조사(을/를·이/가·은/는·와/과·으로/로·이야/야)는 받침에 맞게 자동으로 고쳐진다(숫자·분수는 읽는 소리 기준).
+  - 오늘의 씨앗: `daySeed(unitId, {sid, round, date})` → `drillSet/useSet/applySet/deepSet(id, {seed})`. 같은 날·학생·회차면 같은 문제, 날이 바뀌면 새 문제. '다시 하기'는 round + 1.
+  - 문제은행 원본은 `tools/make-bank-e5-1.py`·`make-bank-e5-2.py` — 여기를 고치고 실행해 JSON을 만든다(JSON 직접 수정도 가능).
 - 미리보기: `demo.html`(유형별 문제) · `unit.html`(단원 5칸 계단 — 원정 화면 시제품, 검수용)
 - 원본 앱의 생성기를 고치면 엔진 쪽도 같이 고친다(M7에서 앱이 엔진을 불러 쓰게 되면 원본은 지운다).
 

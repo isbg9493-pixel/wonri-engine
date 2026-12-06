@@ -1,0 +1,271 @@
+{
+ "unit": "e5-decmul",
+ "items": [
+  {
+   "id": "e5-decmul-apply-01",
+   "step": "apply",
+   "tool": "rect",
+   "text": "0.{a} × 0.{b} = ?",
+   "answer": "{dec(a*b/100)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      2,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "options": [
+    "{dec(a*b/10)}",
+    "{dec((a+b)/10)}",
+    "{dec(a*b/1000)}"
+   ],
+   "mech": {
+    "title": "자연수처럼 곱하고 소수점 찍기",
+    "steps": [
+     "{a} × {b} = {a*b}",
+     "소수점 아래 자리 1 + 1 = 2자리",
+     "→ {dec(a*b/100)}"
+    ]
+   },
+   "meaning": {
+    "title": "100칸 판의 겹친 칸",
+    "steps": [
+     "가로 10칸 중 {a}칸, 세로 10칸 중 {b}칸 칠하기",
+     "겹친 칸 {a*b}칸, 한 칸은 0.01",
+     "→ {dec(a*b/100)}"
+    ]
+   }
+  },
+  {
+   "id": "e5-decmul-apply-02",
+   "step": "apply",
+   "tool": "times",
+   "text": "{x} × {n} = ?",
+   "answer": "{dec(x*n)}",
+   "reviewed": false,
+   "vars": {
+    "t": {
+     "r": [
+      11,
+      49
+     ]
+    },
+    "n": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "t%10!==0",
+   "calc": {
+    "x": "dec(t/10)"
+   },
+   "options": [
+    "{dec(t*n)}",
+    "{dec(t*n/100)}",
+    "{dec(x+n)}"
+   ],
+   "mech": {
+    "title": "세로셈",
+    "steps": [
+     "{t} × {n} = {t*n} 처럼 곱하기",
+     "소수점 한 자리 → {dec(x*n)}"
+    ]
+   },
+   "meaning": {
+    "title": "0.1이 몇 개",
+    "steps": [
+     "{x}은 0.1이 {t}개",
+     "{t} × {n} = {t*n}개",
+     "0.1이 {t*n}개 → {dec(x*n)}"
+    ]
+   }
+  },
+  {
+   "id": "e5-decmul-use-01",
+   "step": "use",
+   "tool": "times",
+   "text": "우유 1L가 {p}원이야. {x}L는 얼마?",
+   "answer": "{p*x}",
+   "reviewed": false,
+   "vars": {
+    "p": {
+     "pick": [
+      2000,
+      2400,
+      2800,
+      3000
+     ]
+    },
+    "x": {
+     "pick": [
+      0.5,
+      1.5,
+      2.5,
+      0.25,
+      1.25
+     ]
+    }
+   },
+   "where": "Number.isInteger(p*x)",
+   "options": [
+    "{p*x*10}",
+    "{p*x/2}",
+    "{p*x+100}"
+   ],
+   "hint": "{x}L는 1L의 몇 배?",
+   "explain": "{p} × {x} = {p*x}원"
+  },
+  {
+   "id": "e5-decmul-use-02",
+   "step": "use",
+   "tool": "rect",
+   "text": "한 변이 {a} m인 정사각형 화단의 넓이는 몇 m²?",
+   "answer": "{dec(a*a)}",
+   "reviewed": false,
+   "vars": {
+    "t": {
+     "r": [
+      11,
+      25
+     ]
+    }
+   },
+   "where": "t%10!==0",
+   "calc": {
+    "a": "dec(t/10)"
+   },
+   "options": [
+    "{dec(a*4)}",
+    "{dec(t*t)}",
+    "{dec(t*t/1000)}"
+   ],
+   "hint": "넓이 = 한 변 × 한 변. 소수점 아래 자리를 세어 봐.",
+   "explain": "{a} × {a} = {dec(a*a)}"
+  },
+  {
+   "id": "e5-decmul-use-03",
+   "step": "use",
+   "tool": "times",
+   "text": "1m에 {w} kg인 철근 {l} m의 무게는 몇 kg?",
+   "answer": "{dec(w*l)}",
+   "reviewed": false,
+   "vars": {
+    "wt": {
+     "r": [
+      12,
+      48
+     ]
+    },
+    "lt": {
+     "r": [
+      15,
+      45
+     ]
+    }
+   },
+   "where": "wt%10!==0 && lt%10!==0",
+   "calc": {
+    "w": "dec(wt/10)",
+    "l": "dec(lt/10)"
+   },
+   "options": [
+    "{dec(wt*lt/10)}",
+    "{dec(wt*lt/1000)}",
+    "{dec(w+l)}"
+   ],
+   "hint": "대충 {round(w)} × {round(l)} 정도면 맞는지 어림해 봐.",
+   "explain": "{w} × {l} = {dec(w*l)}kg"
+  },
+  {
+   "id": "e5-decmul-deep-01",
+   "step": "deep",
+   "tool": "times",
+   "text": "{A} × {B} = {P} 이야. 그러면 {a} × {b} = ?",
+   "answer": "{dec(P/10**k)}",
+   "reviewed": false,
+   "vars": {
+    "A": {
+     "r": [
+      12,
+      48
+     ]
+    },
+    "B": {
+     "r": [
+      12,
+      39
+     ]
+    },
+    "pp": {
+     "pick": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "calc": {
+    "P": "A*B",
+    "a": "dec(A/10**pp[0])",
+    "b": "dec(B/10**pp[1])",
+    "k": "pp[0]+pp[1]"
+   },
+   "hints": [
+    "왜 어렵지? 소수끼리 곱하면 소수점 자리가 헷갈려.",
+    "뭐가 쉽지? {a}는 {A}의 몇 분의 1, {b}는 {B}의 몇 분의 1인지 봐.",
+    "쉬운 걸로 바꾸자: {P}를 {10**k}로 나누면 돼. 어림으로 확인: 대충 {round(Number(a))} × {round(Number(b))}."
+   ],
+   "explain": "{a} × {b} = {P} ÷ {10**k} = {dec(P/10**k)}",
+   "write": "소수점 위치를 어떻게 정했는지 써 봐."
+  },
+  {
+   "id": "e5-decmul-deep-02",
+   "step": "deep",
+   "tool": "picture",
+   "text": "직사각형의 가로와 세로를 각각 {s}배로 늘렸어. 넓이는 처음의 몇 배가 될까?",
+   "answer": "{dec(s*s)}",
+   "reviewed": false,
+   "vars": {
+    "t": {
+     "r": [
+      11,
+      19
+     ]
+    }
+   },
+   "calc": {
+    "s": "dec(t/10)"
+   },
+   "hints": [
+    "왜 어렵지? 가로만 늘린 게 아니라 세로도 늘려서 헷갈려.",
+    "뭐가 쉽지? 가로 1, 세로 1인 정사각형으로 바꿔 생각해.",
+    "쉬운 걸로 바꾸자: 새 넓이 = {s} × {s}."
+   ],
+   "explain": "{s} × {s} = {dec(s*s)}배",
+   "write": "왜 {s} × 2가 아닌지 그림으로 설명해 봐."
+  }
+ ]
+}

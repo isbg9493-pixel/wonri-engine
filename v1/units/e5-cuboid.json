@@ -1,0 +1,60 @@
+{
+ "id": "e5-cuboid",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "직육면체",
+ "area": "도형과 측정",
+ "standards": [],
+ "line": "shape",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "직육면체 = 직사각형 얼굴 6개",
+    "text": "상자·책처럼 직사각형 면 6개로 둘러싸인 입체. 마주 보는 면은 모양·크기가 같고 서로 평행해."
+   },
+   {
+    "title": "정육면체도 직육면체",
+    "text": "모든 면이 정사각형이면 정육면체. 가로·세로·높이가 같은 <strong>특별한 직육면체</strong>야."
+   },
+   {
+    "title": "층 쌓기",
+    "text": "바닥을 깔고 한 층씩 올려 봐. 쌓기나무 수는 바닥 × 층.",
+    "widget": "cubeStack",
+    "params": {
+     "a": 4,
+     "b": 3
+    }
+   },
+   {
+    "title": "같은 것끼리 묶어 세기",
+    "text": "모서리 12개도 하나씩 세지 말고 <strong>같은 길이 4개씩 3묶음</strong>으로 보면 쉬워."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.cuboidParts",
+   "x.cubeCount"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.cubeCount"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

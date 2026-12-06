@@ -1,0 +1,327 @@
+{
+ "unit": "e5-fracmul",
+ "items": [
+  {
+   "id": "e5-fracmul-apply-01",
+   "step": "apply",
+   "tool": "picture",
+   "text": "{a}/{b} × {c}/{d} = ?",
+   "answer": "{frac(a*c,b*d)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      6
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "a<b && c<d && gcd(a,b)===1 && gcd(c,d)===1",
+   "options": [
+    "{frac(a+c,b+d)}",
+    "{frac(a*d,b*c)}",
+    "{frac(a*c,b+d)}"
+   ],
+   "mech": {
+    "title": "분자끼리, 분모끼리",
+    "steps": [
+     "분자 {a} × {c} = {a*c}",
+     "분모 {b} × {d} = {b*d}",
+     "{a*c}/{b*d}{a*c!==a*c/gcd(a*c,b*d)?' → 약분 '+frac(a*c,b*d):''}"
+    ]
+   },
+   "meaning": {
+    "title": "겹친 넓이",
+    "steps": [
+     "정사각형을 세로로 {b}칸 나눠 {a}칸 칠하기",
+     "가로로 {d}칸 나눠 {c}칸 칠하기",
+     "전체 {b*d}칸 중 겹친 칸 {a*c}칸 → {frac(a*c,b*d)}"
+    ]
+   }
+  },
+  {
+   "id": "e5-fracmul-apply-02",
+   "step": "apply",
+   "tool": "split",
+   "text": "{N} × {a}/{b} = ?",
+   "answer": "{N*a/b}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      8
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1",
+   "calc": {
+    "N": "b*k"
+   },
+   "options": [
+    "{N*a}",
+    "{k}",
+    "{N-k}"
+   ],
+   "mech": {
+    "title": "분자에 곱하고 분모로 나누기",
+    "steps": [
+     "{N} × {a} = {N*a}",
+     "{N*a} ÷ {b} = {N*a/b}"
+    ]
+   },
+   "meaning": {
+    "title": "전체 중 일부",
+    "steps": [
+     "{N}을 {b}묶음으로 똑같이 나누면 한 묶음 {k}",
+     "그중 {a}묶음 → {k} × {a} = {N*a/b}"
+    ]
+   }
+  },
+  {
+   "id": "e5-fracmul-use-01",
+   "step": "use",
+   "tool": "split",
+   "text": "우리 반 {N}명 중 {a}/{b}가 {g}이고, 그중 {c}/{d}가 안경을 썼어. 안경 쓴 {g}은 몇 명?",
+   "answer": "{N*a*c/(b*d)}",
+   "reviewed": false,
+   "vars": {
+    "N": {
+     "pick": [
+      24,
+      28,
+      30,
+      32,
+      36
+     ]
+    },
+    "g": {
+     "pick": [
+      "남학생",
+      "여학생"
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      3
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      4
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      3
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      4
+     ]
+    }
+   },
+   "where": "a<b && c<d && gcd(a,b)===1 && gcd(c,d)===1 && (N*a)%b===0 && (N*a*c)%(b*d)===0",
+   "options": [
+    "{N*a/b}",
+    "{N*c/d}",
+    "{N*a*c/(b*d)+1}"
+   ],
+   "hint": "먼저 {g} 수부터, 그다음 그중 일부!",
+   "explain": "{N} × {a}/{b} = {N*a/b}명, {N*a/b} × {c}/{d} = {N*a*c/(b*d)}명"
+  },
+  {
+   "id": "e5-fracmul-use-02",
+   "step": "use",
+   "tool": "times",
+   "text": "1시간의 {a}/{b}은 몇 분?",
+   "answer": "{60*a/b}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "pick": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12
+     ]
+    },
+    "a": {
+     "r": [
+      1,
+      11
+     ]
+    }
+   },
+   "where": "a<b && gcd(a,b)===1",
+   "options": [
+    "{60/b}",
+    "{60*a/b+5}",
+    "{a*10+b}",
+    "{60*a/b-5}"
+   ],
+   "hint": "1시간 = 60분. 60분을 {b}묶음으로!",
+   "explain": "60 ÷ {b} × {a} = {60*a/b}분"
+  },
+  {
+   "id": "e5-fracmul-use-03",
+   "step": "use",
+   "tool": "picture",
+   "text": "가로 {a}/{b} m, 세로 {c}/{d} m 직사각형 꽃밭의 넓이는 몇 m²?",
+   "answer": "{frac(a*c,b*d)}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "b": {
+     "r": [
+      2,
+      6
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "a<b && c<d && gcd(a,b)===1 && gcd(c,d)===1",
+   "options": [
+    "{frac(a+c,b+d)}",
+    "{frac(a*c,b+d)}",
+    "{frac(a*d+c*b,b*d)}"
+   ],
+   "hint": "넓이 = 가로 × 세로. 1m² 정사각형 안에서 겹친 칸!",
+   "explain": "{a}/{b} × {c}/{d} = {frac(a*c,b*d)}"
+  },
+  {
+   "id": "e5-fracmul-deep-01",
+   "step": "deep",
+   "tool": "times",
+   "text": "어떤 수의 {a}/{b}이 {k*a}이야. 같은 수의 {c}/{d}은 얼마?",
+   "answer": "{k*b*c/d}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      7
+     ]
+    },
+    "k": {
+     "r": [
+      2,
+      8
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "d": {
+     "r": [
+      2,
+      6
+     ]
+    }
+   },
+   "where": "a<b && c<d && gcd(a,b)===1 && gcd(c,d)===1 && (k*b*c)%d===0",
+   "hints": [
+    "왜 어렵지? 어떤 수가 뭔지 몰라.",
+    "뭐가 쉽지? {a}/{b}이 {k*a}이면, 1/{b}은 {k}이야.",
+    "쉬운 걸로 바꾸자: 전체(어떤 수)는 {k} × {b} = {k*b}, 그다음 {c}/{d}을 구해."
+   ],
+   "explain": "어떤 수 {k*b}, {k*b} × {c}/{d} = {k*b*c/d}",
+   "write": "1/{b}을 먼저 구한 이유를 써 봐."
+  },
+  {
+   "id": "e5-fracmul-deep-02",
+   "step": "deep",
+   "tool": "picture",
+   "text": "끈의 1/2을 쓰고, 남은 끈의 1/3을 쓰고,{more} 남은 끈의 1/{n}을 썼더니 {r} m가 남았어. 처음 끈은 몇 m?",
+   "answer": "{r*n}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "r": [
+      4,
+      7
+     ]
+    },
+    "r": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "calc": {
+    "more": "[...Array(n-4).keys()].map(i=>' 남은 끈의 1/'+(i+4)+'을 쓰고,').join('')"
+   },
+   "hints": [
+    "왜 어렵지? 매번 남은 것의 일부라 헷갈려.",
+    "뭐가 쉽지? 남은 비율만 곱해 봐: 1/2 × 2/3 × 3/4 …",
+    "쉬운 걸로 바꾸자: 분자·분모가 서로 지워져서 처음의 1/{n}만 남아."
+   ],
+   "explain": "남은 비율 1/{n} → {r} × {n} = {r*n} m",
+   "write": "어떤 수들이 서로 지워졌는지 써 봐."
+  }
+ ]
+}

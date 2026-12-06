@@ -10,6 +10,11 @@ const LOADERS = {
   fracZoom: () => import('./fracZoom.js'),
   samePieces: () => import('./samePieces.js'),
   cutPaste: () => import('./cutPaste.js'),
+  roundGate: () => import('./roundGate.js'),
+  areaOverlap: () => import('./areaOverlap.js'),
+  foldTurn: () => import('./foldTurn.js'),
+  cubeStack: () => import('./cubeStack.js'),
+  levelBars: () => import('./levelBars.js'),
 };
 export const WIDGETS = Object.keys(LOADERS);
 export async function mountWidget(name, el, params = {}, opts = {}) {

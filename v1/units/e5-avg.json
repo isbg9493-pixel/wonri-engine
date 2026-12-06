@@ -1,0 +1,66 @@
+{
+ "id": "e5-avg",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "평균과 가능성",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "평균 = 평평하게 맞춘 높이",
+    "text": "많은 쪽에서 덜어다 적은 쪽을 채우면 모두 같은 높이가 돼. 그 높이가 평균."
+   },
+   {
+    "title": "직접 평평하게",
+    "text": "높은 막대를 누르고 낮은 막대를 눌러 한 칸씩 옮겨 봐.",
+    "widget": "levelBars",
+    "params": {
+     "vals": [
+      7,
+      3,
+      6,
+      4
+     ]
+    }
+   },
+   {
+    "title": "계산은 다 모아서 나누기",
+    "text": "평평하게 맞추는 걸 계산으로 하면: 모두 더해서(모으기) 개수로 나누기(고르게 나누기)."
+   },
+   {
+    "title": "가능성 = 0부터 1까지",
+    "text": "불가능 0, 반반 1/2, 확실 1. 일어날 수 있는 경우 중 그 일이 차지하는 <strong>넓이</strong>로 생각해."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.average",
+   "x.avgMissing",
+   "x.chanceNum"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.avgMissing",
+   "ms.average"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

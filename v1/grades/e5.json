@@ -10,6 +10,13 @@
    "e5-fracadd",
    "e5-area"
   ],
-  "2": []
+  "2": [
+   "e5-round",
+   "e5-fracmul",
+   "e5-congr",
+   "e5-decmul",
+   "e5-cuboid",
+   "e5-avg"
+  ]
  }
 }

@@ -43,7 +43,7 @@
 </style>
 </head>
 <body>
-<header><b>🧭 원리 원정 · 단원 미리보기</b><select id="unit"></select><span id="info" style="font-size:14px"></span></header>
+<header><b>🧭 원리 원정 · 단원 미리보기</b><select id="unit"></select><label style="font-size:14px">날짜 <input type="date" id="day"></label><label style="font-size:14px">회차 <input type="number" id="round" value="0" min="0" style="width:56px"></label><span id="info" style="font-size:14px"></span></header>
 <div class="steps" id="steps"></div>
 <main id="main">불러오는 중…</main>
 <script type="module">
@@ -56,6 +56,10 @@ const lineName = Object.fromEntries((await E.lines('math')).map((t) => [t.id, t.
 const all = await E.listUnits('e5');
 $('#unit').innerHTML = Object.entries(all.terms).flatMap(([t, us]) => us.map((u) => `<option value="${u.id}">${t}학기 · ${u.title}</option>`)).join('');
 let unit, step = 'didim', widget = null;
+$('#day').value = E.today();
+// 오늘의 씨앗: 날짜·회차가 같으면 같은 문제, 날짜를 바꾸면 새 문제 (학생 화면에서는 학생 번호도 섞는다)
+const seed = () => E.daySeed(unit.id, { date: $('#day').value || E.today(), round: Number($('#round').value) || 0 });
+$('#day').onchange = () => go(step); $('#round').onchange = () => go(step);
 const speak = (t) => { try { const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, '')); u.lang = 'ko-KR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
 
 $('#unit').onchange = async () => { unit = await E.getUnit($('#unit').value); go('didim'); };
@@ -99,7 +103,7 @@ function bindOpts(card, q, after) {
 
 // ② 적용 장면: 기계식 vs 원리 풀이
 async function apply() {
-  const items = await E.getBank(unit.id, 'apply', { all: true });
+  const items = await E.applySet(unit.id, { all: true, seed: seed() });
   $('#main').innerHTML = items.map((q, n) => `<div class="card" id="a${n}">${reviewTag(q)}<span class="tag">${toolName[q.tool] || q.tool}</span>
     <div class="text">${q.text}</div>${q.visual || ''}
     <div class="two"><div class="card mech"><h4>🛠 ${q.mech.title}</h4><ol>${q.mech.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div>
@@ -110,14 +114,14 @@ async function apply() {
 
 // ③④ 드릴·응용
 async function quiz(kind) {
-  const qs = kind === 'drill' ? await E.drillSet(unit.id) : await E.useSet(unit.id, { all: true });
+  const qs = kind === 'drill' ? await E.drillSet(unit.id, { seed: seed() }) : await E.useSet(unit.id, { all: true, seed: seed() });
   const need = kind === 'drill' ? unit.drill.pass : unit.use.pass;
   let i = 0, right = 0;
   const show = () => {
     if (i >= qs.length) {
       $('#main').innerHTML = `<div class="card"><p class="slide-title">${right} / ${qs.length} 맞힘 ${right >= need ? '🎉 통과!' : `(통과 기준 ${need})`}</p>
         <p>${kind === 'drill' ? '별사탕 보상' : right >= need ? '별사탕 + MKL(첫 통과) 보상' : '조금만 더! 힌트를 보며 다시 해 보자.'}</p><button class="btn" id="again">다시</button></div>`;
-      $('#again').onclick = () => quiz(kind); return;
+      $('#again').onclick = () => { $('#round').value = (Number($('#round').value) || 0) + 1; quiz(kind); }; return;
     }
     const q = qs[i];
     $('#main').innerHTML = `<div class="card" id="q"><div class="progress">${kind === 'drill' ? '드릴' : '응용'} ${i + 1} / ${qs.length} · ${q.src === 'bank' ? '문제은행 ' + reviewTag(q) : '생성 ' + q.type}</div>
@@ -135,7 +139,7 @@ async function quiz(kind) {
 
 // ⑤ 생각 고난도: 세 번 묻기 힌트 + 답 입력 + 한 줄 설명
 async function deep() {
-  const items = await E.getBank(unit.id, 'deep', { all: true });
+  const items = await E.deepSet(unit.id, { all: true, seed: seed() });
   $('#main').innerHTML = items.map((q, n) => `<div class="card" id="d${n}">${reviewTag(q)}<span class="tag">${toolName[q.tool] || q.tool}</span>
     <div class="text">${q.text}</div>
     <div class="ladder">${['왜 어렵지?', '뭐가 쉽지?', '쉬운 걸로 바꾸자'].map((t, k) => `<button class="btn" data-k="${k}">${k + 1}. ${t}</button>`).join('')}</div>

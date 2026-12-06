@@ -1,0 +1,66 @@
+{
+ "id": "e5-decmul",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "소수의 곱셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "rect",
+ "didim": {
+  "slides": [
+   {
+    "title": "소수 × 자연수 = 0.1이 몇 개",
+    "text": "0.3 × 4 는 0.1이 3 × 4 = 12개 → 1.2. 분수에서처럼 같은 조각을 여러 번 더한 거야."
+   },
+   {
+    "title": "10×10 판에서 겹친 칸",
+    "text": "0.3 × 0.4 를 100칸 판에 칠해 봐. 겹친 칸 하나는 0.01이야.",
+    "widget": "areaOverlap",
+    "params": {
+     "a": 3,
+     "b": 10,
+     "c": 4,
+     "d": 10,
+     "decimal": true
+    }
+   },
+   {
+    "title": "소수점은 몇 배로 정해져",
+    "text": "1.2 × 1.3 = (12 × 13) ÷ 100 = 1.56. 0.1을 두 번 곱하면 1/100, 그래서 소수점 아래 두 자리."
+   },
+   {
+    "title": "어림으로 확인",
+    "text": "5 × 0.8 은 5보다 작고(4), 5 × 1.2 는 5보다 커(6). 답이 맞는지 <strong>기준 1</strong>로 어림해 봐."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.decTimesWhole",
+   "x.decPlace",
+   "x.decGrid",
+   "ms.decMul"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.decPlace",
+   "x.decTimesWhole"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

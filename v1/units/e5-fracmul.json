@@ -1,0 +1,65 @@
+{
+ "id": "e5-fracmul",
+ "subject": "math",
+ "grade": "e5",
+ "term": 2,
+ "title": "분수의 곱셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "분수 × 자연수 = 같은 조각 여러 번",
+    "text": "2/3 × 4 는 2/3을 4번 더한 것. 조각 크기(분모)는 그대로, 조각 수(분자)만 늘어나."
+   },
+   {
+    "title": "자연수 × 분수 = 전체 중 일부",
+    "text": "12 × 3/4 은 '12의 3/4'. 12를 4묶음으로 나눈 것 중 3묶음 → 9."
+   },
+   {
+    "title": "부분의 부분 = 겹친 넓이",
+    "text": "정사각형을 세로로, 가로로 칠해 봐. 두 번 칠해진 칸이 분수 × 분수야.",
+    "widget": "areaOverlap",
+    "params": {
+     "a": 2,
+     "b": 3,
+     "c": 3,
+     "d": 4
+    }
+   },
+   {
+    "title": "곱했는데 왜 작아질까?",
+    "text": "1보다 작은 수를 곱하면 '일부만' 가져오는 거라 원래보다 작아져. 곱셈 = 늘리기가 아니라 <strong>몇 배 하기</strong>야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.fracOfWhole",
+   "x.fracTimesFrac",
+   "x.fracBigSmall",
+   "ms.fracTimesN"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fracOfWhole",
+   "x.fracTimesFrac"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}
