@@ -1,6 +1,6 @@
 # wonri-engine 규칙집 (CLAUDE.md)
 
-원리 원정대(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학 엔진**. 화면·저장·보상은 없다.
+MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학 엔진**. 화면·저장·보상은 없다.
 전체 설계는 `PLAN.md`가 기준이다(저장소 역할 §1, 5칸 계단 §3, 엔진 구조 §7).
 
 ## 구조
