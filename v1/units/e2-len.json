@@ -1,0 +1,50 @@
+{
+ "id": "e2-len",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "길이 재기",
+ "area": "측정",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "누구나 같은 단위",
+    "text": "뼘이나 발로 재면 사람마다 길이가 달라. 그래서 모두 같은 단위 <strong>1cm</strong>를 써."
+   },
+   {
+    "title": "자로 재기",
+    "text": "물건 한쪽 끝을 눈금 0에 맞추고 다른 쪽 끝의 눈금을 읽어. 0에서 시작하지 않으면 <strong>1cm가 몇 번</strong> 들어가는지 세어."
+   },
+   {
+    "title": "어림하기",
+    "text": "1cm가 얼마쯤인지 손가락으로 알아 두면, 자 없이도 '약 몇 cm'라고 어림할 수 있어."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.cmRuler"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.cmRuler"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

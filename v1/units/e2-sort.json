@@ -1,0 +1,90 @@
+{
+ "id": "e2-sort",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "분류하기",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "기준이 분명해야",
+    "text": "'예쁜 것'처럼 사람마다 다른 기준은 안 돼. <strong>색깔·모양·종류</strong>처럼 누가 나눠도 결과가 같은 기준을 골라."
+   },
+   {
+    "title": "나누고 세기",
+    "text": "기준에 따라 나눈 뒤 하나씩 표시하며 세면 빠뜨리거나 두 번 세지 않아."
+   },
+   {
+    "title": "카드 나누기",
+    "text": "카드를 기준에 맞게 나눠 봐.",
+    "widget": "sortCards",
+    "params": {
+     "bins": [
+      "🐾 다리 4개",
+      "🐦 다리 2개"
+     ],
+     "cards": [
+      {
+       "t": "🐶 강아지",
+       "b": 0,
+       "why": "다리 4개"
+      },
+      {
+       "t": "🐔 닭",
+       "b": 1,
+       "why": "다리 2개"
+      },
+      {
+       "t": "🐱 고양이",
+       "b": 0,
+       "why": "다리 4개"
+      },
+      {
+       "t": "🦆 오리",
+       "b": 1,
+       "why": "다리 2개"
+      },
+      {
+       "t": "🐷 돼지",
+       "b": 0,
+       "why": "다리 4개"
+      },
+      {
+       "t": "🐧 펭귄",
+       "b": 1,
+       "why": "다리 2개",
+       "hint": "펭귄은 새야"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.classifyCount"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.classifyCount"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

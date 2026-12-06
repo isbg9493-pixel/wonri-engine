@@ -1,0 +1,56 @@
+{
+ "id": "e2-shapes",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "여러 가지 도형",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "변과 꼭짓점",
+    "text": "곧은 선을 <strong>변</strong>, 두 변이 만나는 점을 <strong>꼭짓점</strong>이라고 해. 원에는 곧은 선도 꼭짓점도 없어."
+   },
+   {
+    "title": "이름 속 숫자",
+    "text": "<strong>삼</strong>각형은 변 3개, <strong>사</strong>각형은 4개, <strong>오</strong>각형은 5개, <strong>육</strong>각형은 6개. 꼭짓점 수도 같아!"
+   },
+   {
+    "title": "쌓기나무",
+    "text": "쌓기나무를 쌓을 땐 1층부터 세고, 숨은 것도 있는지 생각해. 층마다 몇 개인지 세면 빠뜨리지 않아.",
+    "widget": "cubeStack",
+    "params": {
+     "a": 2,
+     "b": 2,
+     "max": 3
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.shapeParts"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.shapeParts"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

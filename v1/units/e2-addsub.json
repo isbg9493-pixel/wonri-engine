@@ -1,0 +1,54 @@
+{
+ "id": "e2-addsub",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "덧셈과 뺄셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "10을 만들어 올리기",
+    "text": "27 + 15 는 일의 자리 7 + 5 = 12 → 10은 십의 자리로 올리고 2가 남아 → 42."
+   },
+   {
+    "title": "10을 빌려 오기",
+    "text": "42 − 15 는 2에서 5를 못 빼지? 십의 자리 10을 빌려 와서 12 − 5 = 7 → 27."
+   },
+   {
+    "title": "가까운 몇십으로",
+    "text": "39 + 24 는 39를 40으로 보면 64, 1을 더 더했으니 빼서 63. <strong>세는 방법은 여러 가지</strong>야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.add2d2d",
+   "ms.sub2d2d",
+   "yk.missingAdd",
+   "yk.factFamily"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.add2d2d",
+   "ms.sub2d2d"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

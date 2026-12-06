@@ -1,0 +1,63 @@
+{
+ "id": "e2-times",
+ "subject": "math",
+ "grade": "e2",
+ "term": 2,
+ "title": "곱셈구구",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "단은 뛰어 세기",
+    "text": "5단은 5, 10, 15, 20 … <strong>5씩 커져</strong>. 단마다 그 수만큼 커지는 규칙이야."
+   },
+   {
+    "title": "모르는 단은 아는 단으로",
+    "text": "7 × 6 이 생각 안 나면? 7 × 5 = 35 에 7을 하나 더 → 42. 이웃한 곱에서 출발해."
+   },
+   {
+    "title": "규칙 기계",
+    "text": "□에 수를 넣으면 ○가 나와. 몇 단일까?",
+    "widget": "ruleMachine",
+    "params": {
+     "k": 4,
+     "m": 0
+    }
+   },
+   {
+    "title": "순서를 바꿔도",
+    "text": "3 × 8 = 8 × 3. 직사각형을 돌려 놓은 것과 같아서 곱은 같아."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.timesTable",
+   "ms.missingFactor",
+   "yk.commute",
+   "yk.arrayMul"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.missingFactor",
+   "ms.timesTable"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "e2-len2",
+ "subject": "math",
+ "grade": "e2",
+ "term": 2,
+ "title": "길이 재기 (2)",
+ "area": "측정",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "100cm = 1m",
+    "text": "1cm가 100개 모이면 <strong>1m</strong>. 교실 문 높이, 칠판 길이처럼 긴 것은 m로 재."
+   },
+   {
+    "title": "m와 cm 함께 쓰기",
+    "text": "135cm = 1m 35cm. <strong>100cm씩 묶으면</strong> m가 돼."
+   },
+   {
+    "title": "같은 단위끼리",
+    "text": "1m 20cm + 2m 50cm 는 m는 m끼리 3m, cm는 cm끼리 70cm → 3m 70cm."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.mCm",
+   "x.cmRuler"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.mCm"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

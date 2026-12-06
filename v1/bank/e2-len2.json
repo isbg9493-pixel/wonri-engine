@@ -1,0 +1,209 @@
+{
+ "unit": "e2-len2",
+ "items": [
+  {
+   "id": "e2-len2-apply-01",
+   "step": "apply",
+   "tool": "base",
+   "text": "{m}m {c}cm는 몇 cm?",
+   "answer": "{100*m+c}",
+   "reviewed": false,
+   "vars": {
+    "m": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "c": {
+     "r": [
+      5,
+      95
+     ]
+    }
+   },
+   "options": [
+    "{m}{c}",
+    "{10*m+c}",
+    "{m+c}"
+   ],
+   "mech": {
+    "title": "숫자 붙여 쓰기",
+    "steps": [
+     "{m}과 {c}를 이어 쓴다",
+     "c가 한 자리면 자리가 어긋난다"
+    ]
+   },
+   "meaning": {
+    "title": "1m = 100cm",
+    "steps": [
+     "{m}m = {100*m}cm",
+     "+ {c}cm",
+     "= {100*m+c}cm"
+    ]
+   }
+  },
+  {
+   "id": "e2-len2-apply-02",
+   "step": "apply",
+   "tool": "base",
+   "text": "{a}m {b}cm + {c}m {d}cm = ?",
+   "answer": "{a+c}m {b+d}cm",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "b": {
+     "r": [
+      10,
+      50
+     ]
+    },
+    "c": {
+     "r": [
+      1,
+      4
+     ]
+    },
+    "d": {
+     "r": [
+      10,
+      45
+     ]
+    }
+   },
+   "where": "b+d<100",
+   "options": [
+    "{a+c+1}m {b+d}cm",
+    "{a+b}m {c+d}cm",
+    "{a+c}m {b+d+10}cm"
+   ],
+   "mech": {
+    "title": "모두 cm로 바꿔 더하기",
+    "steps": [
+     "{100*a+b} + {100*c+d}",
+     "수가 커서 실수하기 쉽다"
+    ]
+   },
+   "meaning": {
+    "title": "같은 단위끼리",
+    "steps": [
+     "m끼리 {a} + {c} = {a+c}",
+     "cm끼리 {b} + {d} = {b+d}",
+     "→ {a+c}m {b+d}cm"
+    ]
+   }
+  },
+  {
+   "id": "e2-len2-use-01",
+   "step": "use",
+   "tool": "base",
+   "text": "{n}의 키는 {h}cm야. 몇 m 몇 cm일까?",
+   "answer": "1m {h-100}cm",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "h": {
+     "r": [
+      115,
+      145
+     ]
+    }
+   },
+   "options": [
+    "{h}m",
+    "11m {h-110}cm",
+    "1m {h}cm"
+   ],
+   "hint": "100cm = 1m",
+   "explain": "{h}cm = 1m {h-100}cm"
+  },
+  {
+   "id": "e2-len2-use-02",
+   "step": "use",
+   "tool": "base",
+   "text": "줄 {a}m {b}cm에서 {c}cm를 잘라 썼어. 남은 줄은?",
+   "answer": "{a}m {b-c}cm",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      1,
+      5
+     ]
+    },
+    "b": {
+     "r": [
+      40,
+      90
+     ]
+    },
+    "c": {
+     "r": [
+      10,
+      35
+     ]
+    }
+   },
+   "options": [
+    "{a-1}m {b-c}cm",
+    "{a}m {b+c}cm",
+    "{a}m {c}cm"
+   ],
+   "hint": "cm끼리 빼.",
+   "explain": "{b} − {c} = {b-c}cm → {a}m {b-c}cm"
+  },
+  {
+   "id": "e2-len2-deep-01",
+   "step": "deep",
+   "tool": "base",
+   "text": "{k}명이 양팔을 벌려 한 줄로 섰더니 {L}cm였어. 모두 양팔 길이가 같다면 한 사람의 양팔 길이는 몇 m 몇 cm?",
+   "answer": "1m {L/k-100}cm",
+   "reviewed": false,
+   "vars": {
+    "k": {
+     "r": [
+      2,
+      5
+     ]
+    },
+    "p": {
+     "r": [
+      105,
+      140
+     ]
+    }
+   },
+   "calc": {
+    "L": "k*p"
+   },
+   "options": [
+    "{L/k}m",
+    "{k}m {L/k-100}cm",
+    "1m {L/k-90}cm"
+   ],
+   "hints": [
+    "왜 어렵지? 여러 사람의 길이를 합친 것만 알려 줬어.",
+    "뭐가 쉽지? 똑같이 나누면 한 사람 길이가 나와.",
+    "쉬운 걸로 바꾸자: {L} ÷ {k}cm를 구하고 m와 cm로 바꿔."
+   ],
+   "explain": "{L} ÷ {k} = {L/k}cm = 1m {L/k-100}cm",
+   "write": "먼저 cm로 나눈 다음 바꾼 생각을 한 줄로 써 봐."
+  }
+ ]
+}

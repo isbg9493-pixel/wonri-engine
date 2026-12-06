@@ -1,0 +1,57 @@
+{
+ "id": "e2-mul",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "곱셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "area",
+ "tool": "times",
+ "didim": {
+  "slides": [
+   {
+    "title": "묶어 세기",
+    "text": "사탕을 하나씩 세면 오래 걸려. <strong>2개씩, 5개씩 묶어서</strong> 세면 빨라."
+   },
+   {
+    "title": "몇의 몇 배",
+    "text": "3개씩 4묶음은 3의 <strong>4배</strong>, 식으로 3 × 4 = 12. 곱셈은 같은 수를 여러 번 더한 것을 짧게 쓴 거야."
+   },
+   {
+    "title": "직사각형으로 늘어놓기",
+    "text": "12개를 여러 모양의 직사각형으로 늘어놓아 봐. 3 × 4 도 4 × 3 도 12야.",
+    "widget": "rectBuild",
+    "params": {
+     "n": 12
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.arrayMul",
+   "yk.commute",
+   "x.timesWord"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.timesWord",
+   "yk.arrayMul"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

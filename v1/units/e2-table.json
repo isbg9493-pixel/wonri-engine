@@ -1,0 +1,51 @@
+{
+ "id": "e2-table",
+ "subject": "math",
+ "grade": "e2",
+ "term": 2,
+ "title": "표와 그래프",
+ "area": "자료와 가능성",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "표로 정리",
+    "text": "조사한 내용을 표로 만들면 <strong>항목마다 몇 개인지, 모두 몇 개인지</strong> 한눈에 보여."
+   },
+   {
+    "title": "○로 그래프 그리기",
+    "text": "칸마다 ○를 하나씩 그리면 어느 것이 가장 많은지 길이로 비교할 수 있어."
+   },
+   {
+    "title": "표와 그래프 비교",
+    "text": "표는 정확한 수, 그래프는 많고 적음을 보기 좋아. 둘 다 쓰면 더 잘 보여."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.tableTotal",
+   "x.classifyCount"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.tableTotal"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

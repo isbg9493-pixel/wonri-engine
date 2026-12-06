@@ -21,7 +21,8 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
 - `v1/index.js` 입구: `init()` → `listTypes({grade,line,tool,src})` → `gen(typeId)` / `genSet(ids, n)` → `checkAnswer(q, v)`
 - `gen/yk/` 열칸숲 초1~중3 생성기(유형 id `yk.*`), `gen/ms/` 몽몽 카드섬 4세~초6 생성기(`ms.*`)
 - `render/` 그림 재료(kit·kit2·10칸 틀·몽몽 visual), `data/yk-units.json` 열칸숲 노선 단원
-- `gen/e5x.js`(1학기)·`gen/e5y.js`(2학기) 엔진 전용 초5 유형 28개(`x.*`), `gen/e3x.js` 초3 유형 16개 · `gen/e4x.js` 초4 유형 26개 · `gen/e6x.js` 초6 유형 24개(`x.*`, 1·2학기)
+- `gen/e5x.js`(1학기)·`gen/e5y.js`(2학기) 엔진 전용 초5 유형 28개(`x.*`), `gen/e2x.js` 초2 유형 10개 · `gen/e3x.js` 초3 유형 16개 · `gen/e4x.js` 초4 유형 26개 · `gen/e6x.js` 초6 유형 24개(`x.*`, 1·2학기)
+- **2학년 교과 단원(M7-2)**: `grades/e2.json` → `units/e2-*.json` 12단원(1학기 세 자리 수·여러 가지 도형·덧셈과 뺄셈·길이 재기·분류하기·곱셈 / 2학기 네 자리 수·곱셈구구·길이 재기(2)·시각과 시간·표와 그래프·규칙 찾기) + `bank/e2-*.json` 60문항. 원본은 `tools/make-e2.py`
 - **3학년 교과 단원(M7-2)**: `grades/e3.json` → `units/e3-*.json` 12단원(1학기 덧셈과 뺄셈·평면도형·나눗셈·곱셈·길이와 시간·분수와 소수 / 2학기 곱셈(2)·나눗셈(2)·원·분수·들이와 무게·그림그래프) + `bank/e3-*.json` 60문항. 원본은 `tools/make-e3.py`
 - **4학년 교과 단원(M7-2)**: `grades/e4.json` → `units/e4-*.json` 12단원(1학기 큰 수·각도·곱셈과 나눗셈·평면도형의 이동·막대그래프·규칙 찾기 / 2학기 분수의 덧셈과 뺄셈·삼각형·소수의 덧셈과 뺄셈·사각형·꺾은선그래프·다각형) + `bank/e4-*.json` 60문항. 원본은 `tools/make-e4.py`
 - **6학년 교과 단원(M7-2)**: `grades/e6.json` → `units/e6-*.json` 12단원(1학기 분수÷자연수·각기둥과 각뿔·소수÷자연수·비와 비율·여러 가지 그래프·직육면체 부피와 겉넓이 / 2학기 분수÷분수·소수÷소수·공간과 입체·비례식과 비례배분·원주와 원의 넓이·원기둥 원뿔 구) + `bank/e6-*.json` 61문항. 원본은 `tools/make-e6.py`(여기를 고치고 실행). 원주율은 3.14로 통일
@@ -31,7 +32,7 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
   - 원본은 `tools/make-lit-e5.py` — 여기를 고치고 실행해 단원·문제은행 JSON을 만든다
   - `listUnits(grade, {subject:'lit'})` (v1.2), 고난도는 보기형(options)도 있다 → 앱은 options 가 있으면 고르기, 없으면 답 쓰기
   - 문해 위젯 3개: pieceJoin(뜻 조각 뒤집기)·tapWords(꾸미는 말 빼기/단서 찾기)·sortCards(카드 나누기)
-- **기초 지도(M7-1)**: `grades/e1~e2.json` = 열칸숲 노선 단원(`units/yk-*.json`) + 몽몽 기초 연산(`units/ms-e*.json`). `tools/make-grades-yk.mjs` 가 만든다(손으로 고치지 말고 스크립트를 고쳐 다시 실행). `termNames`(학기 대신 '원리 노선'·'기초 다지기'), `basic:true`, 적용·고난도는 `{from:'none'}`(앱은 '준비 중' 칸으로 통과). 교과 단원으로 다듬은 학년은 e5처럼 손으로 만든다.
+- **기초 지도(M7-1)**: `grades/e1.json` = 열칸숲 노선 단원(`units/yk-*.json`) + 몽몽 기초 연산(`units/ms-e*.json`). `tools/make-grades-yk.mjs` 가 만든다(손으로 고치지 말고 스크립트를 고쳐 다시 실행). `termNames`(학기 대신 '원리 노선'·'기초 다지기'), `basic:true`, 적용·고난도는 `{from:'none'}`(앱은 '준비 중' 칸으로 통과). 교과 단원으로 다듬은 학년은 e5처럼 손으로 만든다.
 - 열칸숲(yeolkan-forest)은 `gen/yk/` 를 실행 중에 불러 쓴다 → **gen/yk 를 고치면 열칸숲도 바로 바뀐다**(열칸숲 사본도 맞춰 둘 것).
 - 단원(5칸 계단): `grades/e5.json` → `units/{id}.json`(디딤 슬라이드·위젯, 드릴 유형, 응용 생성 유형) + `bank/{id}.json`(적용·응용·고난도 문제은행)
   - API: `listUnits(grade)` · `getUnit(id)` · `applySet` · `drillSet` · `useSet` · `deepSet` (모두 `(id, {seed, all})`) · `getBank(id, step, {all, seed})` · `mountWidget(name, el, params, {onDone, speak})`

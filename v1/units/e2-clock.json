@@ -1,0 +1,52 @@
+{
+ "id": "e2-clock",
+ "subject": "math",
+ "grade": "e2",
+ "term": 2,
+ "title": "시각과 시간",
+ "area": "측정",
+ "standards": [],
+ "line": "change",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "짧은바늘은 시, 긴바늘은 분",
+    "text": "긴바늘이 숫자 1을 가리키면 5분, 2면 10분 … 숫자 한 칸이 <strong>5분</strong>이야. 작은 눈금 한 칸은 1분."
+   },
+   {
+    "title": "60분 = 1시간",
+    "text": "긴바늘이 한 바퀴 돌면 60분 = 1시간. 짧은바늘은 숫자 한 칸 움직여."
+   },
+   {
+    "title": "하루·일주일·1년",
+    "text": "하루 = 24시간(오전 12시간 + 오후 12시간), 1주일 = 7일, 1년 = 12개월."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.clockRead",
+   "x.timeAfter"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.timeAfter",
+   "x.clockRead"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "e2-three",
+ "subject": "math",
+ "grade": "e2",
+ "term": 1,
+ "title": "세 자리 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "100 = 10이 10개",
+    "text": "10이 10개 모이면 <strong>100(백)</strong>. 99 다음 수야. 10원짜리 10개 = 100원짜리 1개!"
+   },
+   {
+    "title": "자리마다 다른 값",
+    "text": "352 는 100이 3개, 10이 5개, 1이 2개. 같은 숫자라도 <strong>어느 자리에 있느냐</strong>에 따라 나타내는 값이 달라."
+   },
+   {
+    "title": "뛰어 세기",
+    "text": "100씩 뛰어 세면 백의 자리 숫자가, 10씩 뛰어 세면 십의 자리 숫자가 하나씩 커져."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.placeValue3",
+   "x.threeDigit",
+   "yk.tensOnes"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.threeDigit"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

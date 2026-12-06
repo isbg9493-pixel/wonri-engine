@@ -1,0 +1,50 @@
+{
+ "id": "e2-four",
+ "subject": "math",
+ "grade": "e2",
+ "term": 2,
+ "title": "네 자리 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "1000 = 100이 10개",
+    "text": "100이 10개 모이면 <strong>1000(천)</strong>. 999 다음 수야."
+   },
+   {
+    "title": "자리가 하나 늘었어",
+    "text": "3527 은 1000이 3개, 100이 5개, 10이 2개, 1이 7개. 왼쪽 자리로 갈수록 <strong>10배</strong>씩 커져."
+   },
+   {
+    "title": "비교는 높은 자리부터",
+    "text": "천의 자리부터 비교하고, 같으면 백 → 십 → 일 자리로 내려가."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.fourDigit"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.fourDigit"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

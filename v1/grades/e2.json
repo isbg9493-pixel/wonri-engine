@@ -1,18 +1,22 @@
 {
  "grade": "e2",
  "name": "2학년",
- "termNames": {
-  "1": "원리 노선",
-  "2": "기초 다지기"
- },
- "basic": true,
  "terms": {
   "1": [
-   "yk-e2a",
-   "yk-e2b"
+   "e2-three",
+   "e2-shapes",
+   "e2-addsub",
+   "e2-len",
+   "e2-sort",
+   "e2-mul"
   ],
   "2": [
-   "ms-e2"
+   "e2-four",
+   "e2-times",
+   "e2-len2",
+   "e2-clock",
+   "e2-table",
+   "e2-rule"
   ]
  }
 }
