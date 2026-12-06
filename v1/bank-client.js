@@ -62,7 +62,9 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
   const subs = new Set();
   let offs = [];
   const H = {
-    uid: user.uid, projectId: cfg.projectId,
+    uid: user.uid, projectId: cfg.projectId, dbURL: cfg.databaseURL,
+    // 이 기기의 체크보드 입장권(익명 ID 토큰) — 다른 앱의 서버가 '체크보드 비밀번호로 로그인했는지' 확인할 때 쓴다(v1.6)
+    idToken: () => user.getIdToken(),
     sid: null, apps: {}, ledger: {}, daily: {}, season: null,
     denied: false,          // 은행 읽기가 막힘 = classcheck 보안 규칙이 옛것
     now: () => Date.now() + offset,
