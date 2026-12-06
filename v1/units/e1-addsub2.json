@@ -1,0 +1,62 @@
+{
+ "id": "e1-addsub2",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "덧셈과 뺄셈 (2)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "easyNum",
+ "didim": {
+  "slides": [
+   {
+    "title": "10을 먼저 만들기",
+    "text": "8 + 5 는 5를 2와 3으로 갈라서 8 + 2 = 10, 10 + 3 = 13. <strong>10을 먼저 만들면</strong> 쉬워."
+   },
+   {
+    "title": "10칸 틀로 보기",
+    "text": "8을 채우고 10까지 몇 칸 남았는지 봐.",
+    "widget": "tenMake",
+    "params": {
+     "a": 8
+    }
+   },
+   {
+    "title": "10에서 빼기",
+    "text": "13 − 5 는 13을 10과 3으로 갈라 10 − 5 = 5, 5 + 3 = 8. <strong>10에서 먼저 빼기</strong>!"
+   },
+   {
+    "title": "세 수 더하기",
+    "text": "4 + 7 + 6 은 4 + 6 = 10을 먼저 찾아서 10 + 7 = 17."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.make10",
+   "ms.carryAdd",
+   "ms.borrowSub",
+   "x.addThree"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.carryAdd",
+   "ms.borrowSub"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

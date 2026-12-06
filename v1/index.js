@@ -13,6 +13,7 @@ import * as m3 from './gen/yk/m3.js';
 import { MS_GENS } from './gen/ms/math.js';
 import * as x5 from './gen/e5x.js';
 import * as y5 from './gen/e5y.js';
+import * as x1 from './gen/e1x.js';
 import * as x2 from './gen/e2x.js';
 import * as x3 from './gen/e3x.js';
 import * as x4 from './gen/e4x.js';
@@ -97,7 +98,7 @@ export async function init() {
     reg[id] = { id, src: 'ms', type: name, grade: MS_GRADE[lv], line, tool, lv, make: fn };
   }
   // 엔진 전용 유형(학년별 파일 gen/e{n}x.js) — 유형 id 'x.{이름}'
-  for (const [mod, grade] of [[x2, 'e2'], [x3, 'e3'], [x4, 'e4'], [x5, 'e5'], [y5, 'e5'], [x6, 'e6']]) {
+  for (const [mod, grade] of [[x1, 'e1'], [x2, 'e2'], [x3, 'e3'], [x4, 'e4'], [x5, 'e5'], [y5, 'e5'], [x6, 'e6']]) {
     for (const [name, [line, tool]] of Object.entries(mod.TYPES)) {
       const id = 'x.' + name;
       reg[id] = { id, src: 'x', type: name, grade, line, tool, make: () => mod.gen(name) };

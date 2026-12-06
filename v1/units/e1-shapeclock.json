@@ -1,0 +1,52 @@
+{
+ "id": "e1-shapeclock",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "모양과 시각",
+ "area": "도형·측정",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "□ △ ○ 모양",
+    "text": "뾰족한 곳이 4군데면 □ 모양, 3군데면 △ 모양, 뾰족한 곳 없이 둥글면 ○ 모양이야."
+   },
+   {
+    "title": "몇 시",
+    "text": "긴바늘이 <strong>12</strong>를 가리키면 '몇 시'. 짧은바늘이 가리키는 숫자가 시야."
+   },
+   {
+    "title": "몇 시 30분",
+    "text": "긴바늘이 <strong>6</strong>을 가리키면 '30분'. 이때 짧은바늘은 두 숫자 사이에 있어 — 앞 숫자가 시!"
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.shape2d",
+   "x.clockHalf"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.clockHalf",
+   "x.shape2d"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

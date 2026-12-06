@@ -1,0 +1,55 @@
+{
+ "id": "e1-addsub3",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "덧셈과 뺄셈 (3)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "덧셈과 뺄셈은 가족",
+    "text": "7 + 5 = 12 이면 12 − 5 = 7, 12 − 7 = 5. 세 수가 한 가족이라 서로 바꿔 쓸 수 있어."
+   },
+   {
+    "title": "□ 찾기",
+    "text": "□ + 4 = 11 은 '11 − 4 = □'로 바꿔. 모르는 수를 뺄셈으로 찾을 수 있어."
+   },
+   {
+    "title": "식 만들기",
+    "text": "이야기를 읽고 '모으기'면 +, '덜어 내기'나 '비교'면 − 를 골라 식을 만들어."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.factFamily",
+   "yk.missingAdd",
+   "yk.backFind",
+   "ms.carryAdd",
+   "ms.borrowSub"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "yk.missingAdd",
+   "yk.backFind"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

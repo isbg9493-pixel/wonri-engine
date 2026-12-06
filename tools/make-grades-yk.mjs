@@ -8,8 +8,8 @@ await init();
 const Y = JSON.parse(fs.readFileSync(new URL('../v1/data/yk-units.json', import.meta.url)));
 const LINE_ID = { '수 감각': 'sense', '변화': 'change', '넓이': 'area', '관계': 'relation', '도형': 'shape', '확률·논리': 'logic' };
 const LINE_TOOL = { sense: 'base', change: 'diff', area: 'rect', relation: 'times', shape: 'sameShape', logic: 'picture' };
-const GNAME = { e1: '1학년' };  // 2·3·4·6학년은 교과 단원(tools/make-e2.py·make-e3.py·make-e4.py·make-e6.py)
-const MS_LV = { e1: 3 };
+const GNAME = {};  // 1~4·6학년 모두 교과 단원(tools/make-e1~e4.py·make-e6.py)이 됨 — 기초 지도가 다시 필요하면 여기에 학년을 넣는다
+const MS_LV = {};
 const out = (p, o) => fs.writeFileSync(new URL('../v1/' + p, import.meta.url), JSON.stringify(o, null, 1) + '\n');
 
 // 보기형으로 나오는 유형만 (mount 만 있는 조작형은 원정 드릴에 못 씀)

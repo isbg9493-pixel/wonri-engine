@@ -1,0 +1,197 @@
+{
+ "unit": "e1-addsub2",
+ "items": [
+  {
+   "id": "e1-addsub2-apply-01",
+   "step": "apply",
+   "tool": "easyNum",
+   "text": "{a} + {b} = ?",
+   "answer": "{a+b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      6,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a+b>10",
+   "options": [
+    "{a+b-1}",
+    "{a+b+1}",
+    "{a+b-10}"
+   ],
+   "mech": {
+    "title": "손가락 이어 세기",
+    "steps": [
+     "{a}에서 {b}번 이어 센다",
+     "손가락이 모자란다"
+    ]
+   },
+   "meaning": {
+    "title": "10 만들기",
+    "steps": [
+     "{b}를 {10-a}와 {a+b-10}으로 가르기",
+     "{a} + {10-a} = 10",
+     "10 + {a+b-10} = {a+b}"
+    ]
+   }
+  },
+  {
+   "id": "e1-addsub2-apply-02",
+   "step": "apply",
+   "tool": "easyNum",
+   "text": "{a} − {b} = ?",
+   "answer": "{a-b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      11,
+      18
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a%10<b && a-b>0",
+   "options": [
+    "{a-b+1}",
+    "{a-b-1}",
+    "{b-a%10}"
+   ],
+   "mech": {
+    "title": "거꾸로 세기",
+    "steps": [
+     "{a}에서 {b}번 거꾸로 센다"
+    ]
+   },
+   "meaning": {
+    "title": "10에서 빼기",
+    "steps": [
+     "{a} = 10 + {a-10}",
+     "10 − {b} = {10-b}",
+     "{10-b} + {a-10} = {a-b}"
+    ]
+   }
+  },
+  {
+   "id": "e1-addsub2-use-01",
+   "step": "use",
+   "tool": "easyNum",
+   "text": "{n}는 딸기 {a}개를 먹고 {b}개를 더 먹었어. 모두 몇 개?",
+   "answer": "{a+b}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "a": {
+     "r": [
+      5,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      4,
+      9
+     ]
+    }
+   },
+   "where": "a+b>10",
+   "options": [
+    "{a+b-10}",
+    "{a+b+1}",
+    "{a-b}"
+   ],
+   "hint": "10을 먼저 만들어 봐.",
+   "explain": "{a} + {b} = {a+b}개"
+  },
+  {
+   "id": "e1-addsub2-use-02",
+   "step": "use",
+   "tool": "easyNum",
+   "text": "공원에 비둘기 {a}마리가 있었는데 {b}마리가 날아갔어. 남은 비둘기는?",
+   "answer": "{a-b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      11,
+      17
+     ]
+    },
+    "b": {
+     "r": [
+      4,
+      9
+     ]
+    }
+   },
+   "where": "a%10<b",
+   "options": [
+    "{a+b}",
+    "{a-b+1}",
+    "{b}"
+   ],
+   "hint": "10에서 먼저 빼 봐.",
+   "explain": "{a} − {b} = {a-b}마리"
+  },
+  {
+   "id": "e1-addsub2-deep-01",
+   "step": "deep",
+   "tool": "easyNum",
+   "text": "{a} + □ = {a+b} 에서 □는?",
+   "answer": "{b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      5,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a+b>10",
+   "options": [
+    "{b+1}",
+    "{a+b}",
+    "{a}"
+   ],
+   "hints": [
+    "왜 어렵지? 더할 수가 비어 있어.",
+    "뭐가 쉽지? {a}에서 10까지, 10에서 {a+b}까지 나눠서 세면 돼.",
+    "쉬운 걸로 바꾸자: {a} → 10은 {10-a}, 10 → {a+b}는 {a+b-10}."
+   ],
+   "explain": "{10-a} + {a+b-10} = {b}",
+   "write": "10을 거쳐 간 방법을 한 줄로 써 봐."
+  }
+ ]
+}

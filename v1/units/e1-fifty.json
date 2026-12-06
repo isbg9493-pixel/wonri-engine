@@ -1,0 +1,58 @@
+{
+ "id": "e1-fifty",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "50까지의 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "10 = 하나의 묶음",
+    "text": "9보다 1 큰 수가 <strong>10</strong>. 낱개 10개를 한 묶음으로 묶으면 세기가 쉬워."
+   },
+   {
+    "title": "10 만들기",
+    "text": "10칸 틀을 채워 10을 만들어 봐.",
+    "widget": "tenMake",
+    "params": {
+     "a": 6
+    }
+   },
+   {
+    "title": "묶음과 낱개",
+    "text": "10개씩 묶음 3개와 낱개 4개는 <strong>34</strong>. 앞자리는 묶음 수, 뒷자리는 낱개 수야."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.make10",
+   "ms.tensOnes",
+   "yk.tensOnes",
+   "x.between"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.tensOnes",
+   "x.between"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

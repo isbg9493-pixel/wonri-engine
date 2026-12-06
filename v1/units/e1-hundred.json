@@ -1,0 +1,54 @@
+{
+ "id": "e1-hundred",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "100까지의 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "99 다음은 100",
+    "text": "10개씩 묶음이 10개면 <strong>100</strong>. 60, 70, 80, 90처럼 묶음으로 뛰어 세면 빨라."
+   },
+   {
+    "title": "짝수와 홀수",
+    "text": "둘씩 짝을 지었을 때 남는 것이 없으면 <strong>짝수</strong>, 하나가 남으면 <strong>홀수</strong>. 일의 자리 숫자만 봐도 알 수 있어."
+   },
+   {
+    "title": "백 칸 판",
+    "text": "백 칸 판에서 오른쪽으로 한 칸은 +1, 아래로 한 칸은 +10. 수가 놓인 자리를 보면 크기가 보여."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.hundredMove",
+   "x.between",
+   "x.evenOdd",
+   "ms.tensOnes"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.evenOdd",
+   "yk.hundredMove"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "e1-rule",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "규칙 찾기",
+ "area": "변화와 관계",
+ "standards": [],
+ "line": "change",
+ "tool": "diff",
+ "didim": {
+  "slides": [
+   {
+    "title": "되풀이 찾기",
+    "text": "🍎🍌🍎🍌 처럼 <strong>되풀이되는 묶음</strong>을 찾으면 다음에 올 것을 알 수 있어."
+   },
+   {
+    "title": "수의 규칙",
+    "text": "2, 4, 6, 8 은 2씩 커져. 백 칸 판에서 오른쪽으로 갈수록 1씩, 아래로 갈수록 10씩 커져."
+   },
+   {
+    "title": "규칙 기계",
+    "text": "□에 수를 넣으면 ○가 나와. 어떤 규칙일까?",
+    "widget": "ruleMachine",
+    "params": {
+     "k": 1,
+     "m": 2
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "yk.nextInPattern",
+   "yk.growBy"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "yk.nextInPattern"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

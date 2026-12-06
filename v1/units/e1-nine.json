@@ -1,0 +1,54 @@
+{
+ "id": "e1-nine",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "9까지의 수",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "하나씩 세기",
+    "text": "물건을 하나씩 짚으며 '하나, 둘, 셋' 세어 봐. <strong>마지막에 센 수</strong>가 모두의 개수야."
+   },
+   {
+    "title": "몇째",
+    "text": "줄을 설 때 앞에서부터 첫째, 둘째, 셋째… 수는 <strong>개수</strong>도 되고 <strong>차례</strong>도 돼."
+   },
+   {
+    "title": "1 큰 수, 1 작은 수",
+    "text": "5보다 1 큰 수는 6, 1 작은 수는 4. 하나 더 세거나 하나 거꾸로 세면 돼. 아무것도 없으면 <strong>0</strong>."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.countSmall10",
+   "ms.nextNum",
+   "ms.biggerNum",
+   "x.ordinal"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.ordinal",
+   "ms.biggerNum"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

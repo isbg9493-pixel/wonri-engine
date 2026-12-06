@@ -1,0 +1,52 @@
+{
+ "id": "e1-addsub1",
+ "subject": "math",
+ "grade": "e1",
+ "term": 2,
+ "title": "덧셈과 뺄셈 (1)",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "base",
+ "didim": {
+  "slides": [
+   {
+    "title": "같은 자리끼리",
+    "text": "23 + 4 는 낱개끼리 3 + 4 = 7 → 27. 묶음은 묶음끼리, 낱개는 낱개끼리!"
+   },
+   {
+    "title": "몇십 더하기",
+    "text": "20 + 30 은 10개씩 묶음 2개 + 3개 = 5개 → 50."
+   },
+   {
+    "title": "빼기도 같은 자리끼리",
+    "text": "38 − 5 는 낱개 8 − 5 = 3 → 33. 46 − 20 은 묶음 4 − 2 = 2 → 26."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.add2d1d",
+   "yk.tensOnes",
+   "yk.missingAdd"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "ms.add2d1d"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

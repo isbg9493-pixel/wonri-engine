@@ -1,18 +1,21 @@
 {
  "grade": "e1",
  "name": "1학년",
- "termNames": {
-  "1": "원리 노선",
-  "2": "기초 다지기"
- },
- "basic": true,
  "terms": {
   "1": [
-   "yk-e1a",
-   "yk-e1b"
+   "e1-nine",
+   "e1-solid",
+   "e1-addsub",
+   "e1-compare",
+   "e1-fifty"
   ],
   "2": [
-   "ms-e1"
+   "e1-hundred",
+   "e1-addsub1",
+   "e1-shapeclock",
+   "e1-addsub2",
+   "e1-rule",
+   "e1-addsub3"
   ]
  }
 }

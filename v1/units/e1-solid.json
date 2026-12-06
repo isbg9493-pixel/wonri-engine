@@ -1,0 +1,56 @@
+{
+ "id": "e1-solid",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "여러 가지 모양",
+ "area": "도형",
+ "standards": [],
+ "line": "shape",
+ "tool": "sameShape",
+ "didim": {
+  "slides": [
+   {
+    "title": "세 가지 모양",
+    "text": "📦 <strong>상자 모양</strong>, 🥫 <strong>둥근기둥 모양</strong>, ⚽ <strong>공 모양</strong>. 색이나 크기가 달라도 생김새가 같으면 같은 모양이야."
+   },
+   {
+    "title": "굴려 보고 쌓아 보기",
+    "text": "공 모양은 어느 쪽으로도 굴러가고, 상자 모양은 잘 쌓여. 둥근기둥 모양은 눕히면 굴러가고 세우면 쌓여."
+   },
+   {
+    "title": "쌓기",
+    "text": "상자 모양으로 쌓아 봐. 층마다 몇 개인지 세어 봐.",
+    "widget": "cubeStack",
+    "params": {
+     "a": 2,
+     "b": 1,
+     "max": 3
+    }
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.shape3d"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.shape3d"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

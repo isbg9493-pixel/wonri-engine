@@ -1,0 +1,53 @@
+{
+ "id": "e1-compare",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "비교하기",
+ "area": "측정",
+ "standards": [],
+ "line": "logic",
+ "tool": "picture",
+ "didim": {
+  "slides": [
+   {
+    "title": "끝을 맞추고",
+    "text": "길이를 비교할 땐 <strong>한쪽 끝을 맞추고</strong> 다른 쪽 끝을 봐. 더 나온 쪽이 더 길어."
+   },
+   {
+    "title": "여러 가지 비교",
+    "text": "길이는 길다·짧다, 키는 크다·작다, 무게는 무겁다·가볍다, 넓이는 넓다·좁다, 담을 수 있는 양은 많다·적다."
+   },
+   {
+    "title": "짝 지어 비교",
+    "text": "개수를 비교할 땐 하나씩 짝을 지어 봐. 짝이 없이 남는 쪽이 더 많아."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "x.compareLen",
+   "x.compareMore",
+   "ms.moreGroup"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.compareLen",
+   "x.compareMore"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}

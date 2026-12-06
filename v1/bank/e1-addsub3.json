@@ -1,0 +1,195 @@
+{
+ "unit": "e1-addsub3",
+ "items": [
+  {
+   "id": "e1-addsub3-apply-01",
+   "step": "apply",
+   "tool": "split",
+   "text": "{a} + {b} = {a+b} 이면 {a+b} − {b} = ?",
+   "answer": "{a}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      4,
+      9
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a+b>10 && a!==b",
+   "options": [
+    "{b}",
+    "{a+b}",
+    "{a+1}"
+   ],
+   "mech": {
+    "title": "새로 계산",
+    "steps": [
+     "{a+b} − {b}를 처음부터 계산한다"
+    ]
+   },
+   "meaning": {
+    "title": "세 수 가족",
+    "steps": [
+     "{a}, {b}, {a+b}는 한 가족",
+     "{a+b}에서 {b}를 빼면 남은 가족 {a}"
+    ]
+   }
+  },
+  {
+   "id": "e1-addsub3-apply-02",
+   "step": "apply",
+   "tool": "split",
+   "text": "□ − {b} = {c}",
+   "answer": "{b+c}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    },
+    "c": {
+     "r": [
+      2,
+      9
+     ]
+    }
+   },
+   "where": "b+c>10",
+   "options": [
+    "{c-b > 0 ? c-b : b}",
+    "{b+c+1}",
+    "{c}"
+   ],
+   "mech": {
+    "title": "아무 수나 넣기",
+    "steps": [
+     "수를 하나씩 넣어 본다"
+    ]
+   },
+   "meaning": {
+    "title": "거꾸로 더하기",
+    "steps": [
+     "빼서 {c}가 남았으면",
+     "처음 수 = {c} + {b}",
+     "= {b+c}"
+    ]
+   }
+  },
+  {
+   "id": "e1-addsub3-use-01",
+   "step": "use",
+   "tool": "split",
+   "text": "{n}는 사탕을 {b}개 먹었더니 {c}개가 남았어. 처음에 사탕은 몇 개였을까?",
+   "answer": "{b+c}",
+   "reviewed": false,
+   "vars": {
+    "n": {
+     "pick": [
+      "민준",
+      "서연",
+      "지호",
+      "하은",
+      "도윤",
+      "수아",
+      "시우",
+      "지안"
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      8
+     ]
+    },
+    "c": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "b+c>10",
+   "options": [
+    "{c}",
+    "{c-b > 0 ? c-b : b+1}",
+    "{b+c+1}"
+   ],
+   "hint": "먹은 것과 남은 것을 모아.",
+   "explain": "{b} + {c} = {b+c}개"
+  },
+  {
+   "id": "e1-addsub3-use-02",
+   "step": "use",
+   "tool": "split",
+   "text": "빨간 꽃은 {a}송이, 노란 꽃은 {b}송이야. 빨간 꽃이 몇 송이 더 많을까?",
+   "answer": "{a-b}",
+   "reviewed": false,
+   "vars": {
+    "a": {
+     "r": [
+      11,
+      17
+     ]
+    },
+    "b": {
+     "r": [
+      3,
+      9
+     ]
+    }
+   },
+   "where": "a>b",
+   "options": [
+    "{a+b}",
+    "{a-b+1}",
+    "{b}"
+   ],
+   "hint": "비교할 때는 빼기!",
+   "explain": "{a} − {b} = {a-b}송이"
+  },
+  {
+   "id": "e1-addsub3-deep-01",
+   "step": "deep",
+   "tool": "split",
+   "text": "어떤 수에서 {b}를 빼야 할 것을 잘못해서 더했더니 {c}가 되었어. 바르게 계산하면?",
+   "answer": "{c-2*b}",
+   "reviewed": false,
+   "vars": {
+    "b": {
+     "r": [
+      2,
+      5
+     ]
+    },
+    "c": {
+     "r": [
+      13,
+      18
+     ]
+    }
+   },
+   "where": "c-2*b>0",
+   "options": [
+    "{c-b}",
+    "{c}",
+    "{c+b}"
+   ],
+   "hints": [
+    "왜 어렵지? 어떤 수를 몰라.",
+    "뭐가 쉽지? 더한 것을 다시 빼면 어떤 수가 나와.",
+    "쉬운 걸로 바꾸자: 어떤 수 = {c} − {b}, 그다음 − {b}."
+   ],
+   "explain": "어떤 수 = {c} − {b} = {c-b}, 바른 값 = {c-b} − {b} = {c-2*b}",
+   "write": "거꾸로 가서 어떤 수를 찾은 방법을 한 줄로 써 봐."
+  }
+ ]
+}

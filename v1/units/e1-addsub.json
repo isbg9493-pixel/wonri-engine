@@ -1,0 +1,54 @@
+{
+ "id": "e1-addsub",
+ "subject": "math",
+ "grade": "e1",
+ "term": 1,
+ "title": "덧셈과 뺄셈",
+ "area": "수와 연산",
+ "standards": [],
+ "line": "sense",
+ "tool": "split",
+ "didim": {
+  "slides": [
+   {
+    "title": "모으기와 가르기",
+    "text": "3과 2를 <strong>모으면</strong> 5, 5는 3과 2로 <strong>가를</strong> 수 있어. 덧셈과 뺄셈의 시작이야."
+   },
+   {
+    "title": "더하기 = 모으기",
+    "text": "3 + 2 = 5 는 '3과 2를 모으면 5'. 3에서 2만큼 이어 세도 돼: 4, 5!"
+   },
+   {
+    "title": "빼기 = 덜어 내기",
+    "text": "5 − 2 = 3 은 5개에서 2개를 덜어 내면 3개 남는다는 뜻. 둘을 비교해서 <strong>얼마나 더 많은지</strong> 구할 때도 빼기를 써."
+   }
+  ]
+ },
+ "apply": {
+  "from": "bank",
+  "n": 2
+ },
+ "drill": {
+  "types": [
+   "ms.join10",
+   "ms.split10",
+   "x.add9",
+   "x.sub9"
+  ],
+  "n": 10,
+  "pass": 8
+ },
+ "use": {
+  "from": "bank",
+  "gen": [
+   "x.add9",
+   "x.sub9"
+  ],
+  "n": 5,
+  "pass": 4
+ },
+ "deep": {
+  "from": "bank",
+  "n": 1
+ }
+}
