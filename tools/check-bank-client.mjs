@@ -21,6 +21,9 @@ ok(hub.balance()===10,'잔액 10 '+hub.balance());
 const dn=dayNo(hub.now()); ok(D.bank.daily.s07[dn].wonri===10,'daily 기록');
 r=await hub.revoke('wonri:e5-avg:deep',{perDay:true}); ok(r.back===2&&hub.balance()===8&&hub.today('wonri')===10,'되돌리기(하루 합계 유지)');
 ok(earnMessage({reason:'ok',got:3})==='💰 MKL +3','메시지');
+ok(await hub.postMood('2026-12-13',{c:'blue',e:'속상함',i:4,r:' 친구랑 다퉜어요 '})===true&&D.mood['2026-12-13'].s07.e==='속상함'&&D.mood['2026-12-13'].s07.i===4&&D.mood['2026-12-13'].s07.r==='친구랑 다퉜어요','💭 감정 출석 쓰기(v1.7)');
+ok(await hub.postMood('2026-12-13',{c:'pink',e:'x'})===false&&await hub.postMood('12/13',{c:'blue',e:'x'})===false,'💭 이상한 계열·날짜 거절');
+ok(await hub.postMood('2026-12-14',{c:'green',e:'편안함',i:9})===true&&D.mood['2026-12-14'].s07.i===undefined&&D.mood['2026-12-14'].s07.r===undefined,'💭 강도 범위 밖·이유 없음은 빼고 씀');
 await hub.logout(); ok(!D.bind.U1&&hub.sid===null,'로그아웃');
 r=await hub.earn('wonri',1,'x','y'); ok(r.reason==='nologin','로그아웃 뒤 적립 막힘');
 // 교사 일괄 적립 (골든벨)

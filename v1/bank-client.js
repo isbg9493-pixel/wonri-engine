@@ -13,6 +13,7 @@
 //   await hub.hasPin(sid) ? hub.login(sid, pin) : hub.createPin(sid, pin);
 //   await hub.start(sid); hub.onChange(fn);         // 내 장부·오늘 적립·앱 상한 듣기
 //   await hub.earn('wonri', 3, '🧭 혼합 계산 응용 통과', 'wonri:e5-mix:use', { perDay: true });
+//   await hub.postMood('2026-12-13', { c: 'blue', e: '속상함', i: 4, r: '이유 글' });   // 💭 감정 출석(v1.7) → 체크보드 출석부
 // 화면(DOM)은 없다. 시간은 서버 시각(.info/serverTimeOffset) 기준.
 
 const KST = 9 * 3600e3, DAY = 86400e3;
@@ -166,6 +167,17 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
       catch (er) { return { back: 0, reason: 'denied', error: er }; }
       H.ledger = { ...H.ledger, ['u_' + id]: e };
       return { back: e0.amt, reason: 'ok' };
+    },
+
+    // ---------- 💭 감정 출석 (v1.7, 2026-12-13) ----------
+    // 마음 쑥쑥 글쓰기에서 오늘 마음을 기록하면 체크보드 mood/{날짜}/{sid} 에 적는다 → 교사 출석부·홈에 보임(학생은 못 읽음)
+    // m = { c: 'red'|'yellow'|'blue'|'green', e: 감정 낱말, i?: 강도 1~5, r?: 이유 } → true | false (규칙이 옛것·로그인 안 됨)
+    async postMood(day, m) {
+      if (!H.sid || !/^\d{4}-\d{2}-\d{2}$/.test(String(day)) || !m || !/^(red|yellow|blue|green)$/.test(m.c)) return false;
+      const v = { c: m.c, e: String(m.e || '').slice(0, 12), at: H.now() };
+      const i = Math.round(Number(m.i)); if (i >= 1 && i <= 5) v.i = i;
+      const r = String(m.r || '').trim().slice(0, 300); if (r) v.r = r;
+      try { await D.set(R('mood/' + day + '/' + H.sid), v); return true; } catch (e) { return false; }
     },
 
     // ---------- 교사 (v1.3 추가: 골든벨처럼 '진행 기기'가 학생들에게 한꺼번에 줄 때) ----------
