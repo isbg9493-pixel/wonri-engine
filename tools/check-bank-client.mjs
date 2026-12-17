@@ -24,6 +24,15 @@ ok(earnMessage({reason:'ok',got:3})==='💰 MKL +3','메시지');
 ok(await hub.postMood('2026-12-13',{c:'blue',e:'속상함',i:4,r:' 친구랑 다퉜어요 '})===true&&D.mood['2026-12-13'].s07.e==='속상함'&&D.mood['2026-12-13'].s07.i===4&&D.mood['2026-12-13'].s07.r==='친구랑 다퉜어요','💭 감정 출석 쓰기(v1.7)');
 ok(await hub.postMood('2026-12-13',{c:'pink',e:'x'})===false&&await hub.postMood('12/13',{c:'blue',e:'x'})===false,'💭 이상한 계열·날짜 거절');
 ok(await hub.postMood('2026-12-14',{c:'green',e:'편안함',i:9})===true&&D.mood['2026-12-14'].s07.i===undefined&&D.mood['2026-12-14'].s07.r===undefined,'💭 강도 범위 밖·이유 없음은 빼고 씀');
+// ⚔️ 대결 신청 (v1.8)
+ok(await hub.callSend('s03',{n:'민준',code:'4821',w:2,l:1,d:0,p:7,g:'m'})===true&&D.duelcall.s03.from==='s07'&&D.duelcall.s03.code==='4821'&&D.duelcall.s03.p===7,'⚔️ 대결 신청 보내기');
+ok(await hub.callSend('s07',{n:'x',code:'1111'})===false&&await hub.callSend('s03',{n:'x',code:'12a4'})===false,'⚔️ 나에게·이상한 코드 거절');
+let seen=null; const offW=hub.watchCall('s03',v=>{seen=v}); await new Promise(r=>setTimeout(r,5));
+D.duelcall.s03.st='no'; await (await import('./fakefb/firebase-database.js')).update('',{}); ok(seen&&seen.st==='no','⚔️ 보낸 쪽이 답을 들음'); offW();
+ok(await hub.callCancel('s03')===true&&!D.duelcall.s03,'⚔️ 내 신청 취소');
+D.duelcall.s07={from:'s03',n:'서연',code:'1234',at:hub.now()}; let got=null; const offC=hub.onCall(v=>{got=v}); await new Promise(r=>setTimeout(r,5));
+ok(got&&got.from==='s03','⚔️ 나에게 온 신청 듣기'); ok(await hub.callCancel('s07')===false&&D.duelcall.s07,'⚔️ 남이 보낸 신청은 취소 못 함');
+ok(await hub.callAnswer('ok')===true&&D.duelcall.s07.st==='ok','⚔️ 받기 답'); ok(await hub.callAnswer(null)===true&&!D.duelcall.s07,'⚔️ 받은 신청 지우기'); offC();
 await hub.logout(); ok(!D.bind.U1&&hub.sid===null,'로그아웃');
 r=await hub.earn('wonri',1,'x','y'); ok(r.reason==='nologin','로그아웃 뒤 적립 막힘');
 // 교사 일괄 적립 (골든벨)

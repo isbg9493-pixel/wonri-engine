@@ -14,6 +14,7 @@
 //   await hub.start(sid); hub.onChange(fn);         // 내 장부·오늘 적립·앱 상한 듣기
 //   await hub.earn('wonri', 3, '🧭 혼합 계산 응용 통과', 'wonri:e5-mix:use', { perDay: true });
 //   await hub.postMood('2026-12-13', { c: 'blue', e: '속상함', i: 4, r: '이유 글' });   // 💭 감정 출석(v1.7) → 체크보드 출석부
+//   await hub.callSend('s05', { n: '김하늘', code: '4821', w, l, d, p }); hub.onCall(fn); hub.callAnswer('ok')  // ⚔️ 대결 신청(v1.8)
 // 화면(DOM)은 없다. 시간은 서버 시각(.info/serverTimeOffset) 기준.
 
 const KST = 9 * 3600e3, DAY = 86400e3;
@@ -179,6 +180,36 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
       const r = String(m.r || '').trim().slice(0, 300); if (r) v.r = r;
       try { await D.set(R('mood/' + day + '/' + H.sid), v); return true; } catch (e) { return false; }
     },
+
+    // ---------- ⚔️ 대결 신청 (v1.8, 2026-12-18) — 골든벨 1대1 대결을 체크보드로 알린다 ----------
+    // 체크보드 duelcall/{받는 sid} = {from: 보낸 sid, n: 보낸 사람 이름, code: 골든벨 대결 방 4자리, at, w, l, d, p(전적·대결 점수), st?: ok|no|busy}
+    // 받는 학생은 체크보드 학생 화면·골든벨 혼자 연습 어디서든 알림을 받는다. 보낸 학생은 그 칸만 읽어 답(st)을 본다.
+    // 규칙: 보내기·취소는 로그인한 보낸 학생만(from = 내 sid), 답(st)·지우기는 받는 학생만.
+    async callSend(to, v) {
+      if (!H.sid || !to || to === H.sid || !/^\d{4}$/.test(String(v && v.code))) return false;
+      const n = (x) => Math.max(0, Math.round(Number(x) || 0));
+      const c = { from: H.sid, n: String(v.n || '').slice(0, 20), code: String(v.code), at: H.now(), w: n(v.w), l: n(v.l), d: n(v.d), p: n(v.p) };
+      if (v.g === 'f' || v.g === 'm') c.g = v.g;
+      try { await D.set(R('duelcall/' + to), c); return true; } catch (e) { return false; }
+    },
+    // 내가 보낸 신청 지우기(취소·시작함) — 남이 보낸 칸은 건드리지 않는다
+    async callCancel(to) {
+      const c = await get('duelcall/' + to).catch(() => null);
+      if (!c || c.from !== H.sid) return false;
+      try { await D.remove(R('duelcall/' + to)); return true; } catch (e) { return false; }
+    },
+    // 받은 신청에 답하기: 'ok'(받음) · 'no'(다음에) · 'busy'(대결 중) · null(지우기)
+    async callAnswer(st) {
+      if (!H.sid) return false;
+      try {
+        if (st == null) await D.remove(R('duelcall/' + H.sid));
+        else await D.set(R('duelcall/' + H.sid + '/st'), String(st));
+        return true;
+      } catch (e) { return false; }
+    },
+    // 나에게 오는 신청 듣기 / 내가 보낸 신청의 답 듣기 → 끄는 함수
+    onCall(cb) { if (!H.sid) return () => {}; return D.onValue(R('duelcall/' + H.sid), (s) => cb(s.val()), () => cb(null)); },
+    watchCall(to, cb) { return D.onValue(R('duelcall/' + to), (s) => cb(s.val()), () => cb(null)); },
 
     // ---------- 교사 (v1.3 추가: 골든벨처럼 '진행 기기'가 학생들에게 한꺼번에 줄 때) ----------
     // 체크보드 교사 비밀번호를 이 기기(익명 uid)에 한 번 넣으면 hosts/{uid} 가 남아 다음부터 자동으로 교사
