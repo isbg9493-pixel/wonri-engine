@@ -25,7 +25,7 @@ ok(await hub.postMood('2026-12-13',{c:'blue',e:'속상함',i:4,r:' 친구랑 다
 ok(await hub.postMood('2026-12-13',{c:'pink',e:'x'})===false&&await hub.postMood('12/13',{c:'blue',e:'x'})===false,'💭 이상한 계열·날짜 거절');
 ok(await hub.postMood('2026-12-14',{c:'green',e:'편안함',i:9})===true&&D.mood['2026-12-14'].s07.i===undefined&&D.mood['2026-12-14'].s07.r===undefined,'💭 강도 범위 밖·이유 없음은 빼고 씀');
 // ⚔️ 대결 신청 (v1.8)
-ok(await hub.callSend('s03',{n:'민준',code:'4821',w:2,l:1,d:0,p:7,g:'m'})===true&&D.duelcall.s03.from==='s07'&&D.duelcall.s03.code==='4821'&&D.duelcall.s03.p===7,'⚔️ 대결 신청 보내기');
+ok(await hub.callSend('s03',{n:'민준',code:'4821',w:2,l:1,d:0,p:7,g:'m',rg:'사회 1-1 외 2개'})===true&&D.duelcall.s03.from==='s07'&&D.duelcall.s03.code==='4821'&&D.duelcall.s03.p===7&&D.duelcall.s03.rg==='사회 1-1 외 2개','⚔️ 대결 신청 보내기(문제 범위 글 포함)');
 ok(await hub.callSend('s07',{n:'x',code:'1111'})===false&&await hub.callSend('s03',{n:'x',code:'12a4'})===false,'⚔️ 나에게·이상한 코드 거절');
 let seen=null; const offW=hub.watchCall('s03',v=>{seen=v}); await new Promise(r=>setTimeout(r,5));
 D.duelcall.s03.st='no'; await (await import('./fakefb/firebase-database.js')).update('',{}); ok(seen&&seen.st==='no','⚔️ 보낸 쪽이 답을 들음'); offW();

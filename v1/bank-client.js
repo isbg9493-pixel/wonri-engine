@@ -182,7 +182,7 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
     },
 
     // ---------- ⚔️ 대결 신청 (v1.8, 2026-12-18) — 골든벨 1대1 대결을 체크보드로 알린다 ----------
-    // 체크보드 duelcall/{받는 sid} = {from: 보낸 sid, n: 보낸 사람 이름, code: 골든벨 대결 방 4자리, at, w, l, d, p(전적·대결 점수), st?: ok|no|busy}
+    // 체크보드 duelcall/{받는 sid} = {from: 보낸 sid, n: 보낸 사람 이름, code: 골든벨 대결 방 4자리, at, w, l, d, p(전적·대결 점수), rg?(문제 범위 글 ≤40), st?: ok|no|busy}
     // 받는 학생은 체크보드 학생 화면·골든벨 혼자 연습 어디서든 알림을 받는다. 보낸 학생은 그 칸만 읽어 답(st)을 본다.
     // 규칙: 보내기·취소는 로그인한 보낸 학생만(from = 내 sid), 답(st)·지우기는 받는 학생만.
     async callSend(to, v) {
@@ -190,6 +190,7 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
       const n = (x) => Math.max(0, Math.round(Number(x) || 0));
       const c = { from: H.sid, n: String(v.n || '').slice(0, 20), code: String(v.code), at: H.now(), w: n(v.w), l: n(v.l), d: n(v.d), p: n(v.p) };
       if (v.g === 'f' || v.g === 'm') c.g = v.g;
+      if (v.rg) c.rg = String(v.rg).slice(0, 40);   // 📚 문제 범위 글(체크보드 알림 창에 보여 줌, 2026-12-18)
       try { await D.set(R('duelcall/' + to), c); return true; } catch (e) { return false; }
     },
     // 내가 보낸 신청 지우기(취소·시작함) — 남이 보낸 칸은 건드리지 않는다
