@@ -55,3 +55,9 @@ MKL WORLD(monstudy)·열칸숲(yeolkan-forest)이 함께 불러 쓰는 **수학�
 - 파일 전체를 다시 쓰고, 바꾼 파일 목록과 확인 방법을 적는다.
 - 푸시 전: `node --check` + `node tools/check-all.mjs` + `node tools/check-bank.mjs` + `node tools/check-bank-client.mjs` 통과.
 - 새 문제 유형: `gen/` 에 함수 추가 → `gen/index.js` 등록 → 단원 JSON의 `types` 에 이름 추가 → check-all 통과.
+
+## 디자인 기준 (2026-12-20 Apple 디자인 검토)
+- 흰 글씨 버튼·배지는 배경 대비 4.5:1 이상. 밝은 초록·민트·주황·분홍 바탕에는 진한 글씨를 쓰거나 바탕을 어둡게 한다.
+- 학생 화면에서 확대 막기(user-scalable=no, maximum-scale=1) 금지. 꼭 막아야 하면 이유를 이 파일에 적는다.
+- 본문 글씨 16px 이상, 보조 글씨도 12px 이상(가능하면 13px).
+- 교실 TV 화면 글씨는 clamp()로 화면 크기에 맞춰 키운다.

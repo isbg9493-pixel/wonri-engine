@@ -8,7 +8,7 @@
 <style>
   :root{--ink:#1b1f3b;--cream:#fff6e3;--mint:#6fe0b8;--sun:#ffd451;--pink:#ff8aa8;--sky:#8fd3f5}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Gothic A1',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+  body{margin:0;font-family:'Gothic A1',system-ui,sans-serif;background:var(--cream);color:var(--ink);word-break:keep-all}
   header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#fff;border-bottom:3px solid var(--ink)}
   header b{font-size:18px}
   select{font-size:16px;padding:8px;border:2px solid var(--ink);border-radius:10px}
@@ -34,17 +34,17 @@
   textarea{width:100%;min-height:70px;font-size:17px}
   .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05}
   .frac b{border-bottom:2px solid currentColor;padding:0 2px}.frac i{font-style:normal}
-  .bigtext{font-size:30px;font-weight:700;margin:8px 0}.em{color:#d4536a;font-weight:700}u.first{text-decoration-color:#d4536a;text-decoration-thickness:3px}
+  .bigtext{font-size:30px;font-weight:700;margin:8px 0}.em{color:#be4a5f;font-weight:700}u.first{text-decoration-color:#d4536a;text-decoration-thickness:3px}
   .progress{font-size:15px;margin-bottom:6px}
   .slide-title{font-size:22px;font-weight:800;margin:0 0 6px}
   .nav{display:flex;gap:8px;margin-top:12px}
   .nav button,.btn{font-size:17px;padding:10px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);cursor:pointer}
-  .nav button[disabled]{opacity:.35}
+  .nav button[disabled]{opacity:.45;border-style:dashed;box-shadow:none;cursor:default}
   .tf-grid{display:grid;grid-template-columns:repeat(5,auto);gap:2px;width:max-content}
 </style>
 </head>
 <body>
-<header><b>🧭 원리 원정 · 단원 미리보기</b><select id="unit"></select><label style="font-size:14px">날짜 <input type="date" id="day"></label><label style="font-size:14px">회차 <input type="number" id="round" value="0" min="0" style="width:56px"></label><span id="info" style="font-size:14px"></span></header>
+<header><b>🧭 원리 원정 · 단원 미리보기</b><label style="font-size:14px">단원 <select id="unit" style="min-height:36px"></select></label><label style="font-size:14px">날짜 <input type="date" id="day" style="min-height:36px"></label><label style="font-size:14px">회차 <input type="number" id="round" value="0" min="0" style="width:64px;min-height:36px"></label><span id="info" style="font-size:14px"></span></header>
 <div class="steps" id="steps"></div>
 <main id="main" class="wq">불러오는 중…</main>
 <script type="module">
