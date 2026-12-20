@@ -14,6 +14,7 @@
 //   await hub.start(sid); hub.onChange(fn);         // 내 장부·오늘 적립·앱 상한 듣기
 //   await hub.earn('wonri', 3, '🧭 혼합 계산 응용 통과', 'wonri:e5-mix:use', { perDay: true });
 //   await hub.postMood('2026-12-13', { c: 'blue', e: '속상함', i: 4, r: '이유 글' });   // 💭 감정 출석(v1.7) → 체크보드 출석부
+//   await hub.postLog('mathrun', 'e5-1-03', {s:3, p:true, b:8341}); await hub.appLogs('mathrun')  // 📒 앱 기록(v1.9)
 //   await hub.callSend('s05', { n: '김하늘', code: '4821', w, l, d, p }); hub.onCall(fn); hub.callAnswer('ok')  // ⚔️ 대결 신청(v1.8)
 // 화면(DOM)은 없다. 시간은 서버 시각(.info/serverTimeOffset) 기준.
 
@@ -180,6 +181,25 @@ export async function connectHub(code, { sdk = 'https://www.gstatic.com/firebase
       const r = String(m.r || '').trim().slice(0, 300); if (r) v.r = r;
       try { await D.set(R('mood/' + day + '/' + H.sid), v); return true; } catch (e) { return false; }
     },
+
+    // ---------- 📒 앱 기록 (v1.9, 2026-12-20) ----------
+    // 다른 앱이 학생 기록 한 칸(단원 하나 등)을 체크보드 applog/{app}/{sid}/{key} 에 남긴다 → 교사 현황판(몽몽섬)이 반 전체를 읽음.
+    // 학생은 자기 칸만 쓰기·읽기, 교사는 전부. 값 = {짧은 이름(소문자 1~4자): 숫자·참거짓·글(≤400)} + at(서버 시각)
+    async postLog(app, key, v) {
+      if (!H.sid || !/^[a-z]{2,16}$/.test(String(app)) || !/^[A-Za-z0-9_-]{1,40}$/.test(String(key)) || !v || typeof v !== 'object') return false;
+      const c = {};
+      for (const [k, x] of Object.entries(v)) {
+        if (!/^[a-z]{1,4}$/.test(k) || k === 'at') continue;
+        if (typeof x === 'number' && isFinite(x)) c[k] = x;
+        else if (typeof x === 'boolean') c[k] = x;
+        else if (typeof x === 'string' && x) c[k] = x.slice(0, 400);
+      }
+      c.at = H.now();
+      try { await D.set(R('applog/' + app + '/' + H.sid + '/' + key), c); return true; } catch (e) { return false; }
+    },
+    async myLogs(app) { if (!H.sid) return null; return (await get('applog/' + app + '/' + H.sid).catch(() => null)) || {}; },
+    // 교사: 반 전체 {sid: {key: 값}} — 규칙이 옛것이거나 교사가 아니면 null
+    async appLogs(app) { return get('applog/' + app).then((v) => v || {}, () => null); },
 
     // ---------- ⚔️ 대결 신청 (v1.8, 2026-12-18) — 골든벨 1대1 대결을 체크보드로 알린다 ----------
     // 체크보드 duelcall/{받는 sid} = {from: 보낸 sid, n: 보낸 사람 이름, code: 골든벨 대결 방 4자리, at, w, l, d, p(전적·대결 점수), rg?(문제 범위 글 ≤40), st?: ok|no|busy}

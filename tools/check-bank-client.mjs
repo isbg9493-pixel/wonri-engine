@@ -24,6 +24,10 @@ ok(earnMessage({reason:'ok',got:3})==='💰 MKL +3','메시지');
 ok(await hub.postMood('2026-12-13',{c:'blue',e:'속상함',i:4,r:' 친구랑 다퉜어요 '})===true&&D.mood['2026-12-13'].s07.e==='속상함'&&D.mood['2026-12-13'].s07.i===4&&D.mood['2026-12-13'].s07.r==='친구랑 다퉜어요','💭 감정 출석 쓰기(v1.7)');
 ok(await hub.postMood('2026-12-13',{c:'pink',e:'x'})===false&&await hub.postMood('12/13',{c:'blue',e:'x'})===false,'💭 이상한 계열·날짜 거절');
 ok(await hub.postMood('2026-12-14',{c:'green',e:'편안함',i:9})===true&&D.mood['2026-12-14'].s07.i===undefined&&D.mood['2026-12-14'].s07.r===undefined,'💭 강도 범위 밖·이유 없음은 빼고 씀');
+// 📒 앱 기록 (v1.9)
+ok(await hub.postLog('mathrun','e5-1-03',{s:3,p:true,b:8341,w:'1-1/8=?',bad:{x:1},at:5,LONG:1})===true&&D.applog.mathrun.s07['e5-1-03'].s===3&&D.applog.mathrun.s07['e5-1-03'].p===true&&D.applog.mathrun.s07['e5-1-03'].bad===undefined&&D.applog.mathrun.s07['e5-1-03'].LONG===undefined&&D.applog.mathrun.s07['e5-1-03'].at!==5,'📒 앱 기록 쓰기(이상한 칸은 빼고, at 은 서버 시각)');
+ok(await hub.postLog('Math Run','x',{s:1})===false&&await hub.postLog('mathrun','a/b',{s:1})===false,'📒 이상한 앱·칸 이름 거절');
+ok((await hub.myLogs('mathrun'))['e5-1-03'].b===8341,'📒 내 기록 읽기');
 // ⚔️ 대결 신청 (v1.8)
 ok(await hub.callSend('s03',{n:'민준',code:'4821',w:2,l:1,d:0,p:7,g:'m',rg:'사회 1-1 외 2개'})===true&&D.duelcall.s03.from==='s07'&&D.duelcall.s03.code==='4821'&&D.duelcall.s03.p===7&&D.duelcall.s03.rg==='사회 1-1 외 2개','⚔️ 대결 신청 보내기(문제 범위 글 포함)');
 ok(await hub.callSend('s07',{n:'x',code:'1111'})===false&&await hub.callSend('s03',{n:'x',code:'12a4'})===false,'⚔️ 나에게·이상한 코드 거절');
